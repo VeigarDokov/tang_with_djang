@@ -1,0 +1,31 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Novi zaposlenik{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-zap">← Natrag</a></p>
+<h1>Novi zaposlenik</h1>
+<p class="pod">Radnik dobiva korisnički račun s kojim preko gumba „Prijava” na stranici preuzima datoteke koje mu dodate. Nema pristup upravljanju sadržajem.</p>
+<form method="post" enctype="multipart/form-data" class="karta" style="max-width:820px" novalidate>{% csrf_token %}
+{% for e in racun_form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+<fieldset><legend>Podaci za prijavu</legend>
+{% with f=racun_form.username %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=racun_form.password1 %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=racun_form.password2 %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<fieldset><legend>Osobni podaci</legend>
+<div class="mreza">{% with f=form.ime %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.prezime %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% with f=form.datum_rodenja %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.redni_broj %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<fieldset><legend>Radni odnos</legend>
+<div class="mreza">{% with f=form.funkcija %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.radno_vrijeme %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% with f=form.datum_prijave %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.datum_odjave %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% if "bruto_placa" in form.fields %}<div class="mreza">{% with f=form.neto_placa %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.bruto_placa %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.trosak_poslodavca %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>{% endif %}
+<div class="mreza">{% with f=form.napomena %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<label class="kvacica">{{ form.racun_aktivan }} {{ form.racun_aktivan.label }}</label>
+</fieldset>
+<fieldset><legend>Datoteka za radnika (nije obavezno)</legend>
+{% with f=datoteka_form.datoteka %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=datoteka_form.naziv %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=datoteka_form.opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<p class="pomoc">Datum rođenja i bruto plaća vide se samo ovdje, u sučelju za upravljanje – nikad na javnoj stranici ni radniku. Lozinku javite radniku osobno ili telefonom.</p>
+<div class="gumbi"><button class="btn" type="submit">Dodaj zaposlenika</button><a class="btn sek" href="{% url 'sadrzaj:nadzorna' %}#h-zap">Odustani</a></div>
+</form>
+{% endblock %}

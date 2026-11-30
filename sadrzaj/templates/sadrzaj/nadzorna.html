@@ -1,0 +1,137 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% load l10n %}
+{% block sadrzaj %}
+<h1>Upravljanje sadržajem</h1>
+<p class="pod">Sve promjene odmah se vide na početnoj stranici, na pokretnoj traci i u engleskoj verziji.{% if not p.admin %} Vidite samo dijelove za koje imate ovlasti.{% endif %}</p>
+
+{% if p.upiti %}<section class="karta" aria-labelledby="h-upiti">
+<div class="karta-glava"><h2 id="h-upiti">Upiti s web stranice</h2>{% if upiti %}<span class="pomoc">{{ upiti|length }} upit{{ upiti|length|pluralize:"a,a" }}</span>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Poruke poslane obrascem „Zatražite ponudu”, od najnovije. Kliknite na upit za cijeli tekst. Upiti stariji od 2 godine brišu se sami (tako piše u politici privatnosti).</p>
+<div class="scroll"><table>
+<thead><tr><th>Zaprimljeno</th><th>Tvrtka / predmet</th><th>Pošiljatelj</th><th></th></tr></thead>
+<tbody>{% for u in upiti %}<tr>
+<td style="white-space:nowrap;vertical-align:top">{{ u.datetime_submitted|date:"j. n. Y. H:i" }}</td>
+<td style="vertical-align:top"><details><summary style="margin:0;font-weight:700">{{ u.subject }}</summary><p style="white-space:pre-line;margin:8px 0 0">{{ u.message }}</p></details></td>
+<td style="vertical-align:top">{{ u.name }}<br><a href="mailto:{{ u.email }}">{{ u.email }}</a></td>
+<td class="br" style="vertical-align:top"><a class="btn sek mali" href="mailto:{{ u.email }}?subject={{ 'Re: '|add:u.subject|urlencode }}">Odgovori</a>{% if p.upiti == 2 %} <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'upit' u.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="4">Još nema upita.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>{% endif %}
+
+{% if p.korisnici %}<section class="karta" aria-labelledby="h-kor">
+<div class="karta-glava"><h2 id="h-kor">Korisnici i datoteke</h2>{% if p.korisnici == 2 %}<a class="btn" href="{% url 'sadrzaj:korisnik_novi' %}">+ Dodaj korisnika</a>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Vanjski korisnici (npr. naručitelji). Prijavljuju se preko gumba „Prijava” na stranici i mogu preuzeti samo datoteke koje im ovdje dodate. Zaposlenici su u odjeljku „Zaposleni”. Stupac „Ovlasti” pokazuje što koji korisnik smije u upravljanju{% if p.admin %} – mijenjate ih na stranici korisnika{% endif %}.</p>
+<div class="scroll"><table>
+<thead><tr><th>Korisničko ime</th><th>Ime / tvrtka</th><th>Ovlasti</th><th class="br">Datoteke</th><th class="br">Zadnja prijava</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for k in korisnici %}<tr>
+<td><b>{{ k.get_username }}</b></td><td>{{ k.get_full_name|default:"–" }}</td><td><span class="oznaka {{ k.ovl_klasa }}">{{ k.ovl_oznaka }}</span>{% if k.ovl_detalj %}<br><span class="pomoc">{{ k.ovl_detalj }}</span>{% endif %}</td><td class="br">{{ k.br_datoteka }}</td>
+<td class="br">{{ k.last_login|date:"j. n. Y."|default:"–" }}</td>
+<td>{% if k.is_active %}<span class="oznaka">Aktivan</span>{% else %}<span class="oznaka siva">Isključen</span>{% endif %}</td>
+<td class="br">{% if k.smije_urediti %}<a class="btn sek mali" href="{% url 'sadrzaj:korisnik' k.pk %}">{% if p.admin %}Ovlasti i datoteke{% else %}Datoteke i podaci{% endif %}</a>{% elif k.is_superuser %}<span class="pomoc">zaštićen</span>{% elif k.pk == user.pk %}<span class="pomoc">vaš račun</span>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7">Još nema korisnika.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>{% endif %}
+
+{% if p.zaposleni %}<section class="karta" aria-labelledby="h-zap">
+<div class="karta-glava"><h2 id="h-zap">Zaposleni</h2>{% if p.zaposleni == 2 and p.zaposleni_osjetljivo == 2 %}<a class="btn" href="{% url 'sadrzaj:zaposlenik_novi' %}">+ Novi zaposlenik</a>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Broj zaposlenih na početnoj stranici računa se sam iz ovog popisa: samo prijavljeni danas na puno radno vrijeme. Datum rođenja i plaće vide samo korisnici s tom ovlasti.{% if p.zaposleni_osjetljivo %} Označite kvačicom radnike čiji obračun želite zbrojiti – zbroj se prikazuje ispod tablice.{% endif %}</p>
+<div class="kpi">
+<div><b>{{ zaposleni.puno }}</b><span>na puno radno vrijeme – prikazuje se na stranici</span></div>
+<div><b>{{ zaposleni.nepuno }}</b><span>na nepuno radno vrijeme – ne ulazi u broj na stranici</span></div>
+<div><b>{{ zaposleni.ukupno }}</b><span>ukupno prijavljenih danas</span></div>
+</div>
+<div class="scroll"><table id="tablica-zaposlenih" class="placa">
+<thead><tr>{% if p.zaposleni_osjetljivo %}<th><input type="checkbox" data-oznaci-sve title="Označi sve" aria-label="Označi sve radnike"></th>{% endif %}<th class="br">Br.</th><th>Ime i prezime</th><th>Funkcija</th><th class="br">Datum prijave</th><th>Radno vrijeme</th>{% if p.zaposleni_osjetljivo %}<th class="br">Neto plaća</th><th class="br">Bruto plaća</th><th class="br">Trošak poslodavca</th>{% endif %}<th class="br">Datoteke</th><th></th></tr></thead>
+<tbody>{% for z in zaposleni.aktivni %}<tr{% if p.zaposleni_osjetljivo %} data-ime="{{ z.ime_prezime }}" data-neto="{% if z.neto_placa is not None %}{{ z.neto_placa|unlocalize }}{% endif %}" data-bruto="{{ z.bruto_placa|unlocalize }}" data-trosak="{% if z.trosak_poslodavca is not None %}{{ z.trosak_poslodavca|unlocalize }}{% endif %}"{% endif %}>
+{% if p.zaposleni_osjetljivo %}<td><input type="checkbox" data-odaberi aria-label="Odaberi {{ z.ime_prezime }}"></td>{% endif %}<td class="br">{{ z.redni_broj|default:"" }}</td><td><b>{{ z.ime_prezime }}</b>{% if not z.korisnik.is_active %} <span class="oznaka siva">Račun isključen</span>{% elif not z.korisnik.has_usable_password %} <span class="oznaka siva">Bez lozinke</span>{% endif %}<br><span class="pomoc">{{ z.korisnik.get_username }}</span></td>
+<td>{{ z.funkcija }}</td><td class="br">{{ z.datum_prijave|date:"j. n. Y." }}</td>
+<td>{% if z.nepuno %}<span class="oznaka siva">Nepuno</span>{% else %}<span class="oznaka">Puno</span>{% endif %}</td>
+{% if p.zaposleni_osjetljivo %}<td class="br">{{ z.neto_tekst }}</td><td class="br">{{ z.placa_tekst }}</td><td class="br">{{ z.trosak_tekst }}</td>{% endif %}<td class="br">{{ z.br_datoteka }}</td>
+<td class="br"><a class="btn sek mali" href="{% url 'sadrzaj:zaposlenik' z.pk %}">{% if p.zaposleni == 2 %}Uredi i datoteke{% else %}Pregled{% endif %}</a></td>
+</tr>{% empty %}<tr><td colspan="11">Još nema upisanih zaposlenika.</td></tr>{% endfor %}</tbody>
+{% if p.zaposleni_osjetljivo and zaposleni.aktivni %}<tfoot><tr><td></td><td colspan="5">Ukupno – svi prijavljeni danas ({{ zaposleni.ukupno }})</td>
+<td class="br">{{ zaposleni.zbroj.neto_placa }}{% if zaposleni.zbroj.neto_placa_nedostaje %}<br><span class="pomoc">nije upisano za {{ zaposleni.zbroj.neto_placa_nedostaje }}</span>{% endif %}</td>
+<td class="br">{{ zaposleni.zbroj.bruto_placa }}</td>
+<td class="br">{{ zaposleni.zbroj.trosak_poslodavca }}{% if zaposleni.zbroj.trosak_poslodavca_nedostaje %}<br><span class="pomoc">nije upisano za {{ zaposleni.zbroj.trosak_poslodavca_nedostaje }}</span>{% endif %}</td>
+<td colspan="2"></td></tr></tfoot>{% endif %}
+</table></div>
+{% if p.zaposleni_osjetljivo %}<div class="zbroj-odabranih" id="zbroj-odabranih" hidden aria-live="polite">
+<span class="imena">Odabrano: <b data-z-broj></b> – <span data-z-imena></span></span>
+<span><span class="m">Neto plaća</span><b data-z-neto></b><span class="m" data-z-neto-nema></span></span>
+<span><span class="m">Bruto plaća</span><b data-z-bruto></b></span>
+<span><span class="m">Trošak poslodavca</span><b data-z-trosak></b><span class="m" data-z-trosak-nema></span></span>
+<button type="button" class="btn sek mali" data-ponisti>Poništi odabir</button>
+</div>
+<script>
+(function(){
+var t=document.getElementById('tablica-zaposlenih'),okvir=document.getElementById('zbroj-odabranih');if(!t||!okvir){return;}
+var eur=function(v){return v.toLocaleString('hr-HR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';};
+var q=function(s){return okvir.querySelector(s);};
+function osvjezi(){
+  var redovi=[].slice.call(t.querySelectorAll('tbody tr[data-ime]')).filter(function(r){return r.querySelector('[data-odaberi]').checked;});
+  t.querySelectorAll('tbody tr[data-ime]').forEach(function(r){r.classList.toggle('odabran',r.querySelector('[data-odaberi]').checked);});
+  var sve=t.querySelector('[data-oznaci-sve]'),ukupno=t.querySelectorAll('[data-odaberi]').length;
+  sve.checked=redovi.length===ukupno&&ukupno>0;sve.indeterminate=redovi.length>0&&redovi.length<ukupno;
+  okvir.hidden=redovi.length===0;if(!redovi.length){return;}
+  var z={neto:0,bruto:0,trosak:0},nema={neto:0,trosak:0};
+  redovi.forEach(function(r){['neto','bruto','trosak'].forEach(function(k){var v=r.getAttribute('data-'+k);if(v===''){nema[k]++;}else{z[k]+=parseFloat(v);}});});
+  var n=redovi.length;q('[data-z-broj]').textContent=n+(n%10===1&&n%100!==11?' radnik':' radnika');
+  q('[data-z-imena]').textContent=redovi.map(function(r){return r.getAttribute('data-ime');}).join(', ');
+  q('[data-z-neto]').textContent=eur(z.neto);q('[data-z-bruto]').textContent=eur(z.bruto);q('[data-z-trosak]').textContent=eur(z.trosak);
+  q('[data-z-neto-nema]').textContent=nema.neto?'nije upisano za '+nema.neto:'';
+  q('[data-z-trosak-nema]').textContent=nema.trosak?'nije upisano za '+nema.trosak:'';
+}
+t.addEventListener('change',function(e){
+  if(e.target.matches('[data-oznaci-sve]')){t.querySelectorAll('[data-odaberi]').forEach(function(c){c.checked=e.target.checked;});}
+  osvjezi();});
+q('[data-ponisti]').addEventListener('click',function(){t.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;});osvjezi();});
+osvjezi();
+})();
+</script>{% endif %}
+{% if zaposleni.bivsi %}<details style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">Odjavljeni i budući zaposlenici ({{ zaposleni.bivsi|length }}) – ne ulaze u broj na stranici</summary>
+<div class="scroll" style="margin-top:10px"><table>
+<thead><tr><th>Ime i prezime</th><th>Funkcija</th><th class="br">Prijava</th><th class="br">Odjava</th><th></th></tr></thead>
+<tbody>{% for z in zaposleni.bivsi %}<tr><td><b>{{ z.ime_prezime }}</b></td><td>{{ z.funkcija }}</td><td class="br">{{ z.datum_prijave|date:"j. n. Y." }}</td><td class="br">{{ z.datum_odjave|date:"j. n. Y."|default:"–" }}</td>
+<td class="br"><a class="btn sek mali" href="{% url 'sadrzaj:zaposlenik' z.pk %}">Otvori</a></td></tr>{% endfor %}</tbody>
+</table></div></details>{% endif %}
+</section>{% endif %}
+
+{% if p.financije %}<section class="karta" aria-labelledby="h-fin">
+<div class="karta-glava"><h2 id="h-fin">Financije</h2>{% if p.financije == 2 %}<a class="btn" href="{% url 'sadrzaj:financije_nova' %}">+ Dodaj godinu</a>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Jednom godišnje, nakon predaje GFI-ja, upišite ukupne prihode i rashode. Dobit, marža, postotci i grafovi računaju se sami.</p>
+<div class="scroll"><table>
+<thead><tr><th>Godina</th><th class="br">Prihodi</th><th class="br">Rashodi</th><th class="br">Dobit prije poreza</th><th class="br">Marža</th><th class="br">Rast prihoda</th><th></th></tr></thead>
+<tbody>{% for r in financije %}<tr>
+<td><b>{{ r.o.godina }}.</b></td><td class="br">{{ r.prihodi }}</td><td class="br">{{ r.rashodi }}</td>
+<td class="br{% if r.gubitak %} crveno{% endif %}">{{ r.dobit }}</td><td class="br">{{ r.marza }}</td>
+<td class="br {% if r.pad %}crveno{% elif r.rast != '–' %}zeleno{% endif %}">{{ r.rast }}</td>
+<td class="br">{% if p.financije == 2 %}<a class="btn sek mali" href="{% url 'sadrzaj:financije_uredi' r.o.pk %}">Uredi</a> <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'financije' r.o.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7">Još nema upisanih godina.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>{% endif %}
+
+{% if p.novosti %}<section class="karta" aria-labelledby="h-nov">
+<div class="karta-glava"><h2 id="h-nov">Novosti</h2>{% if p.novosti == 2 %}<a class="btn" href="{% url 'sadrzaj:novost_nova' %}">+ Dodaj novost</a>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Na stranici se odmah vide tri najnovije objavljene novosti; starije su u istom popisu, do njih se dolazi pomicanjem (scroll) prema dolje.</p>
+<div class="scroll"><table>
+<thead><tr><th>Datum</th><th>Naslov</th><th>Kategorija</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for n in novosti %}<tr>
+<td style="white-space:nowrap">{{ n.datum|date:"j. n. Y." }}</td><td><b>{{ n.naslov }}</b></td><td>{{ n.get_kategorija_display }}</td>
+<td>{% if n.objavljeno %}<span class="oznaka">Objavljeno</span>{% else %}<span class="oznaka siva">Skriveno</span>{% endif %}{% if n.na_traci and n.objavljeno %} <span class="oznaka">Na traci</span>{% endif %}</td>
+<td class="br">{% if p.novosti == 2 %}<a class="btn sek mali" href="{% url 'sadrzaj:novost_uredi' n.pk %}">Uredi</a> <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'novost' n.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">Još nema novosti.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>{% endif %}
+
+{% if p.cijene %}<section class="karta" aria-labelledby="h-cij">
+<div class="karta-glava"><h2 id="h-cij">Cijene goriva (INA) i struje (HEP)</h2>
+{% if p.cijene == 2 %}<form method="post" action="{% url 'sadrzaj:osvjezi' %}" style="margin:0">{% csrf_token %}<button class="btn sek" type="submit">↻ Osvježi cijene sada</button></form>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Cijene se osvježavaju automatski jednom tjedno. Gumb ih povuče odmah s mzoe-gor.hr i hep.hr.</p>
+<div class="scroll"><table>
+<thead><tr><th>Gorivo</th><th class="br">Cijena</th><th class="br">Zadnja promjena</th><th class="br">Stanje na dan</th></tr></thead>
+<tbody>{% for g in gorivo %}<tr><td>INA {{ g.get_vrsta_display }}</td><td class="br">{{ g.cijena|floatformat:2 }} €/l</td>
+<td class="br {% if g.promjena < 0 %}crveno{% elif g.promjena > 0 %}zeleno{% endif %}">{% if g.promjena %}{{ g.promjena|floatformat:2 }}{% else %}–{% endif %}</td><td class="br">{{ g.datum|date:"j. n. Y." }}</td></tr>{% endfor %}
+{% if struja %}<tr><td>Električna energija (HEP, poduzetništvo)</td><td class="br">{{ struja.jedinstvena_tarifa|floatformat:4 }} €/kWh</td><td class="br">VT {{ struja.visa_tarifa|floatformat:4 }} · NT {{ struja.niza_tarifa|floatformat:4 }}</td><td class="br">vrijedi {{ struja.vrijedi_od|date:"j. n. Y." }} – {{ struja.vrijedi_do|date:"j. n. Y." }}</td></tr>{% endif %}
+</tbody></table></div>
+</section>{% endif %}
+{% endblock %}

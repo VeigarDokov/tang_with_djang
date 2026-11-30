@@ -2,3 +2,24 @@ db.sqlite3
 venv_tang_wit_djang  
 __pycache__
 *.pyc
+
+# lokalne sigurnosne kopije i arhive (ne idu na GitHub)
+*.bak
+*.tmp
+smart_relay_projekt.tar.gz
+db.sqlite3-journal
+
+# datoteke korisnika (ne idu na GitHub)
+privatne_datoteke/
+
+# rezultat collectstatic (radi se na posluzitelju)
+staticfiles/
+
+# tajni podaci (lozinka za e-poštu)
+.env
+
+# zapis gresaka (lokalno i na posluzitelju)
+logs/
+
+# arhive (font je vec raspakiran u static/smart_relay/fonts)
+*.zip

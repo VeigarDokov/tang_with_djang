@@ -1,0 +1,17 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Prijava{% endblock %}
+{% block sadrzaj %}
+<div style="max-width:420px;margin:30px auto">
+<div class="karta" style="padding:32px">
+<h1>Prijava</h1>
+<p class="pod">Za korisnike i administratore. Nakon prijave vidjet ćete svoje datoteke za preuzimanje ili upravljanje sadržajem.</p>
+{% if greska %}<div class="poruka error" role="alert">{{ greska }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+<input type="hidden" name="next" value="{{ next }}">
+<div class="polje"><label for="id_username">Korisničko ime</label><input type="text" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></div>
+<div class="polje"><label for="id_password">Lozinka</label><input type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+<button class="btn" type="submit" style="width:100%">Prijavi se</button>
+</form>
+</div>
+</div>
+{% endblock %}

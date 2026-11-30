@@ -1,0 +1,51 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Korisnik {{ k.get_username }}{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-kor">← Natrag</a></p>
+<h1>{{ k.get_full_name|default:k.get_username }}</h1>
+<p class="pod">Korisničko ime: <b>{{ k.get_username }}</b> · <span class="oznaka {{ ovl.klasa }}">{{ ovl.oznaka }}</span>{% if ovl.detalj %} <span class="pomoc">{{ ovl.detalj }}</span>{% endif %}{% if not k.is_active %} · <span class="oznaka siva">Račun je isključen</span>{% endif %}{% if k.last_login %} · zadnja prijava {{ k.last_login|date:"j. n. Y. H:i" }}{% else %} · još se nije prijavio{% endif %}</p>
+
+{% include "sadrzaj/_ovlasti.html" %}
+
+<section class="karta" aria-labelledby="h-dat">
+<div class="karta-glava"><h2 id="h-dat">Datoteke za preuzimanje</h2>{% if datoteke %}<span class="pomoc">{{ datoteke|length }} datotek{{ datoteke|length|pluralize:"a,e" }}</span>{% endif %}</div>
+<div class="scroll"><table>
+<thead><tr><th>Naziv</th><th>Vrsta</th><th class="br">Veličina</th><th class="br">Dodano</th><th></th></tr></thead>
+<tbody>{% for d in datoteke %}<tr>
+<td><b>{{ d.prikazni_naziv }}</b>{% if d.opis %}<br><span class="pomoc">{{ d.opis }}</span>{% endif %}</td>
+<td><span class="oznaka">{{ d.nastavak }}</span></td><td class="br">{{ d.velicina_tekst }}</td><td class="br">{{ d.dodano|date:"j. n. Y." }}</td>
+<td class="br"><a class="btn sek mali" href="{% url 'sadrzaj:preuzmi' d.pk %}">Preuzmi</a>{% if ureduje %} <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'datoteka' d.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">Korisnik još nema datoteka.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if ureduje %}<form method="post" enctype="multipart/form-data" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px" novalidate>{% csrf_token %}
+<input type="hidden" name="akcija" value="datoteka">
+<h3 style="margin:0 0 12px;font-size:16px;color:var(--g8)">Dodaj datoteku</h3>
+{% with f=datoteka_form.datoteka %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=datoteka_form.naziv %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=datoteka_form.opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<button class="btn" type="submit">⬆ Dodaj datoteku</button>
+</form>{% endif %}
+</section>
+
+{% if ureduje %}<div class="mreza" style="align-items:start">
+<form method="post" class="karta" novalidate>{% csrf_token %}<input type="hidden" name="akcija" value="podaci">
+<h2 style="margin-bottom:14px">Podaci korisnika</h2>
+<div class="mreza">{% with f=podaci_form.first_name %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=podaci_form.last_name %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% with f=podaci_form.email %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<label class="kvacica">{{ podaci_form.is_active }} {{ podaci_form.is_active.label }}</label>
+<button class="btn sek" type="submit">Spremi podatke</button>
+</form>
+<form method="post" class="karta" novalidate>{% csrf_token %}<input type="hidden" name="akcija" value="lozinka">
+<h2 style="margin-bottom:14px">Nova lozinka</h2>
+{% for e in lozinka_form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+{% with f=lozinka_form.new_password1 %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=lozinka_form.new_password2 %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<button class="btn sek" type="submit">Promijeni lozinku</button>
+</form>
+</div>
+{% endif %}
+
+{% if ureduje %}<section class="karta" style="border-color:#F3B8B2">
+<div class="karta-glava"><h2>Brisanje korisnika</h2><a class="btn opas mali" href="{% url 'sadrzaj:obrisi' 'korisnik' k.pk %}">Obriši korisnika</a></div>
+<p class="pomoc" style="margin:0">Briše se račun i sve njegove datoteke. Ako korisnika želite samo privremeno zaključati, maknite kvačicu „Račun je aktivan”.</p>
+</section>{% endif %}
+{% endblock %}

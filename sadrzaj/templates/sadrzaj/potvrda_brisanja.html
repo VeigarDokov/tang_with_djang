@@ -1,0 +1,10 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Brisanje{% endblock %}
+{% block sadrzaj %}
+<div class="karta" style="max-width:560px">
+<h1>Obrisati {% if vrsta == "financije" %}financijsku godinu{% elif vrsta == "datoteka" %}datoteku{% elif vrsta == "korisnik" %}korisnika{% elif vrsta == "upit" %}upit{% else %}novost{% endif %}?</h1>
+<p><b>{% if vrsta == "korisnik" %}{{ objekt.get_username }}{% if objekt.get_full_name %} ({{ objekt.get_full_name }}){% endif %}{% else %}{{ objekt }}{% endif %}</b></p>
+<p class="pod">Brisanje je trajno i ne može se poništiti.{% if vrsta == "korisnik" %} Obrisat će se i sve datoteke ovog korisnika ({{ objekt.datoteke.count }}).{% elif vrsta == "datoteka" %} Korisnik je više neće moći preuzeti.{% elif vrsta == "upit" %} Upit će nestati iz popisa.{% else %} Podatak će odmah nestati sa stranice.{% endif %}</p>
+<form method="post" class="gumbi">{% csrf_token %}<button class="btn opas" type="submit">Da, obriši</button><a class="btn sek" href="{{ natrag }}">Odustani</a></form>
+</div>
+{% endblock %}

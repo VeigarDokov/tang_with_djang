@@ -1,538 +1,915 @@
-{% extends 'rango/base.html' %}
+<!DOCTYPE html>
 {% load static %}
-{% load rango_template_tags %}
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Smart Relay d.o.o. – Građenje stambenih i nestambenih zgrada</title>
+<meta name="description" content="Smart Relay d.o.o. iz Sinja: građenje stambenih i nestambenih zgrada i elektroinstalacije za tvrtke i javni sektor (B2B i B2G) u Splitsko-dalmatinskoj i Zagrebačkoj županiji te cijeloj Hrvatskoj.">
+<meta name="theme-color" content="#1F3D12">
+<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+<!-- IBM Plex Sans je na vlastitom posluzitelju (static/smart_relay/fonts), bez poziva prema Googleu -->
+<link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261130u" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261130u" rel="stylesheet">
+<!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
+<meta name="sr-ga" content="G-T6SLF6GEFX">
+</head>
+<body>
+<div class="sr-lang" data-lang="hr">
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2A2E2B; font-size: 15px; line-height: 1.6; background: #ffffff">
 
-<title>{% block title_block %}Smart-Relay d.o.o{% endblock %} </title>
+<div class="sr-topbar" style="background: #17191A; color: #C9CEC6; font-size: 13px; padding: 8px max(5vw, 16px)">
+<div class="sr-top-mob" style="display: none"><div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #3A6F1F; border-radius: 8px; padding: 3px" role="group" aria-label="Jezik / Language">
+<button type="button" data-set-lang="hr" aria-pressed="true" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: #3A6F1F; color: #ffffff">HR</button>
+<button type="button" data-set-lang="en" aria-pressed="false" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: transparent; color: #1F3D12">EN</button>
+</div><a href="/prijava/" class="sr-login" aria-label="Prijava" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 14px; border-left: 1px solid #E3E6DF; color: #1F3D12; font-size: 14px; font-weight: 700; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg><span class="sr-login-t">Prijava</span></a></div>
+<div class="sr-top" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; justify-content: space-between">
+<div class="sr-top-side" style="display: flex; flex-wrap: wrap; gap: 8px 24px; flex: 1 1 0">
+<span>Luka 3, 21230 Sinj</span>
+<a href="mailto:info@smart-relay.hr" style="color: #ffffff">info@smart-relay.hr</a>
+</div>
+<div class="sr-top-right" style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px">
+<div class="sr-top-side" style="text-align: right; line-height: 1.35"><div>pon. – pet. 8.00 – 16.00</div><div>državnim praznicima ne radimo</div></div>
+</div>
+</div>
+</div>
 
-{% block body_block %}
-        </header>
-        <!-- Ponuda Section-->
-        <section class="page-section portfolio" id="ponuda">
-            <div class="container">
-                <!-- Section Heading-->
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">PONUDA</h2>
-                <!-- Icon Divider-->
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- Portfolio Grid Items-->
-                <div class="row justify-content-center">
+<header class="sr-hdr" style="position: sticky; top: 0; z-index: 5; background: #ffffff; border-bottom: 1px solid #E3E6DF; padding: 10px max(5vw, 16px) 0">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 10px">
+<a href="/" style="display: flex; align-items: center; gap: 14px">
+<span class="sr-logo-wrap" style="position: relative; display: block; height: 56px"><img src="{% static 'smart_relay/logo.png' %}" alt="Smart Relay logo" style="height: 56px; width: auto; display: block"><img src="{% static 'smart_relay/bulb_yellow.png' %}" alt="" aria-hidden="true" class="sr-glow" style="position: absolute; left: 0; top: 0; height: 56px; width: auto; display: block"></span>
+<span class="sr-sub" style="display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-weight: 800; font-size: 15px; color: #17191A">Smart Relay d.o.o.</span>
+<span class="sr-sub" style="font-size: 13px; color: #5A615B">Građenje stambenih i nestambenih zgrada</span>
+</span>
+</a>
+<div class="sr-search" role="search" data-lang-search="hr"><label for="sr-q-hr" class="sr-vh">Pretražite stranicu</label><svg class="sr-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="sr-q-hr" class="sr-search-input" type="search" placeholder="Pretražite stranicu…" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sr-q-hr-lista"><ul id="sr-q-hr-lista" class="sr-search-res" role="listbox" aria-label="Pretražite stranicu" hidden></ul></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+<a href="#kontakt" class="sr-btn sr-cta" style="background: #3A6F1F; color: #ffffff; padding: 12px 22px; border-radius: 6px; font-size: 13px; font-weight: 700">Zatražite ponudu</a>
+<div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #3A6F1F; border-radius: 8px; padding: 3px" role="group" aria-label="Jezik / Language">
+<button type="button" data-set-lang="hr" aria-pressed="true" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: #3A6F1F; color: #ffffff">HR</button>
+<button type="button" data-set-lang="en" aria-pressed="false" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: transparent; color: #1F3D12">EN</button>
+</div>
+<a href="/prijava/" class="sr-login" aria-label="Prijava" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 14px; border-left: 1px solid #E3E6DF; color: #1F3D12; font-size: 14px; font-weight: 700; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg><span class="sr-login-t">Prijava</span></a>
+</div>
+</div>
+<details class="sr-mnav" style="border-top: 1px solid #E3E6DF">
+<summary style="display: flex; align-items: center; gap: 10px; padding: 12px 0; font-weight: 700; color: #1F3D12; font-size: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Izbornik</summary>
+<nav style="padding-bottom: 8px">
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#usluge">Gradnja</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#elektro">Elektroinstalacije</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#o-nama">O nama</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#podrucja">S kim radimo</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#reference">Reference</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#financije">Financije</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#novosti">Novosti</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#kontakt">Kontakt</a>
+<button type="button" class="sr-wt-nav" data-wt-open aria-haspopup="dialog" style="display: flex; width: 100%; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px; text-align: left">Web trgovina<span class="sr-wt-oznaka">Uskoro</span></button>
+</nav>
+</details>
+<nav class="sr-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 13px; border-top: 1px solid #E3E6DF; padding: 10px 0">
+<a href="#usluge">Gradnja</a>
+<a href="#elektro">Elektroinstalacije</a>
+<a href="#o-nama">O nama</a>
+<a href="#podrucja">S kim radimo</a>
+<a href="#reference">Reference</a>
+<a href="#financije">Financije</a>
+<a href="#novosti">Novosti</a>
+<a href="#kontakt">Kontakt</a>
+<button type="button" class="sr-wt-nav" data-wt-open aria-haspopup="dialog">Web trgovina<span class="sr-wt-oznaka">Uskoro</span></button>
+</nav>
+</div>
+</header>
+{% include "rango/partials/sr_traka.html" with d=sr.hr lang="hr" %}
+<section style="background: #1F3D12; color: #ffffff; overflow: hidden">
+<div class="sr-hero-in" style="max-width: 1240px; margin: 0 auto; padding: 64px max(5vw, 16px) 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 440px">
+<p class="sr-in" style="margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #B5D69B">Splitsko-dalmatinska i Zagrebačka županija · cijela Hrvatska</p>
+<h1 class="sr-hero-h sr-in" style="margin: 0; font-size: 40px; line-height: 1.03; font-weight: 800; text-wrap: balance">Građenje stambenih i nestambenih zgrada</h1>
+<p class="sr-in2" style="margin: 24px 0 0; max-width: 580px; font-size: 15px; color: #DCE6D4">Za tvrtke, investitore i javne naručitelje izvodimo sve vrste građevinskih radova na stambenim, poslovnim i industrijskim objektima, od zemljanih i betonskih radova do instalacija i završnih radova.</p>
+<div class="sr-in3" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a href="#kontakt" class="sr-lime" style="background: #B5D69B; color: #13280B; padding: 16px 28px; border-radius: 6px; font-weight: 800">Zatražite ponudu</a>
+<a href="#elektro" class="sr-ghost" style="border: 1.5px solid rgba(255,255,255,.6); color: #ffffff; padding: 15px 28px; border-radius: 6px; font-weight: 600">Elektroinstalacije</a>
+</div>
+</div>
+<div class="sr-art2" style="flex: 1 1 460px; display: flex; justify-content: center">
+<svg viewBox="0 0 640 500" width="100%" style="max-width: 640px; display: block" role="img" aria-label="Zgrada u gradnji: autopumpa betonira ploču na vrhu, dizalica podiže teret, na vrhu zgrade vijori transparent Smart Relaya, radnici rade na skeli, a električar spaja ormar na ulazu u zgradu">
+<rect x="0" y="452" width="640" height="48" fill="#13280B"></rect>
+<rect x="0" y="440" width="640" height="12" rx="6" fill="#B5D69B"></rect>
+<path d="M560 440 V50 M560 50 V12 M300 50 H640 M300 50 L560 12 L640 50" fill="none" stroke="#FFD640" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M552 440 L568 400 L552 360 L568 320 L552 280 L568 240 L552 200 L568 160 L552 120 L568 80 L552 50" fill="none" stroke="#FFD640" stroke-width="2"></path>
+<rect x="540" y="426" width="40" height="14" rx="2" fill="#8FBF6B"></rect>
+<rect x="548" y="52" width="24" height="18" rx="2" fill="#B5D69B"></rect>
+<rect x="608" y="52" width="26" height="22" rx="2" fill="#8FBF6B"></rect>
+<rect x="492" y="52" width="16" height="8" rx="1" fill="#B5D69B"></rect>
+<path class="sr-cable" d="M500 60 V330" stroke="#DDEBD1" stroke-width="2"></path>
+<g class="sr-load"><path d="M500 324 L486 330 M500 324 L514 330" stroke="#DDEBD1" stroke-width="1.5"></path><rect x="484" y="330" width="32" height="22" rx="1" fill="#E0B97A"></rect><path d="M484 337 H516" stroke="#8B5E34" stroke-width="1.5"></path><path d="M484 344 H516" stroke="#8B5E34" stroke-width="1.5"></path></g>
+<rect x="230" y="200" width="220" height="240" fill="#ffffff"></rect>
+<rect x="226" y="276" width="228" height="8" fill="#C9D3C2"></rect>
+<rect x="226" y="356" width="228" height="8" fill="#C9D3C2"></rect>
+<rect x="250" y="220" width="36" height="40" rx="2" fill="#3A6F1F"></rect><rect x="312" y="220" width="36" height="40" rx="2" fill="#B5D69B"></rect><rect x="374" y="220" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="250" y="300" width="36" height="40" rx="2" fill="#B5D69B"></rect><rect x="312" y="300" width="36" height="40" rx="2" fill="#3A6F1F"></rect><rect x="374" y="300" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="374" y="382" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="300" y="380" width="40" height="60" fill="#1F3D12"></rect>
+<rect x="296" y="372" width="48" height="8" fill="#3A6F1F"></rect>
+<path d="M382 192 V104 M448 192 V104 M382 108 H448" stroke="#FFD640" stroke-width="3" stroke-linecap="round"></path>
+<g class="sr-wave" style="transform-origin: 415px 110px">
+<rect x="384" y="110" width="62" height="54" rx="2" fill="#ffffff" stroke="#3A6F1F" stroke-width="2"></rect>
+<image href="{% static 'smart_relay/logo.png' %}" x="394" y="112" width="42" height="32"></image>
+<text x="415" y="157" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="800" fill="#1F3D12">smart-relay.hr</text>
+</g>
+<rect x="226" y="192" width="228" height="8" fill="#E0B97A"></rect>
+<rect class="sr-fill" x="228" y="192" width="224" height="6" fill="#9DAA94"></rect>
+<path d="M240 170 V192 M300 170 V192 M360 170 V192" stroke="#8FBF6B" stroke-width="3"></path>
+<path d="M384 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M426 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M468 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M384 436 L426 356 M426 436 L468 356" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><path d="M384 356 L426 276 M426 356 L468 276" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><path d="M384 276 L426 196 M426 276 L468 196" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><rect x="378" y="196" width="96" height="6" rx="1" fill="#E0B97A"></rect><rect x="378" y="276" width="96" height="6" rx="1" fill="#E0B97A"></rect><rect x="378" y="356" width="96" height="6" rx="1" fill="#E0B97A"></rect>
+<rect x="20" y="410" width="160" height="16" rx="3" fill="#0C1A07"></rect>
+<path d="M20 410 V376 Q20 368 28 368 H62 L72 390 V410 Z" fill="#B5D69B"></path>
+<path d="M28 376 H58 L65 390 H28 Z" fill="#1F3D12"></path>
+<rect x="76" y="382" width="100" height="28" rx="3" fill="#DDEBD1"></rect>
+<path d="M78 410 L60 438 M176 410 L194 438" stroke="#8FBF6B" stroke-width="4"></path>
+<circle cx="40" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle><circle cx="120" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle><circle cx="156" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle>
+<path d="M128 378 L158 222" stroke="#8FBF6B" stroke-width="11" stroke-linecap="round"></path>
+<path d="M158 222 L262 112" stroke="#8FBF6B" stroke-width="9" stroke-linecap="round"></path>
+<path d="M262 112 L330 120" stroke="#8FBF6B" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="128" cy="378" r="10" fill="#B5D69B"></circle><circle cx="158" cy="222" r="6" fill="#1F3D12"></circle><circle cx="262" cy="112" r="5" fill="#1F3D12"></circle>
+<path class="sr-pour" d="M330 120 V188" stroke="#C9D3C2" stroke-width="6" stroke-linecap="round"></path>
+<g class="sr-work"><path d="M346 192 L349 168 M358 192 L355 168" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="340" y="130" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M340 150 H364" stroke="#FFD640" stroke-width="3"></path><circle cx="352" cy="118" r="9" fill="#E8C8A8"></circle><path d="M341 116 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="339" y="114" width="26" height="4" rx="2" fill="#FFD640"></rect><path d="M346 150 L334 160 M358 150 L336 168" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path></g>
+<rect x="392" y="230" width="6" height="40" rx="1" fill="#E0B97A"></rect>
+<g><path d="M442 276 L445 252 M454 276 L451 252" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="436" y="214" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M436 234 H460" stroke="#FFD640" stroke-width="3"></path><circle cx="448" cy="202" r="9" fill="#E8C8A8"></circle><path d="M437 200 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="435" y="198" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-ham" style="transform-origin: 442px 226px"><path d="M442 226 L414 236" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><path d="M416 236 L400 240" stroke="#8B5E34" stroke-width="4" stroke-linecap="round"></path><rect x="398" y="232" width="8" height="14" rx="2" fill="#0C1A07"></rect></g></g>
+<g><path d="M406 356 L409 332 M418 356 L415 332" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="400" y="294" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M400 314 H424" stroke="#FFD640" stroke-width="3"></path><circle cx="412" cy="282" r="9" fill="#E8C8A8"></circle><path d="M401 280 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="399" y="278" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-scr" style="transform-origin: 404px 306px"><path d="M404 306 L392 320" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><rect x="384" y="318" width="14" height="5" rx="1" fill="#C9D3C2"></rect></g></g>
+<rect x="252" y="384" width="32" height="52" rx="2" fill="#DDEBD1" stroke="#8FBF6B" stroke-width="2"></rect>
+<path d="M252 386 L238 392 V430 L252 434 Z" fill="#B5D69B"></path>
+<rect x="257" y="392" width="22" height="6" fill="#3A6F1F"></rect><rect x="257" y="404" width="22" height="6" fill="#3A6F1F"></rect><rect x="257" y="416" width="22" height="6" fill="#3A6F1F"></rect>
+<path d="M261 393 v4 M266 393 v4 M271 393 v4 M276 393 v4 M261 405 v4 M266 405 v4 M271 405 v4" stroke="#FFD640" stroke-width="2"></path>
+<path class="sr-wire" d="M268 436 V446 H130" fill="none" stroke="#FFD640" stroke-width="3"></path>
+<g><path d="M208 440 L211 416 M220 440 L217 416" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="202" y="378" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M202 398 H226" stroke="#FFD640" stroke-width="3"></path><circle cx="214" cy="366" r="9" fill="#E8C8A8"></circle><path d="M203 364 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="201" y="362" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-scr" style="transform-origin: 222px 384px"><path d="M222 384 L246 392" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><path d="M246 392 L258 396" stroke="#FFD640" stroke-width="3" stroke-linecap="round"></path></g></g>
+<path class="sr-pulse" d="M262 392 l3 4 l4 -2 l-2 4 l4 3 l-5 0 l-1 5 l-2 -4 l-4 2 l2 -4 z" fill="#FFD640"></path>
+</svg>
+</div>
+</div>
+<div style="background: #13280B; border-top: 1px solid rgba(181,214,155,.25)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px max(5vw, 16px); display: flex; flex-wrap: wrap; align-items: center; gap: 18px 56px">
+<div><span style="font-size: 20px; font-weight: 800; color: #B5D69B">B2B · B2G</span><span style="margin-left: 10px; color: #DCE6D4">tvrtke i javni sektor</span></div>
+<div><span style="font-size: 20px; font-weight: 800; color: #B5D69B">NKD 41.00</span><span style="margin-left: 10px; color: #DCE6D4">pretežita djelatnost</span></div>
+</div>
+</div>
+</section>
 
-                    <!-- Portfolio Item 4 -->
-                    <div class="col-md-6 col-lg-4 mb-5 mb-lg-0">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal4">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">ELEKTRO INSTALACIJE</h1>
-                            <!--<img class="img-fluid" src="{% static 'assets/ei10.png' %}" alt="..." />-->
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 2 -->
-                    <div class="col-md-6 col-lg-4 mb-5">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal2">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">KNX INSTALACIJE</h1>
-                            <!--<img class="img-fluid" src="{% static 'assets/sh10.png' %}" alt="..." />-->
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 3-->
-                    <div class="col-md-6 col-lg-4 mb-5">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal3">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">SOLARNI PANELI</h1>
-                            <!--<img class="img-fluid" src="{% static 'assets/sp10.png' %}""assets/img/portfolio/circus.png" alt="..."
-                            />-->
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 5 -->
-                    <div class="col-md-6 col-lg-4 mb-5 mb-md-0">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal5">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">VIDEONADZOR</h1>
-                            <!--<img class="img-fluid" src="{% static 'assets/vn10.png' %}" alt="..." />-->
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 1-->
-                    <div class="col-md-6 col-lg-4 mb-5">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal1">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">ALARMNI SUSTAVI</h1>
-                            <!--<img class="img-fluid" src="{% static 'assets/p4.png' %}" alt="..." />-->
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 6 -->
-                    <div class="col-md-6 col-lg-4">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal6">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100" style="background-color: green">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-lightbulb"></i></div>
-                            </div>
-                            <h1 style="color: green">UGRADNJA KLIMA UREĐAJA</h1>
-                            <!--<img class="img-fluid" src="" alt="..." />-->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- O nama Section-->
-        <section class="page-section text-white mb-0" style="background-color: green" id="o_nama">
-            <div class="container">
-                <!-- About Section Heading-->
-                <h2 class="page-section-heading text-center text-uppercase text-white">O Nama</h2>
-                <!-- Icon Divider-->
-                <div class="divider-custom divider-light">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-lightbulb"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- About Section Content-->
-                <div class="row">
-                    <div class=""><p style="white-space: pre-wrap; font-size: 17px; text-align: justify; overflow: hidden">Dobrodošli na Smart Relay, vašeg partnera u svijetu elektroinstalacija i pametnih rješenja. Sa sjedištem u Hrvatskoj, naša tvrtka se ponosi širokim spektrom usluga u području elektroinstalacija, pametnih kuća i električnih instalacija u industrijskom sektoru. Stručnost i inovacije s više od trideset stručnjaka i inženjera, Smart Relay donosi dugogodišnje iskustvo i stručnost u svaki projekt. Naša posvećenost inovacijama omogućava nam da pratimo najnovije trendove u industriji te pružamo cutting-edge rješenja koja odgovaraju Vašim potrebama. Bavimo se elektroinstalacijama na svim razinama, od stambenih objekata do industrijskih postrojenja. Kvaliteta, pouzdanost i brza implementacija osiguravaju da vaši električni sustavi rade učinkovito i sigurno. Uz Smart Relay, Vaš dom postaje pametan dom. Integriramo najnovije tehnologije kako biste imali potpunu kontrolu nad rasvjetom, grijanjem, sigurnosnim sustavima i mnogo više, pružajući vam udobnost i energetsku učinkovitost. Naš tim inženjera ima iskustvo u pružanju električnih rješenja za industrijski sektor. Bilo da se radi o održavanju postojećih sustava ili implementaciji novih tehnologija, Smart Relay je pouzdan partner za električne instalacije u industriji. Vizija Smart Relay je posvećena rastu i napretku. Želimo biti lideri u sektoru elektroinstalacija i pametnih rješenja te nastaviti pružati vrhunsku uslugu našim klijentima. Obratite nam se s povjerenjem za Vaše elektroinstalacije i pametna rješenja. Smart Relay - Vaš partner za svijet električne sigurnosti i inovacija.</p></div>
-                </div>
-                <!-- About Section Button
-                <div class="text-center mt-4">
-                    <a class="btn btn-xl btn-outline-light" href="https://startbootstrap.com/theme/freelancer/">
-                        <i class="fas fa-download me-2"></i>
-                        Free Download!
-                -->
-                    </a>
-                </div>
-            </div>
-        </section>
-        <!-- Image Slide Galerija Section -->
-        <section class="page-section bg-dark text-white text-center" id="galerija">
-            <h2 class="page-section-heading text-uppercase">Galerija</h2>
-            <!-- Icon Divider-->
-            <div class="divider-custom divider-light">
-                <div class="divider-custom-line"></div>
-                <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                <div class="divider-custom-line"></div>
-            </div>
-            <div class="container">
-              <div id="carouselExample" class="carousel slide">
-                <div class="carousel-inner">
-                  <div class="carousel-item active">
-                    <img src="{% static 'p1.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p2.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p3.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p4.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p5.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p6.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p7.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p8.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p9.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p10.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p11.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p12.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p13.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p14.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p15.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p16.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p17.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p18.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p19.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p20.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p21.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p22.jpg' %}" class="" alt="...">
-                  </div>
-                  <div class="carousel-item">
-                    <img src="{% static 'p23.jpg' %}" class="" alt="...">
-                  </div>
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Next</span>
-                </button>
-              </div>
-            </div>
-        </section>
-        <!-- Contact Section-->
-        <section class="page-section" id="kontakt">
-            <div class="container">
-                <!-- Contact Section Heading-->
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Kontakt</h2>
-                <!-- Icon Divider-->
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- Contact Section Form-->
-                <div class="row justify-content-center">
-                    <div class="col-lg-8 col-xl-7">
-                        <form class="" method="post">
-                            {% csrf_token %}
-                            <div class="mb-3">
-                              <label for="name" class="form-label">Ime | Prezime</label>
-                              <input name="name" type="text" class="form-control" id="name" required placeholder="">
-                            </div>
-                            <div class="mb-3">
-                              <label for="email" class="form-label">E-mail addresa</label>
-                              <input name="email" type="email" class="form-control" id="email" required placeholder="e-mail">
-                            </div>
-                            <div class="mb-3">
-                              <label for="subject" class="form-label">Tema | Kontakt br.</label>
-                              <input name="subject" type="text" class="form-control" id="subject" required placeholder="">
-                            </div>
-                            <div class="mb-3">
-                              <label for="message" class="form-label">Upit</label>
-                              <textarea name="message" class="form-control" id="message" required rows="3"></textarea>
-                            </div>
-                            <button class="btn btn-l" style="background-color: green; color: white" id="submitButton" type="submit">Pošalji</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Portfolio Modals-->
-        <!-- Portfolio Modal 1-->
-        <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" aria-labelledby="portfolioModal1" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Alarmni sustavi</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/sr11.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>Alarmni sustav</b> je tehnološki sustav koji se koristi za detekciju, signalizaciju i upozoravanje na neželjene situacije ili događaje, kao što su provala, požar, plinovi ili drugi sigurnosni rizici.
+<section id="usluge" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12; max-width: 560px; text-wrap: balance"><span class="sr-mini sr-mini-gradnja" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect class="k k1" x="6" y="15.5" width="12" height="5"/><rect class="k k2" x="6" y="10.5" width="12" height="5"/><rect class="k k3" x="6" y="5.5" width="12" height="5"/></svg></span>Gradimo objekte za stanovanje i poslovanje</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">Poslujemo isključivo B2B i B2G: s tvrtkama, investitorima i javnim sektorom. Sve radove na objektu koordiniramo na jednom mjestu, pa su rokovi i odgovornost jasni.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
 
-<b>Detekcija:</b> Alarmni sustavi koriste različite senzore i detektore kako bi otkrili prisutnost opasnosti ili neželjenih situacija. To mogu biti senzori pokreta, magnetski kontaktni senzori, dimni detektori, plinski detektori ili drugi senzori specifični za određeni rizik.
+<div class="sr-card sr-big" style="background: #1F3D12; color: #ffffff; border-radius: 12px; padding: 40px 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 68px; height: 68px; border-radius: 50%; background: #B5D69B; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h14V9.5M10 20v-6h4v6"></path></svg></div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.15">Građenje stambenih zgrada</h3>
+<p style="margin: 0; color: #DCE6D4">Obiteljske kuće, stambene i stambeno-poslovne zgrade te apartmani. Vodimo gradnju prema projektu i dogovorenoj dinamici.</p>
+</div>
 
-<b>Signalizacija:</b> Kada alarmni sustav detektira opasnost, aktivira se signalizacija koja upozorava korisnike ili nadležne osobe o potencijalnom problemu. To može uključivati zvučne sirene, svjetlosne signale ili obavijesti putem mobilnih aplikacija ili centralnih nadzornih postaja.
+<div class="sr-card sr-big" style="background: #3A6F1F; color: #ffffff; border-radius: 12px; padding: 40px 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 68px; height: 68px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3"></path></svg></div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.15">Građenje nestambenih zgrada</h3>
+<p style="margin: 0; color: #E4EEDC">Poslovni, uslužni, turistički i industrijski objekti u svim fazama gradnje.</p>
+</div>
 
-<b>Upozoravanje:</b> Glavna svrha alarmnih sustava je upozoriti ljude na prisutnost opasnosti i potaknuti ih na poduzimanje odgovarajućih mjera zaštite ili evakuaciju. Upozorenja se mogu slati putem telefonskih poziva, SMS poruka, e-pošte ili drugih komunikacijskih kanala.
+</div>
+<h3 style="margin: 40px 0 14px; font-size: 16px; color: #1F3D12">Radovi koje izvodimo</h3>
+<ul class="sr-works" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px">
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Pripremni i zemljani radovi</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Betonski i armiranobetonski radovi</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Tesarski radovi i oplate</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Zidarski radovi</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Instalacijski radovi</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Završni radovi</li>
+</ul>
+</div>
+</section>
 
-<b>Prevencija krađa i provala:</b> Alarmni sustavi često se koriste za prevenciju krađa i provala u stambenim, poslovnim i industrijskim objektima. Prisutnost alarmnog sustava može djelovati kao odvraćajući faktor za potencijalne provalnike i smanjiti rizik od gubitka imovine ili materijalne štete.
+<section id="elektro" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #3A6F1F; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 80px; align-items: flex-start; margin-bottom: 48px">
+<div style="flex: 1 1 460px">
+<span style="display: inline-block; background: #B5D69B; color: #13280B; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Naša najtraženija usluga</span>
+<h2 class="sr-h2" style="margin: 0 0 18px; font-size: 28px; line-height: 1.05; font-weight: 800; text-wrap: balance"><span class="sr-mini sr-mini-elektro" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="munja" fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Elektroinstalacije</h2>
+<p style="margin: 0; max-width: 560px; color: #E4EEDC">Pružamo visokostručne usluge u području elektroinstalacija jake i slabe struje, uz dosljedno poštivanje tehničkih standarda, ugovornih obveza i najviših kriterija kvalitete. Uz vlastiti tim brzo angažiramo dodatni stručni kadar putem mreže partnerskih tvrtki, pa učinkovito vodimo i najopsežnije projekte.</p>
+</div>
+<ul style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); grid-auto-rows: 1fr; gap: 12px">
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Jaka i slaba struja</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Razvodni ormari</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Rasvjeta</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Uzemljenje</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Industrijske instalacije</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Ispitivanja i mjerenja</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Certifikati</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Održavanje sustava</li>
+</ul>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
 
-<b>Zaštita od požara i plina:</b> Alarmni sustavi također mogu detektirati prisutnost dima, visoke temperature ili opasnih plinova, te upozoriti korisnike na potencijalnu požarnu ili plinsku opasnost. Brza reakcija može spasiti živote i spriječiti širenje požara ili trovanje plinovima.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-5h6v5"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">KNX pametne instalacije</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Rasvjeta, grijanje, rolete i sigurnost u jednom sustavu.</p>
+</div>
 
-<b>Povezanost s nadzornim centrima:</b> Napredniji alarmni sustavi mogu biti povezani s centralnim nadzornim centrima ili sigurnosnim službama koje pružaju 24-satni nadzor i reakciju na alarme. Ovi nadzorni centri mogu pratiti stanje alarmnih sustava i koordinirati hitne intervencije u slučaju potrebe.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1"></rect><path d="M3 15h18M9 10v10M15 10v10M12 2v4M6 4.5l1.5 1.5M18 4.5L16.5 6"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">Solarne elektrane</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Fotonaponski sustavi za objekte, s priključkom na mrežu.</p>
+</div>
 
-Alarmni sustavi su ključni zaštita od opasnosti i rizika te pružaju sigurnost, mir i zaštitu imovine kako u domaćinstvima tako i u poslovnim okruženjima. Ispravno projektirani, instalirani i održavani alarmni sustavi mogu spriječiti štetu, spašavati živote i osigurati osjećaj sigurnosti i zaštite.
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white"  data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Portfolio Modal 2-->
-        <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" aria-labelledby="portfolioModal2" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">KNX INSTALACIJE</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l13-3 2 6-13 3z"></path><path d="M7 12.5V17H3M18 8l3-1v5l-3-1"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">Videonadzor i alarmi</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Kamere, snimači i protuprovalni alarmi s pristupom putem mobitela.</p>
+</div>
 
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/p2.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>KNX</b> je globalni standard za pametne kućne i zgrade. To su sustavi koji omogućuje integraciju različitih električnih uređaja i sustava kako bi se postigla veća učinkovitost, sigurnost i udobnost u prostoru.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="9" rx="1.5"></rect><path d="M6 11h12M7 18c1-1 1-2 0-3M12 19c1-1 1-3 0-4M17 18c1-1 1-2 0-3"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">Klimatizacija</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Ugradnja i servis klimauređaja i dizalica topline.</p>
+</div>
 
-<b>Standardizacija:</b> KNX je standardizirani protokol za pametne kuće i zgrade, koji omogućuje interoperabilnost između različitih proizvođača uređaja.
+</div>
+</div>
+</section>
 
-<b>Fleksibilnost:</b> KNX omogućuje integraciju različitih sustava kao što su rasvjeta, grijanje, klimatizacija, sigurnosni sustavi, kontrola prozora i roleta, audio/video sustavi...
+<section class="sr-sec" style="padding: 96px max(5vw, 16px); background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 class="sr-h2" style="margin: 0 0 48px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-koraci" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="crta" d="M4 12h16"/><circle class="c c1" cx="4" cy="12" r="2.6" fill="currentColor"/><circle class="c c2" cx="12" cy="12" r="2.6" fill="currentColor"/><circle class="c c3" cx="20" cy="12" r="2.6" fill="currentColor"/></svg></span>Kako radimo</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); border-radius: 12px; overflow: hidden">
+<div style="background: #EEF4E8; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #1F3D12">Uvid i ponuda</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Pregledamo projekt ili lokaciju i šaljemo jasnu ponudu s rokovima.</p></div>
+<div style="background: #B5D69B; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #13280B">Priprema</h3><p style="margin: 0; color: #24401A; font-size: 14px">Usklađujemo gradnju i instalacije s investitorom, projektantima i nadzorom.</p></div>
+<div style="background: #3A6F1F; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #ffffff">Gradnja i instalacije</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">Izvodimo građevinske, instalacijske i završne radove prema dinamici i propisima.</p></div>
+<div style="background: #1F3D12; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #ffffff">Primopredaja i servis</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">Mjerenja, dokumentacija i primopredaja objekta, a nakon toga održavanje.</p></div>
+</div>
+</div>
+</section>
 
-<b>Smanjenje troškova i energetska učinkovitost:</b> Integracija različitih sustava putem KNX-a može rezultirati smanjenjem troškova energije i povećanjem energetske učinkovitosti zgrade kroz automatizaciju i optimizaciju potrošnje energije.
+<section id="o-nama" class="sr-reveal sr-sec" style="background: #1F3D12; color: #ffffff; padding: 96px max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 480px">
+<h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; max-width: 540px; text-wrap: balance"><span class="sr-mini sr-mini-zupcanik" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="kotac"><circle cx="12" cy="12" r="6.5" stroke-width="3.5" stroke-dasharray="2.55 1.85"/><circle cx="12" cy="12" r="2.6"/></g></svg></span>Svi građevinski radovi na jednom mjestu</h2>
+<p style="margin: 0 0 18px; max-width: 560px; color: #E4EEDC">Smart Relay je građevinska tvrtka iz Sinja. Pretežita djelatnost nam je građenje stambenih i nestambenih zgrada (NKD 41.00). Tim od {{ sr.hr.zaposleni.tim }}, među kojima su inženjeri građevinarstva i elektrotehnike, tesari i elektroinstalateri, pokriva sve faze gradnje.</p>
+<p style="margin: 0; max-width: 560px; color: #E4EEDC">Uspješna realizacija projekata javne nabave te suradnja s domaćim i međunarodnim partnerima omogućile su nam stabilan rast i pozicioniranje kao pouzdanog izvođača i kooperanta. Poslujemo isključivo B2B i B2G, a kapacitete usmjeravamo na izravnu suradnju s investitorima na srednjim i velikim projektima.</p>
+</div>
+<div style="flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #3A6F1F; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Kvaliteta</div><div style="font-size: 13px; color: #DCE6D4; margin-top: 6px">Izvedba prema normama i projektu</div></div>
+<div style="background: #B5D69B; color: #13280B; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Pouzdanost</div><div style="font-size: 13px; color: #24401A; margin-top: 6px">Dogovoreni rokovi i jedna osoba za kontakt</div></div>
+<div style="background: #ffffff; color: #1F3D12; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Brzina</div><div style="font-size: 13px; color: #4A5A42; margin-top: 6px">Vlastite ekipe na terenu</div></div>
+<div style="background: #2C5418; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Inovacije</div><div style="font-size: 13px; color: #DCE6D4; margin-top: 6px">Pametne kuće i energetska učinkovitost</div></div>
+</div>
+</div>
+</section>
 
-<b>Udobnost i sigurnost:</b> KNX sustavi omogućuju korisnicima daljinsko upravljanje i nadzor nad različitim aspektima njihovog doma ili zgrade putem pametnih telefona, tableta ili računala, pružajući veću udobnost i sigurnost.
+<section id="podrucja" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-ljudi" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="8" cy="8" r="3"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6"/></g><g class="p2"><circle cx="16.5" cy="8.5" r="2.6"/><path d="M14.5 14.4c.6-.3 1.3-.4 2-.4 3 0 5 2.3 5 6"/></g></svg></span>S kim radimo</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">Poslujemo isključivo B2B i B2G: radove izvodimo za poduzeća i javni sektor. Ne preuzimamo poslove za privatne osobe.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 18px">
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Investitori</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Gradnja stambenih i poslovnih objekata za tržište i vlastito poslovanje.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Javni i sektorski naručitelji</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Državna tijela, jedinice lokalne i područne samouprave, javne ustanove te sektorski naručitelji iz energetike, vodoopskrbe i prometa, u postupcima javne nabave.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Građevinske tvrtke</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Elektroinstalacije i građevinski radovi kao podizvođač glavnom izvođaču.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Turizam i ugostiteljstvo</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Apartmanski, hotelski i ugostiteljski objekti s pametnim upravljanjem.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Industrija</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Proizvodni pogoni i tehnički objekti, nove instalacije i održavanje.</p></div>
+</div>
+</div>
+</section>
 
-<b>Skalabilnost:</b> KNX instalacije su skalabilne i mogu se lako prilagoditi različitim zahtjevima i promjenama u okruženju.
+<section id="podrucje" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #1F3D12; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 class="sr-h2" style="margin: 0 0 12px; font-size: 28px; line-height: 1.05; font-weight: 800"><span class="sr-mini sr-mini-karta" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse class="val" cx="12" cy="21" rx="5" ry="1.3"/><g class="pin"><path d="M12 19s-6-5.3-6-9.6a6 6 0 0 1 12 0c0 4.3-6 9.6-6 9.6z"/><circle cx="12" cy="9.5" r="2"/></g></svg></span>Područje djelovanja</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #DCE6D4">Primarno djelujemo u dvije županije. Ovisno o opsegu i zahtjevnosti projekta, radove izvodimo na području cijele Republike Hrvatske.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px">
+<div style="background: #8FBF6B; color: #13280B; border-radius: 12px; padding: 30px 28px"><div style="font-size: 13px; font-weight: 700; color: #24401A">Sjedište · Sinj</div><h3 style="margin: 6px 0 8px; font-size: 18px">Splitsko-dalmatinska županija</h3><p style="margin: 0; color: #24401A; font-size: 14px">Dalmacija, uključujući obalno područje, otoke i zaleđe.</p></div>
+<div style="background: #3A6F1F; border-radius: 12px; padding: 30px 28px"><div style="font-size: 13px; font-weight: 700; color: #DCE6D4">Primarno područje</div><h3 style="margin: 6px 0 8px; font-size: 18px">Zagrebačka županija</h3><p style="margin: 0; color: #E4EEDC; font-size: 14px">Grad Zagreb i okolica.</p></div>
+<div style="border: 2px solid rgba(181,214,155,.6); border-radius: 12px; padding: 28px 26px"><div style="font-size: 13px; font-weight: 700; color: #B5D69B">Prema opsegu projekta</div><h3 style="margin: 6px 0 8px; font-size: 18px">Cijela Hrvatska</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">Srednji i veliki projekti na području cijele Republike Hrvatske.</p></div>
+</div>
+</div>
+</section>
 
-<b>Profesionalna instalacija:</b> Instalacija KNX sustava zahtijeva stručno znanje i iskustvo kako bi se osigurala ispravna integracija i funkcionalnost sustava.
+<section id="reference" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-kvacica" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="kv" d="M7.8 12.4l2.9 2.9 5.5-6.1"/></svg></span>Reference i partneri</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">Stručnost potvrđujemo suradnjom s domaćim i međunarodnim tvrtkama te javnim sektorom. Popis referenci dostavljamo na upit.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px">
+<div style="background: #1F3D12; color: #ffffff; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #B5D69B">8</div><h3 style="margin: 10px 0 8px; font-size: 16px">Domaćih partnerskih tvrtki</h3><p style="margin: 0; font-size: 14px; color: #DCE6D4">Građevinske i elektroinstalacijske tvrtke s kojima izvodimo projekte.</p></div>
+<div style="background: #3A6F1F; color: #ffffff; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #B5D69B">B2G</div><h3 style="margin: 10px 0 8px; font-size: 16px">Javni sektor</h3><p style="margin: 0; font-size: 14px; color: #E4EEDC">Realizirani projekti javne nabave za jedinice lokalne samouprave.</p></div>
+<div style="background: #8FBF6B; color: #13280B; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #13280B">4</div><h3 style="margin: 10px 0 8px; font-size: 16px">Inozemne tvrtke</h3><p style="margin: 0; font-size: 14px; color: #24401A">Suradnja koja je oblikovala naše standarde preciznosti, organizacije i radne discipline.</p></div>
+<div style="background: #ffffff; color: #1F3D12; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #3A6F1F">6</div><h3 style="margin: 10px 0 8px; font-size: 16px">Stalnih dobavljača</h3><p style="margin: 0; font-size: 14px; color: #4A5A42">Stabilna opskrba i kvaliteta ugrađenih materijala.</p></div>
+</div>
+</div>
+</section>
 
-KNX instalacije pružaju integrirano rješenje za pametne kuće i zgrade koje kombinira fleksibilnost, energetsku učinkovitost, udobnost i sigurnost kako bi se stvorilo moderno i inteligentno okruženje za život i rad.
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Portfolio Modal 3-->
-        <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" aria-labelledby="portfolioModal3" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">solarni paneli</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/sp11.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>Solarni paneli</b> su uređaji koji koriste fotoelektrični efekt za pretvaranje sunčeve svjetlosti u električnu energiju. Ovaj proces uključuje oslobađanje elektrona u poluvodičkom materijalu solarnog panela kada su fotoni sunčeve svjetlosti apsorbirani.
+{% include "rango/partials/sr_financije.html" with d=sr.hr lang="hr" %}
 
-<b>Tipovi solarnih panela:</b> Postoje različite vrste solarnih panela, uključujući monokristalne, polikristalne i tankoslojne panele. Svaki tip ima svoje karakteristike i prednosti, ovisno o uvjetima instalacije i potrebama korisnika.
+{% include "rango/partials/sr_novosti.html" with d=sr.hr lang="hr" %}
 
-<b>Primjena:</b> Solarni paneli se koriste za proizvodnju električne energije u različitim aplikacijama, uključujući stambene, komercijalne i industrijske sustave. Mogu se koristiti za opskrbu električnom energijom kućanstava, poslovnih objekata, farmi, napajanje udaljenih lokacija...
+<section class="sr-sec" style="background: #B5D69B; color: #13280B; padding: 64px max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div>
+<h2 class="sr-h2" style="margin: 0 0 8px; font-size: 26px; line-height: 1.1; font-weight: 800"><span class="sr-mini sr-mini-skica" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" stroke-opacity=".35"/><path class="linija" d="M4 18c3-6 6-1 8-6s5-4 8-8"/></svg></span>Planirate novi projekt?</h2>
+<p style="margin: 0; color: #24401A">Pošaljite nam projekt ili troškovnik i javit ćemo se s ponudom. Poslujemo isključivo B2B i B2G.</p>
+</div>
+<a href="#kontakt" class="sr-btn" style="background: #1F3D12; color: #ffffff; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 15px">Pošaljite upit</a>
+</div>
+</section>
 
-<b>Održivost:</b> Solarni paneli su održivo rješenje za proizvodnju električne energije jer koriste obnovljiv izvor energije - sunčevu svjetlost.
+<section id="kontakt" class="sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px">
+<h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-avion" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="av"><path d="M3 11.5 21 4l-6 17-3.5-7.5z"/><path d="M11.5 13.5 21 4"/></g></svg></span>Kontakt</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div><div style="font-size: 13px; color: #4A5A42">Adresa</div><div style="font-weight: 700; color: #17191A">Luka 3, 21230 Sinj, Hrvatska</div></div>
+<div><div style="font-size: 13px; color: #4A5A42">E-pošta</div><a href="mailto:info@smart-relay.hr" style="font-weight: 700">info@smart-relay.hr</a></div>
+<div><div style="font-size: 13px; color: #4A5A42">Radno vrijeme</div><div style="font-weight: 700; color: #17191A">Ponedjeljak – petak, 8.00 – 16.00</div><div style="font-size: 13px; color: #4A5A42">Državnim praznicima ne radimo</div></div>
+<a href="https://www.google.com/maps/place/Luka+3,+21230,+Sinj" style="font-weight: 700">Otvorite lokaciju na karti →</a>
+</div>
+</div>
+<form method="post" action="#kontakt" class="sr-form" style="flex: 2 1 520px; background: #ffffff; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px">
+{% csrf_token %}
+{% if form.errors %}<div style="grid-column: 1 / -1; background: #FDECEA; color: #8A1C12; border-radius: 6px; padding: 12px 14px; font-size: 14px">Molimo provjerite unesene podatke.</div>{% endif %}{% if poslano %}<div role="status" style="grid-column: 1 / -1; background: #E5F3DC; color: #1F3D12; border: 1px solid #B5D69B; border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 700">Hvala! Vaš upit je zaprimljen, odgovorit ćemo u najkraćem mogućem roku.</div>{% endif %}
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Naziv tvrtke<input name="company" required type="text" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">OIB tvrtke<input name="oib" type="text" inputmode="numeric" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Osoba za kontakt<input name="name" required type="text" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Adresa e-pošte<input name="email" required type="email" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Telefon<input name="phone" type="tel" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Vrsta radova<input name="work_type" type="text" placeholder="npr. gradnja, elektroinstalacije" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Upit<textarea name="message" required rows="5" style="border: 1px solid #B9C6AF; border-radius: 6px; padding: 12px 14px; resize: vertical"></textarea></label>
+<p class="sr-obrazac-napomena" style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A42">Podatke iz obrasca koristimo samo za odgovor na vaš upit i pripremu ponude, a čuvamo ih najdulje 2 godine. Više o tome i o vašim pravima pročitajte u <a href="/politika-privatnosti/" style="color: #3A6F1F; text-decoration: underline; font-weight: 600">Politici privatnosti</a>.</p>
+<button type="submit" class="sr-btn" style="grid-column: 1 / -1; justify-self: start; background: #3A6F1F; color: #ffffff; border: 0; border-radius: 6px; padding: 16px 32px; font: inherit; font-weight: 700; cursor: pointer">Pošaljite upit</button>
+</form>
+</div>
+</section>
 
-<b>Troškovi i povrat ulaganja:</b> Troškovi instalacije solarnih panela su opadajući, a povrat ulaganja može biti relativno brz, posebno s obzirom na dugoročne uštede na računima za električnu energiju.
+<section id="eu-financiranje" class="sr-sec" style="background: #ffffff; padding: 40px max(5vw, 16px); border-top: 1px solid #E3E6DF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h2 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0"><span class="sr-mini sr-mini-eu" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%"><g class="krug"><circle cx="20.00" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.93" cy="16.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.00" cy="18.93" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="20.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.00" cy="18.93" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.07" cy="16.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.00" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.07" cy="8.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.00" cy="5.07" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.00" cy="5.07" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.93" cy="8.00" r="1.1" fill="currentColor" stroke="none"/></g></svg></span>Financiranje iz fondova Europske unije</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: center">
+<img src="{% static 'sufinancira_eu.png' %}" alt="Sufinancira Europska unija" style="height: 60px; width: auto">
+<a href="https://hamagbicro.hr/" rel="noopener" aria-label="HAMAG-BICRO – Hrvatska agencija za malo gospodarstvo, inovacije i investicije"><img src="{% static 'hmb.png' %}" alt="HAMAG-BICRO" style="height: 36px; width: auto; display: block"></a>
+</div>
+<p style="margin: 0; max-width: 820px; font-size: 14px; line-height: 1.6; color: #4A5A42">Smart Relay d.o.o. krajnji je primatelj financijskog instrumenta „EFRR mali zajmovi za obrtna sredstva” Hrvatske agencije za malo gospodarstvo, inovacije i investicije (HAMAG-BICRO). Program „EFRR zajmovi” financira se iz Europskog fonda za regionalni razvoj u okviru Programa Konkurentnost i kohezija 2021. – 2027.</p>
+</div>
+</section>
 
-<b>Održavanje:</b> Solarni paneli zahtijevaju minimalno održavanje tijekom svog životnog vijeka. Redovito čišćenje panela od prašine i prljavštine može povećati njihovu učinkovitost.
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Portfolio Modal 4-->
-        <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" aria-labelledby="portfolioModal4" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">elektro<br />instalacije</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/ei11.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>Elektroinstalacije</b> su ključni dio svakog prostora, bilo da je riječ o domu, poslovnom objektu ili industrijskom kompleksu. One čine živčani sustav svakog električnog sistema, omogućujući sigurno i učinkovito funkcioniranje električnih uređaja i opreme. U modernom društvu, gdje je električna energija neizostavan dio svakodnevnog života, pravilno projektirane i instalirane elektroinstalacije imaju ključnu ulogu u osiguravanju udobnosti, sigurnosti i funkcionalnosti prostora.
+<footer style="background: #13280B; color: #A9BC9C; font-size: 13px; padding: 56px max(5vw, 16px) 32px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #2C4A1D">
+<div>
+<div style="font-weight: 800; font-size: 15px; color: #ffffff; margin-bottom: 8px">Smart Relay d.o.o.</div>
+<div>Luka 3, 21230 Sinj, Hrvatska</div>
+<div>info@smart-relay.hr</div>
+<div>pon. – pet. 8.00 – 16.00</div>
+<div>državnim praznicima ne radimo</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Podaci o tvrtki</div>
+<div>OIB: 97018954107</div>
+<div>PDV ID: HR97018954107</div>
+<div>MBS: 060473353, Trgovački sud u Splitu</div>
+<div>MB: 05866944</div>
+<div>Djelatnost: 41.00 Građenje stambenih i nestambenih zgrada</div>
+<div>Temeljni kapital: 2.500,00 € – uplaćen u cijelosti</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Banka</div>
+<div>OTP banka d.d.</div>
+<div>IBAN: HR9124070001100772651</div>
+<div>SWIFT: OTPVHR2X</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Uprava</div>
+<div>Stipe Labrović</div>
+<div>Ante Šušnjara</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 24px">
+<span>© {% now "Y" %} Smart Relay d.o.o. Sva prava pridržana.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/politika-privatnosti/" style="color: #DCE6D4; text-decoration: underline">Politika privatnosti</a><button type="button" class="sr-kol-postavke" data-kol-open style="background: none; border: 0; padding: 0; font: inherit; color: #DCE6D4; text-decoration: underline; cursor: pointer">Postavke kolačića</button></span>
+</div>
+</div>
+</footer>
 
-<b>Rasvjeta:</b> Elektroinstalacije omogućuju postavljanje raznolike rasvjetne opreme prema potrebama prostora. Od klasičnih svjetiljki do pametnih LED sustava, elektroinstalacije pružaju mogućnost prilagodbe osvjetljenja prema specifičnim zahtjevima korisnika.  
+</div>
+<div class="sr-wt" hidden role="dialog" aria-modal="true" aria-labelledby="sr-wt-naslov" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2A2E2B; line-height: 1.55; position: fixed; inset: 0; z-index: 50; background: rgba(19,40,11,.55); display: flex; justify-content: center; align-items: flex-start; padding: 110px 16px 24px; overflow-y: auto">
+<div style="position: relative; width: 100%; max-width: 640px; background: #ffffff; border-radius: 16px; box-shadow: 0 24px 64px rgba(19,40,11,.35); overflow: hidden">
+<button type="button" data-wt-close aria-label="Zatvori" style="position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,.15); color: #ffffff; font: inherit; font-size: 24px; line-height: 1; cursor: pointer">×</button>
+<div style="background: #1F3D12; padding: 28px 28px 8px">
+<svg viewBox="0 0 480 250" width="100%" role="img" aria-label="Animacija: web trgovina u izradi" style="display: block; max-height: 250px">
+<defs>
+<pattern id="sr-wt-pruge" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#FFD640"></rect><rect x="8" width="8" height="16" fill="#13280B"></rect></pattern>
+<clipPath id="sr-wt-ispod-grane"><rect x="0" y="38" width="480" height="212"></rect></clipPath>
+</defs>
+<path d="M0 238 H480" stroke="#3A6F1F" stroke-width="3"></path>
+<rect x="34" y="40" width="300" height="182" rx="10" fill="#ffffff" stroke="#B5D69B" stroke-width="3"></rect>
+<path d="M34 50 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v16 h-300 z" fill="#EEF4E8"></path>
+<circle cx="50" cy="53" r="4" fill="#FF6B5B"></circle><circle cx="63" cy="53" r="4" fill="#FFD640"></circle><circle cx="76" cy="53" r="4" fill="#5BD45B"></circle>
+<rect x="92" y="46" width="200" height="14" rx="7" fill="#ffffff" stroke="#C9D3C2"></rect>
+<text x="102" y="57" font-size="9" font-family="IBM Plex Sans, sans-serif" fill="#4A5A42">smart-relay.hr/trgovina</text>
+<rect class="sr-wt-kursor" x="204" y="49" width="1.5" height="9" fill="#13280B"></rect>
+<g class="sr-wt-gradi"><rect x="52" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4"></rect><rect x="60" y="90" width="64" height="44" rx="4" fill="#B5D69B"></rect><rect x="60" y="142" width="48" height="6" rx="3" fill="#C9D3C2"></rect><rect x="60" y="154" width="30" height="6" rx="3" fill="#DCE6D4"></rect><rect x="60" y="168" width="64" height="12" rx="4" fill="#3A6F1F"></rect></g>
+<g class="sr-wt-gradi sr-wt-g2"><rect x="144" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4"></rect><rect x="152" y="90" width="64" height="44" rx="4" fill="#B5D69B"></rect><rect x="152" y="142" width="48" height="6" rx="3" fill="#C9D3C2"></rect><rect x="152" y="154" width="30" height="6" rx="3" fill="#DCE6D4"></rect><rect x="152" y="168" width="64" height="12" rx="4" fill="#3A6F1F"></rect></g>
+<g class="sr-wt-gradi sr-wt-g3"><rect x="236" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4" stroke-dasharray="5 4"></rect><rect x="244" y="90" width="64" height="44" rx="4" fill="#EEF4E8"></rect><rect x="244" y="142" width="48" height="6" rx="3" fill="#EEF4E8"></rect></g>
+<rect x="40" y="196" width="170" height="18" rx="3" fill="url(#sr-wt-pruge)" stroke="#13280B" stroke-width="1.5"></rect>
+<path d="M52 214 V238 M198 214 V238" stroke="#13280B" stroke-width="5" stroke-linecap="round"></path>
+<rect x="74" y="186" width="102" height="16" rx="3" fill="#13280B"></rect>
+<text x="125" y="198" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" font-family="IBM Plex Sans, sans-serif" fill="#FFD640">U IZRADI</text>
+<path d="M432 238 V30 M450 238 V30 M432 238 L450 210 L432 182 L450 154 L432 126 L450 98 L432 70 L450 42" stroke="#FFD640" stroke-width="4" fill="none"></path>
+<path d="M340 34 H472" stroke="#FFD640" stroke-width="8" stroke-linecap="round"></path>
+<rect x="452" y="38" width="20" height="16" rx="2" fill="#13280B" stroke="#FFD640" stroke-width="2"></rect>
+<path d="M441 30 L441 12 L346 34" stroke="#FFD640" stroke-width="2" fill="none"></path>
+<g clip-path="url(#sr-wt-ispod-grane)"><g class="sr-wt-teret"><g class="sr-wt-ljulja">
+<path d="M372 0 V112" stroke="#13280B" stroke-width="2"></path>
+<path d="M366 112 h12 l-6 8 z" fill="#13280B"></path>
+<path d="M346 124 h8 l8 30 h30 l8 -22 h-42" stroke="#13280B" stroke-width="4" fill="#FFD640" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M372 120 L366 132 M372 120 L392 132" stroke="#13280B" stroke-width="2"></path>
+<circle cx="366" cy="162" r="5" fill="#13280B"></circle><circle cx="388" cy="162" r="5" fill="#13280B"></circle>
+</g></g></g>
+</svg>
+</div>
+<div style="padding: 24px 28px 28px">
+<span style="display: inline-block; background: #FFD640; color: #13280B; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase">Projekt u izradi</span>
+<h2 id="sr-wt-naslov" style="margin: 14px 0 8px; font-size: 26px; line-height: 1.1; font-weight: 800; color: #1F3D12">Web trgovina</h2>
+<p style="margin: 0 0 20px; color: #4A5A42">Radimo na web trgovini Smart Relaya. Stranica je trenutno u izradi, a uskoro donosimo više informacija.</p>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #1F3D12; margin-bottom: 6px"><span>Napredak radova</span><span>u tijeku</span></div>
+<div style="height: 10px; border-radius: 999px; background: #EEF4E8; overflow: hidden; margin-bottom: 24px"><div class="sr-wt-traka" style="height: 100%; width: 60%; border-radius: 999px; background: #3A6F1F"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-wt-close style="background: #3A6F1F; color: #ffffff; border: 0; border-radius: 6px; padding: 13px 24px; font: inherit; font-weight: 700; cursor: pointer">Zatvori</button>
+<a href="#kontakt" data-wt-close style="display: inline-flex; align-items: center; border: 1.5px solid #3A6F1F; color: #1F3D12; border-radius: 6px; padding: 12px 22px; font-weight: 700">Pošaljite upit</a>
+</div>
+</div>
+</div>
+</div>
+<div class="sr-kol" hidden role="dialog" aria-modal="false" aria-labelledby="sr-kol-naslov" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; line-height: 1.55; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; display: flex; justify-content: center; pointer-events: none">
+<div style="pointer-events: auto; width: 100%; max-width: 980px; background: #13280B; color: #DCE6D4; border: 1px solid #3A6F1F; border-radius: 14px; box-shadow: 0 16px 48px rgba(0,0,0,.35); padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div style="flex: 1 1 440px">
+<div id="sr-kol-naslov" style="font-weight: 800; color: #ffffff; font-size: 16px; margin-bottom: 4px">Kolačići na ovoj stranici</div>
+<p style="margin: 0; font-size: 14px">Nužni kolačići omogućuju rad stranice i ne traže pristanak. Uz vaš pristanak koristimo i Google Analytics kako bismo pratili posjećenost i poboljšavali stranicu. Odluku možete promijeniti u bilo kojem trenutku putem poveznice „Postavke kolačića” u dnu stranice. Više u <a href="/politika-privatnosti/" style="color: #B5D69B; text-decoration: underline">Politici privatnosti</a>.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" class="sr-kol-odbij" data-kol style="min-width: 132px; min-height: 46px; padding: 12px 22px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #ffffff; color: #13280B; border: 0">Odbij</button>
+<button type="button" class="sr-kol-prihvati" data-kol style="min-width: 132px; min-height: 46px; padding: 12px 22px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #B5D69B; color: #13280B; border: 0">Prihvati</button>
+</div>
+</div>
+</div>
+</div>
+<div class="sr-lang" data-lang="en" hidden>
+<div lang="en" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2A2E2B; font-size: 15px; line-height: 1.6; background: #ffffff">
 
-<b>Utikači i prekidači:</b> Postavljanje utičnica i prekidača na strategijskim mjestima olakšava pristup električnoj energiji i kontrolu različitih uređaja. Sigurnost: Elektroinstalacije uključuju i sustave sigurnosti poput detektora dima, alarmnih sustava i pametnih kamera kako bi se osiguralo sigurno okruženje.
+<div class="sr-topbar" style="background: #17191A; color: #C9CEC6; font-size: 13px; padding: 8px max(5vw, 16px)">
+<div class="sr-top-mob" style="display: none"><div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #3A6F1F; border-radius: 8px; padding: 3px" role="group" aria-label="Jezik / Language">
+<button type="button" data-set-lang="hr" aria-pressed="false" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: transparent; color: #1F3D12">HR</button>
+<button type="button" data-set-lang="en" aria-pressed="true" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: #3A6F1F; color: #ffffff">EN</button>
+</div><a href="/prijava/" class="sr-login" aria-label="Log in" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 14px; border-left: 1px solid #E3E6DF; color: #1F3D12; font-size: 14px; font-weight: 700; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg><span class="sr-login-t">Log in</span></a></div>
+<div class="sr-top" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; justify-content: space-between">
+<div class="sr-top-side" style="display: flex; flex-wrap: wrap; gap: 8px 24px; flex: 1 1 0">
+<span>Luka 3, 21230 Sinj, Croatia</span>
+<a href="mailto:info@smart-relay.hr" style="color: #ffffff">info@smart-relay.hr</a>
+</div>
+<div class="sr-top-right" style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px">
+<div class="sr-top-side" style="text-align: right; line-height: 1.35"><div>Mon – Fri 8:00 – 16:00</div><div>closed on public holidays</div></div>
+</div>
+</div>
+</div>
 
-<b>Energetska efikasnost:</b> Suvremene elektroinstalacije integriraju tehnologije koje doprinose energetskoj efikasnosti, uključujući pametne termostate, senzore prisutnosti i druga inovativna rješenja.
+<header class="sr-hdr" style="position: sticky; top: 0; z-index: 5; background: #ffffff; border-bottom: 1px solid #E3E6DF; padding: 10px max(5vw, 16px) 0">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 10px">
+<a href="/" style="display: flex; align-items: center; gap: 14px">
+<span class="sr-logo-wrap" style="position: relative; display: block; height: 56px"><img src="{% static 'smart_relay/logo.png' %}" alt="Smart Relay logo" style="height: 56px; width: auto; display: block"><img src="{% static 'smart_relay/bulb_yellow.png' %}" alt="" aria-hidden="true" class="sr-glow" style="position: absolute; left: 0; top: 0; height: 56px; width: auto; display: block"></span>
+<span class="sr-sub" style="display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-weight: 800; font-size: 15px; color: #17191A">Smart Relay d.o.o.</span>
+<span class="sr-sub" style="font-size: 13px; color: #5A615B">Construction of residential and non-residential buildings</span>
+</span>
+</a>
+<div class="sr-search" role="search" data-lang-search="en"><label for="sr-q-en" class="sr-vh">Search the site</label><svg class="sr-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="sr-q-en" class="sr-search-input" type="search" placeholder="Search the site…" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sr-q-en-lista"><ul id="sr-q-en-lista" class="sr-search-res" role="listbox" aria-label="Search the site" hidden></ul></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+<a href="#kontakt-en" class="sr-btn sr-cta" style="background: #3A6F1F; color: #ffffff; padding: 12px 22px; border-radius: 6px; font-size: 13px; font-weight: 700">Request a quote</a>
+<div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #3A6F1F; border-radius: 8px; padding: 3px" role="group" aria-label="Jezik / Language">
+<button type="button" data-set-lang="hr" aria-pressed="false" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: transparent; color: #1F3D12">HR</button>
+<button type="button" data-set-lang="en" aria-pressed="true" style="min-width: 44px; height: 38px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: #3A6F1F; color: #ffffff">EN</button>
+</div>
+<a href="/prijava/" class="sr-login" aria-label="Log in" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 14px; border-left: 1px solid #E3E6DF; color: #1F3D12; font-size: 14px; font-weight: 700; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A6F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg><span class="sr-login-t">Log in</span></a>
+</div>
+</div>
+<details class="sr-mnav" style="border-top: 1px solid #E3E6DF">
+<summary style="display: flex; align-items: center; gap: 10px; padding: 12px 0; font-weight: 700; color: #1F3D12; font-size: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary>
+<nav style="padding-bottom: 8px">
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#usluge-en">Construction</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#elektro-en">Electrical installations</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#o-nama-en">About us</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#podrucja-en">Who we work with</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#reference-en">References</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#financije-en">Financials</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#novosti-en">News</a>
+<a style="display: block; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px" href="#kontakt-en">Contact</a>
+<button type="button" class="sr-wt-nav" data-wt-open aria-haspopup="dialog" style="display: flex; width: 100%; padding: 12px 4px; border-bottom: 1px solid #E3E6DF; color: #17191A; font-weight: 600; font-size: 14px; text-align: left">Web shop<span class="sr-wt-oznaka">Soon</span></button>
+</nav>
+</details>
+<nav class="sr-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 13px; border-top: 1px solid #E3E6DF; padding: 10px 0">
+<a href="#usluge-en">Construction</a>
+<a href="#elektro-en">Electrical installations</a>
+<a href="#o-nama-en">About us</a>
+<a href="#podrucja-en">Who we work with</a>
+<a href="#reference-en">References</a>
+<a href="#financije-en">Financials</a>
+<a href="#novosti-en">News</a>
+<a href="#kontakt-en">Contact</a>
+<button type="button" class="sr-wt-nav" data-wt-open aria-haspopup="dialog">Web shop<span class="sr-wt-oznaka">Soon</span></button>
+</nav>
+</div>
+</header>
+{% include "rango/partials/sr_traka.html" with d=sr.en lang="en" %}
+<section style="background: #1F3D12; color: #ffffff; overflow: hidden">
+<div class="sr-hero-in" style="max-width: 1240px; margin: 0 auto; padding: 64px max(5vw, 16px) 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 440px">
+<p class="sr-in" style="margin: 0 0 18px; font-size: 14px; font-weight: 600; color: #B5D69B">Split-Dalmatia and Zagreb County · all of Croatia</p>
+<h1 class="sr-hero-h sr-in" style="margin: 0; font-size: 40px; line-height: 1.03; font-weight: 800; text-wrap: balance">Construction of residential and non-residential buildings</h1>
+<p class="sr-in2" style="margin: 24px 0 0; max-width: 580px; font-size: 15px; color: #DCE6D4">For companies, investors and public contracting authorities we carry out all types of construction work on residential, commercial and industrial buildings, from earthworks and concrete to installations and finishing works.</p>
+<div class="sr-in3" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a href="#kontakt-en" class="sr-lime" style="background: #B5D69B; color: #13280B; padding: 16px 28px; border-radius: 6px; font-weight: 800">Request a quote</a>
+<a href="#elektro-en" class="sr-ghost" style="border: 1.5px solid rgba(255,255,255,.6); color: #ffffff; padding: 15px 28px; border-radius: 6px; font-weight: 600">Electrical installations</a>
+</div>
+</div>
+<div class="sr-art2" style="flex: 1 1 460px; display: flex; justify-content: center">
+<svg viewBox="0 0 640 500" width="100%" style="max-width: 640px; display: block" role="img" aria-label="Building under construction: a concrete pump pours the top slab, a crane lifts a load, a Smart Relay banner flutters on the roof, workers work on the scaffolding and an electrician wires the cabinet at the building entrance">
+<rect x="0" y="452" width="640" height="48" fill="#13280B"></rect>
+<rect x="0" y="440" width="640" height="12" rx="6" fill="#B5D69B"></rect>
+<path d="M560 440 V50 M560 50 V12 M300 50 H640 M300 50 L560 12 L640 50" fill="none" stroke="#FFD640" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M552 440 L568 400 L552 360 L568 320 L552 280 L568 240 L552 200 L568 160 L552 120 L568 80 L552 50" fill="none" stroke="#FFD640" stroke-width="2"></path>
+<rect x="540" y="426" width="40" height="14" rx="2" fill="#8FBF6B"></rect>
+<rect x="548" y="52" width="24" height="18" rx="2" fill="#B5D69B"></rect>
+<rect x="608" y="52" width="26" height="22" rx="2" fill="#8FBF6B"></rect>
+<rect x="492" y="52" width="16" height="8" rx="1" fill="#B5D69B"></rect>
+<path class="sr-cable" d="M500 60 V330" stroke="#DDEBD1" stroke-width="2"></path>
+<g class="sr-load"><path d="M500 324 L486 330 M500 324 L514 330" stroke="#DDEBD1" stroke-width="1.5"></path><rect x="484" y="330" width="32" height="22" rx="1" fill="#E0B97A"></rect><path d="M484 337 H516" stroke="#8B5E34" stroke-width="1.5"></path><path d="M484 344 H516" stroke="#8B5E34" stroke-width="1.5"></path></g>
+<rect x="230" y="200" width="220" height="240" fill="#ffffff"></rect>
+<rect x="226" y="276" width="228" height="8" fill="#C9D3C2"></rect>
+<rect x="226" y="356" width="228" height="8" fill="#C9D3C2"></rect>
+<rect x="250" y="220" width="36" height="40" rx="2" fill="#3A6F1F"></rect><rect x="312" y="220" width="36" height="40" rx="2" fill="#B5D69B"></rect><rect x="374" y="220" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="250" y="300" width="36" height="40" rx="2" fill="#B5D69B"></rect><rect x="312" y="300" width="36" height="40" rx="2" fill="#3A6F1F"></rect><rect x="374" y="300" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="374" y="382" width="36" height="40" rx="2" fill="#3A6F1F"></rect>
+<rect x="300" y="380" width="40" height="60" fill="#1F3D12"></rect>
+<rect x="296" y="372" width="48" height="8" fill="#3A6F1F"></rect>
+<path d="M382 192 V104 M448 192 V104 M382 108 H448" stroke="#FFD640" stroke-width="3" stroke-linecap="round"></path>
+<g class="sr-wave" style="transform-origin: 415px 110px">
+<rect x="384" y="110" width="62" height="54" rx="2" fill="#ffffff" stroke="#3A6F1F" stroke-width="2"></rect>
+<image href="{% static 'smart_relay/logo.png' %}" x="394" y="112" width="42" height="32"></image>
+<text x="415" y="157" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="800" fill="#1F3D12">smart-relay.hr</text>
+</g>
+<rect x="226" y="192" width="228" height="8" fill="#E0B97A"></rect>
+<rect class="sr-fill" x="228" y="192" width="224" height="6" fill="#9DAA94"></rect>
+<path d="M240 170 V192 M300 170 V192 M360 170 V192" stroke="#8FBF6B" stroke-width="3"></path>
+<path d="M384 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M426 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M468 182 V440" stroke="#FFD640" stroke-width="3"></path><path d="M384 436 L426 356 M426 436 L468 356" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><path d="M384 356 L426 276 M426 356 L468 276" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><path d="M384 276 L426 196 M426 276 L468 196" stroke="#FFD640" stroke-width="1.5" opacity=".7"></path><rect x="378" y="196" width="96" height="6" rx="1" fill="#E0B97A"></rect><rect x="378" y="276" width="96" height="6" rx="1" fill="#E0B97A"></rect><rect x="378" y="356" width="96" height="6" rx="1" fill="#E0B97A"></rect>
+<rect x="20" y="410" width="160" height="16" rx="3" fill="#0C1A07"></rect>
+<path d="M20 410 V376 Q20 368 28 368 H62 L72 390 V410 Z" fill="#B5D69B"></path>
+<path d="M28 376 H58 L65 390 H28 Z" fill="#1F3D12"></path>
+<rect x="76" y="382" width="100" height="28" rx="3" fill="#DDEBD1"></rect>
+<path d="M78 410 L60 438 M176 410 L194 438" stroke="#8FBF6B" stroke-width="4"></path>
+<circle cx="40" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle><circle cx="120" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle><circle cx="156" cy="430" r="12" fill="#0C1A07" stroke="#8FBF6B" stroke-width="3"></circle>
+<path d="M128 378 L158 222" stroke="#8FBF6B" stroke-width="11" stroke-linecap="round"></path>
+<path d="M158 222 L262 112" stroke="#8FBF6B" stroke-width="9" stroke-linecap="round"></path>
+<path d="M262 112 L330 120" stroke="#8FBF6B" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="128" cy="378" r="10" fill="#B5D69B"></circle><circle cx="158" cy="222" r="6" fill="#1F3D12"></circle><circle cx="262" cy="112" r="5" fill="#1F3D12"></circle>
+<path class="sr-pour" d="M330 120 V188" stroke="#C9D3C2" stroke-width="6" stroke-linecap="round"></path>
+<g class="sr-work"><path d="M346 192 L349 168 M358 192 L355 168" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="340" y="130" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M340 150 H364" stroke="#FFD640" stroke-width="3"></path><circle cx="352" cy="118" r="9" fill="#E8C8A8"></circle><path d="M341 116 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="339" y="114" width="26" height="4" rx="2" fill="#FFD640"></rect><path d="M346 150 L334 160 M358 150 L336 168" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path></g>
+<rect x="392" y="230" width="6" height="40" rx="1" fill="#E0B97A"></rect>
+<g><path d="M442 276 L445 252 M454 276 L451 252" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="436" y="214" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M436 234 H460" stroke="#FFD640" stroke-width="3"></path><circle cx="448" cy="202" r="9" fill="#E8C8A8"></circle><path d="M437 200 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="435" y="198" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-ham" style="transform-origin: 442px 226px"><path d="M442 226 L414 236" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><path d="M416 236 L400 240" stroke="#8B5E34" stroke-width="4" stroke-linecap="round"></path><rect x="398" y="232" width="8" height="14" rx="2" fill="#0C1A07"></rect></g></g>
+<g><path d="M406 356 L409 332 M418 356 L415 332" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="400" y="294" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M400 314 H424" stroke="#FFD640" stroke-width="3"></path><circle cx="412" cy="282" r="9" fill="#E8C8A8"></circle><path d="M401 280 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="399" y="278" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-scr" style="transform-origin: 404px 306px"><path d="M404 306 L392 320" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><rect x="384" y="318" width="14" height="5" rx="1" fill="#C9D3C2"></rect></g></g>
+<rect x="252" y="384" width="32" height="52" rx="2" fill="#DDEBD1" stroke="#8FBF6B" stroke-width="2"></rect>
+<path d="M252 386 L238 392 V430 L252 434 Z" fill="#B5D69B"></path>
+<rect x="257" y="392" width="22" height="6" fill="#3A6F1F"></rect><rect x="257" y="404" width="22" height="6" fill="#3A6F1F"></rect><rect x="257" y="416" width="22" height="6" fill="#3A6F1F"></rect>
+<path d="M261 393 v4 M266 393 v4 M271 393 v4 M276 393 v4 M261 405 v4 M266 405 v4 M271 405 v4" stroke="#FFD640" stroke-width="2"></path>
+<path class="sr-wire" d="M268 436 V446 H130" fill="none" stroke="#FFD640" stroke-width="3"></path>
+<g><path d="M208 440 L211 416 M220 440 L217 416" stroke="#0C1A07" stroke-width="7" stroke-linecap="round"></path><rect x="202" y="378" width="24" height="40" rx="7" fill="#B5D69B"></rect><path d="M202 398 H226" stroke="#FFD640" stroke-width="3"></path><circle cx="214" cy="366" r="9" fill="#E8C8A8"></circle><path d="M203 364 a11 11 0 0 1 22 0 z" fill="#FFD640"></path><rect x="201" y="362" width="26" height="4" rx="2" fill="#FFD640"></rect><g class="sr-scr" style="transform-origin: 222px 384px"><path d="M222 384 L246 392" stroke="#E8C8A8" stroke-width="5" stroke-linecap="round"></path><path d="M246 392 L258 396" stroke="#FFD640" stroke-width="3" stroke-linecap="round"></path></g></g>
+<path class="sr-pulse" d="M262 392 l3 4 l4 -2 l-2 4 l4 3 l-5 0 l-1 5 l-2 -4 l-4 2 l2 -4 z" fill="#FFD640"></path>
+</svg>
+</div>
+</div>
+<div style="background: #13280B; border-top: 1px solid rgba(181,214,155,.25)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px max(5vw, 16px); display: flex; flex-wrap: wrap; align-items: center; gap: 18px 56px">
+<div><span style="font-size: 20px; font-weight: 800; color: #B5D69B">B2B · B2G</span><span style="margin-left: 10px; color: #DCE6D4">companies and public sector</span></div>
+<div><span style="font-size: 20px; font-weight: 800; color: #B5D69B">NKD 41.00</span><span style="margin-left: 10px; color: #DCE6D4">principal activity</span></div>
+</div>
+</div>
+</section>
 
-<b>Industrijske elektroinstalacije:</b> U industrijskim postavkama, elektroinstalacije su ključne za rad električnih strojeva, upravljanje procesima i održavanje cjelokupnog električnog sustava. Kroz pažljivo planiranje, kvalitetne materijale i stručnost, elektroinstalacije postaju nevidljiva podrška koja omogućuje suvremeni način života. Pružajući spoj inovacija i pouzdanosti, elektroinstalacije su temelj suvremenih prostora, čineći ih funkcionalnima, sigurnima i energetski efikasnima.
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Portfolio Modal 5-->
-        <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" aria-labelledby="portfolioModal5" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">videonadzor</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/vn11.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>Videonadzor</b> je tehnološki sustav koji koristi video kamere za snimanje i nadzor određenog područja. Koristi za nadzor i osiguranje različitih lokacija, uključujući poslovne objekte, stambene zgrade, javne prostore, promet... Kamere se postavljaju na strategijskim mjestima kako bi se nadzirala aktivnost i sprječile neželjene situacije poput krađa, vandalizma, napada i slično.
+<section id="usluge-en" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12; max-width: 560px; text-wrap: balance"><span class="sr-mini sr-mini-gradnja" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect class="k k1" x="6" y="15.5" width="12" height="5"/><rect class="k k2" x="6" y="10.5" width="12" height="5"/><rect class="k k3" x="6" y="5.5" width="12" height="5"/></svg></span>We build for living and for business</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">We work exclusively B2B and B2G: with companies, investors and the public sector. We coordinate all works on a building in one place, so deadlines and responsibility are clear.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
 
-<b>Prevencija kriminala:</b> Videonadzor može djelovati kao preventivna mjera protiv kriminala jer prisutnost kamera može odvratiti potencijalne počinitelje od nezakonitih aktivnosti.
+<div class="sr-card sr-big" style="background: #1F3D12; color: #ffffff; border-radius: 12px; padding: 40px 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 68px; height: 68px; border-radius: 50%; background: #B5D69B; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 9.5V20h14V9.5M10 20v-6h4v6"></path></svg></div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.15">Residential buildings</h3>
+<p style="margin: 0; color: #DCE6D4">Houses, residential and mixed-use buildings and apartments, built to design and to the agreed schedule.</p>
+</div>
 
-<b>Zapisivanje dokaza:</b> Kamere videonadzora omogućuju snimanje događaja i situacija, što može biti korisno za identifikaciju počinitelja i pružanje dokaza u slučaju kriminalnih radnji ili sporova.
+<div class="sr-card sr-big" style="background: #3A6F1F; color: #ffffff; border-radius: 12px; padding: 40px 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 68px; height: 68px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3D12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3"></path></svg></div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.15">Non-residential buildings</h3>
+<p style="margin: 0; color: #E4EEDC">Commercial, service, tourism and industrial buildings, at every stage of construction.</p>
+</div>
 
-<b>Daljinski nadzor:</b> Napredne tehnologije omogućuju daljinski nadzor putem interneta, mobilnih aplikacija ili računalnih sustava, omogućujući korisnicima da pristupe video snimkama i nadziru situaciju iz udobnosti svog doma ili ureda.
+</div>
+<h3 style="margin: 40px 0 14px; font-size: 16px; color: #1F3D12">Works we carry out</h3>
+<ul class="sr-works" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px">
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Preparatory works and earthworks</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Concrete and reinforced concrete works</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Carpentry and formwork</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Masonry works</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Installation works</li>
+<li style="background: #ffffff; border: 1px solid #C9DDBA; color: #1F3D12; border-radius: 8px; padding: 14px 16px; min-height: 64px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600">Finishing works</li>
+</ul>
+</div>
+</section>
 
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Portfolio Modal 6-->
-        <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" aria-labelledby="portfolioModal6" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <!--
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    -->
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">ugradnja klima uređaja</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-lightbulb" style="color: green"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image
-                                    <img class="img-fluid rounded mb-5" src="{% static 'assets/vn11.png' %}" alt="..." />
-                                    -->
-                                    <!-- Portfolio Modal - Text-->
-                                    <pre style="white-space: pre-wrap; overflow: hidden">
-<b>Ugradnja klima uređaja</b> je proces instaliranja sustava za klimatizaciju u prostoriji radi reguliranja temperature, vlažnosti zraka i cirkulacije zraka.
+<section id="elektro-en" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #3A6F1F; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 80px; align-items: flex-start; margin-bottom: 48px">
+<div style="flex: 1 1 460px">
+<span style="display: inline-block; background: #B5D69B; color: #13280B; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Our most requested service</span>
+<h2 class="sr-h2" style="margin: 0 0 18px; font-size: 28px; line-height: 1.05; font-weight: 800; text-wrap: balance"><span class="sr-mini sr-mini-elektro" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="munja" fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Electrical installations</h2>
+<p style="margin: 0; max-width: 560px; color: #E4EEDC">We provide highly specialised power and low-voltage electrical installation services, consistently meeting technical standards, contractual obligations and the highest quality criteria. Alongside our own team, we can quickly bring in additional specialists through our network of partner companies, so we run even the largest projects efficiently.</p>
+</div>
+<ul style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); grid-auto-rows: 1fr; gap: 12px">
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Power and low-voltage systems</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Distribution boards</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Lighting</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Earthing</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Industrial installations</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Testing and measurements</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Certificates</li>
+<li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">System maintenance</li>
+</ul>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
 
-<b>Planiranje i odabir uređaja:</b> Prije same ugradnje, važno je planirati gdje će se postaviti klima uređaj i odabrati odgovarajući uređaj koji odgovara potrebama prostorije. Treba uzeti u obzir veličinu prostorije, izolaciju, broj osoba koje će koristiti prostor, kao i klimatske uvjete.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M9 20v-5h6v5"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">KNX smart installations</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Lighting, heating, blinds and security in one system.</p>
+</div>
 
-<b>Priprema prostora:</b> Prije ugradnje, potrebno je pripremiti prostoriju tako da bude prikladna za postavljanje klima uređaja. To može uključivati čišćenje prostora, provjeru električnih priključaka i osiguranje odgovarajuće ventilacije.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1"></rect><path d="M3 15h18M9 10v10M15 10v10M12 2v4M6 4.5l1.5 1.5M18 4.5L16.5 6"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">Solar power plants</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Photovoltaic systems for buildings, connected to the grid.</p>
+</div>
 
-<b>Montaža unutarnje jedinice:</b> Prvi korak u ugradnji je montiranje unutarnje jedinice klima uređaja na odgovarajućem zidu ili stropu prostorije. Važno je osigurati da je unutarnja jedinica postavljena na stabilnoj i čvrstoj površini te da je pravilno usmjerena prema prostoru koji se želi klimatizirati.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l13-3 2 6-13 3z"></path><path d="M7 12.5V17H3M18 8l3-1v5l-3-1"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">CCTV and alarms</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Cameras, recorders and intruder alarms with mobile access.</p>
+</div>
 
-<b>Instalacija vanjske jedinice:</b> Vanjska jedinica treba biti postavljena na prikladno mjesto izvan prostorije, na sigurnoj udaljenosti od prolaza i drugih prepreka.
+<div class="sr-card" style="background: #ffffff; border-radius: 12px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #3A6F1F; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="9" rx="1.5"></rect><path d="M6 11h12M7 18c1-1 1-2 0-3M12 19c1-1 1-3 0-4M17 18c1-1 1-2 0-3"></path></svg></div>
+<h3 style="margin: 0; font-size: 16px; color: #1F3D12">Air conditioning</h3>
+<p style="margin: 0; color: #4A5A42; font-size: 14px">Installation and servicing of air conditioners and heat pumps.</p>
+</div>
 
-<b>Povezivanje sustava:</b> Potrebno je povezati unutarnju i vanjsku jedinicu klima uređaja putem električnih i cjevovodnih spojeva. Ovi spojevi osiguravaju prijenos električne energije i rashladnog sredstva između unutarnje i vanjske jedinice.
+</div>
+</div>
+</section>
 
-<b>Testiranje i podešavanje:</b> Provodi se testiranje klima uređaja kako bi se osiguralo da ispravno radi i da pravilno hladi ili grije prostoriju. Također se mogu provesti dodatna podešavanja kako bi se optimizirala učinkovitost i udobnost klimatizacije.
+<section class="sr-sec" style="padding: 96px max(5vw, 16px); background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 class="sr-h2" style="margin: 0 0 48px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-koraci" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="crta" d="M4 12h16"/><circle class="c c1" cx="4" cy="12" r="2.6" fill="currentColor"/><circle class="c c2" cx="12" cy="12" r="2.6" fill="currentColor"/><circle class="c c3" cx="20" cy="12" r="2.6" fill="currentColor"/></svg></span>How we work</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); border-radius: 12px; overflow: hidden">
+<div style="background: #EEF4E8; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #1F3D12">Review and quote</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">We review the design or the site and send a clear quote with deadlines.</p></div>
+<div style="background: #B5D69B; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #13280B">Preparation</h3><p style="margin: 0; color: #24401A; font-size: 14px">We coordinate construction and installations with the investor, designers and supervision.</p></div>
+<div style="background: #3A6F1F; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #ffffff">Construction and installation</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">We carry out construction, installation and finishing works on schedule and to code.</p></div>
+<div style="background: #1F3D12; padding: 32px 28px"><h3 style="margin: 0 0 10px; font-size: 16px; color: #ffffff">Handover and service</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">Testing, documentation and handover, followed by maintenance.</p></div>
+</div>
+</div>
+</section>
 
-<b>Održavanje i servisiranje:</b> Važno je redovito održavati klima uređaj kako bi se osiguralo njegovo optimalno funkcioniranje i produžio vijek trajanja. To može uključivati čišćenje filtera, provjeru stanja cjevovoda i elektroinstalacija te eventualno servisiranje od strane stručnjaka ako se pojave problemi.
+<section id="o-nama-en" class="sr-reveal sr-sec" style="background: #1F3D12; color: #ffffff; padding: 96px max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 480px">
+<h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; max-width: 540px; text-wrap: balance"><span class="sr-mini sr-mini-zupcanik" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="kotac"><circle cx="12" cy="12" r="6.5" stroke-width="3.5" stroke-dasharray="2.55 1.85"/><circle cx="12" cy="12" r="2.6"/></g></svg></span>All construction works in one place</h2>
+<p style="margin: 0 0 18px; max-width: 560px; color: #E4EEDC">Smart Relay is a construction company based in Sinj, Croatia. Our principal activity is the construction of residential and non-residential buildings (NACE 41.00). Our team of {{ sr.en.zaposleni.tim }}, including civil and electrical engineers, carpenters and electricians, covers every stage of construction.</p>
+<p style="margin: 0; max-width: 560px; color: #E4EEDC">Successfully delivered public procurement projects and cooperation with Croatian and international partners have brought us steady growth and a reputation as a reliable contractor and subcontractor. We work exclusively B2B and B2G, focusing our capacity on direct cooperation with investors on medium and large projects.</p>
+</div>
+<div style="flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #3A6F1F; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Quality</div><div style="font-size: 13px; color: #DCE6D4; margin-top: 6px">Work to standards and design</div></div>
+<div style="background: #B5D69B; color: #13280B; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Reliability</div><div style="font-size: 13px; color: #24401A; margin-top: 6px">Agreed deadlines and a single contact person</div></div>
+<div style="background: #ffffff; color: #1F3D12; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Speed</div><div style="font-size: 13px; color: #4A5A42; margin-top: 6px">Our own crews on site</div></div>
+<div style="background: #2C5418; border-radius: 12px; padding: 26px 24px"><div style="font-size: 15px; font-weight: 800">Innovation</div><div style="font-size: 13px; color: #DCE6D4; margin-top: 6px">Smart buildings and energy efficiency</div></div>
+</div>
+</div>
+</section>
 
-Ugradnja klima uređaja zahtijeva pažljivo planiranje, profesionalnu instalaciju i redovito održavanje kako bi se osiguralo ugodno i zdravo okruženje u prostorijama. Ispravno instaliran klima uređaj pruža učinkovitu regulaciju temperature i vlažnosti zraka te doprinosi udobnosti i kvaliteti života korisnika.
-                                    </pre>
-                                    <button class="btn" style="background-color: green; color: white" data-bs-dismiss="modal">
-                                        <i class="fas fa-xmark fa-fw"></i>
-                                        Zatvori
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </body>
+<section id="podrucja-en" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-ljudi" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="8" cy="8" r="3"/><path d="M2.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6"/></g><g class="p2"><circle cx="16.5" cy="8.5" r="2.6"/><path d="M14.5 14.4c.6-.3 1.3-.4 2-.4 3 0 5 2.3 5 6"/></g></svg></span>Who we work with</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">We work exclusively B2B and B2G, for companies and the public sector. We do not take on work for private individuals.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 18px">
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Investors</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Residential and commercial buildings for sale or own use.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Public and sectoral contracting authorities</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Government bodies, local and regional authorities, public institutions and sectoral contracting entities in energy, water supply and transport, through public procurement.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Construction companies</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Electrical and construction works as a subcontractor to the main contractor.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Tourism and hospitality</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Apartment, hotel and hospitality buildings with smart controls.</p></div>
+<div style="border: 2px solid #3A6F1F; border-radius: 12px; padding: 28px 24px"><h3 style="margin: 0 0 8px; font-size: 16px; color: #1F3D12">Industry</h3><p style="margin: 0; color: #4A5A42; font-size: 14px">Production plants and technical facilities, new installations and maintenance.</p></div>
+</div>
+</div>
+</section>
+
+<section id="podrucje-en" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #1F3D12; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 class="sr-h2" style="margin: 0 0 12px; font-size: 28px; line-height: 1.05; font-weight: 800"><span class="sr-mini sr-mini-karta" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse class="val" cx="12" cy="21" rx="5" ry="1.3"/><g class="pin"><path d="M12 19s-6-5.3-6-9.6a6 6 0 0 1 12 0c0 4.3-6 9.6-6 9.6z"/><circle cx="12" cy="9.5" r="2"/></g></svg></span>Where we work</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #DCE6D4">We operate primarily in two counties. Depending on the scope and complexity of a project, we work throughout the Republic of Croatia.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px">
+<div style="background: #8FBF6B; color: #13280B; border-radius: 12px; padding: 30px 28px"><div style="font-size: 13px; font-weight: 700; color: #24401A">Head office · Sinj</div><h3 style="margin: 6px 0 8px; font-size: 18px">Split-Dalmatia County</h3><p style="margin: 0; color: #24401A; font-size: 14px">Dalmatia, including the coast, islands and hinterland.</p></div>
+<div style="background: #3A6F1F; border-radius: 12px; padding: 30px 28px"><div style="font-size: 13px; font-weight: 700; color: #DCE6D4">Primary area</div><h3 style="margin: 6px 0 8px; font-size: 18px">Zagreb County</h3><p style="margin: 0; color: #E4EEDC; font-size: 14px">The City of Zagreb and surroundings.</p></div>
+<div style="border: 2px solid rgba(181,214,155,.6); border-radius: 12px; padding: 28px 26px"><div style="font-size: 13px; font-weight: 700; color: #B5D69B">Depending on project scope</div><h3 style="margin: 6px 0 8px; font-size: 18px">All of Croatia</h3><p style="margin: 0; color: #DCE6D4; font-size: 14px">Medium and large projects throughout the Republic of Croatia.</p></div>
+</div>
+</div>
+</section>
+
+<section id="reference-en" class="sr-reveal sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 class="sr-h2" style="margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-kvacica" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="kv" d="M7.8 12.4l2.9 2.9 5.5-6.1"/></svg></span>References and partners</h2>
+<p style="margin: 0; max-width: 520px; color: #4A5A42">Our expertise is proven through work with Croatian and international companies and the public sector. A list of references is available on request.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px">
+<div style="background: #1F3D12; color: #ffffff; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #B5D69B">8</div><h3 style="margin: 10px 0 8px; font-size: 16px">Croatian partner companies</h3><p style="margin: 0; font-size: 14px; color: #DCE6D4">Construction and electrical contractors we deliver projects with.</p></div>
+<div style="background: #3A6F1F; color: #ffffff; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #B5D69B">B2G</div><h3 style="margin: 10px 0 8px; font-size: 16px">Public sector</h3><p style="margin: 0; font-size: 14px; color: #E4EEDC">Completed public procurement projects for local government units.</p></div>
+<div style="background: #8FBF6B; color: #13280B; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #13280B">4</div><h3 style="margin: 10px 0 8px; font-size: 16px">International companies</h3><p style="margin: 0; font-size: 14px; color: #24401A">Cooperation that shaped our standards of precision, organisation and work discipline.</p></div>
+<div style="background: #ffffff; color: #1F3D12; border-radius: 12px; padding: 28px 26px"><div style="font-size: 28px; font-weight: 800; line-height: 1; color: #3A6F1F">6</div><h3 style="margin: 10px 0 8px; font-size: 16px">Regular suppliers</h3><p style="margin: 0; font-size: 14px; color: #4A5A42">Reliable supply and quality materials.</p></div>
+</div>
+</div>
+</section>
+
+{% include "rango/partials/sr_financije.html" with d=sr.en lang="en" %}
+
+{% include "rango/partials/sr_novosti.html" with d=sr.en lang="en" %}
+
+<section class="sr-sec" style="background: #B5D69B; color: #13280B; padding: 64px max(5vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div>
+<h2 class="sr-h2" style="margin: 0 0 8px; font-size: 26px; line-height: 1.1; font-weight: 800"><span class="sr-mini sr-mini-skica" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" stroke-opacity=".35"/><path class="linija" d="M4 18c3-6 6-1 8-6s5-4 8-8"/></svg></span>Planning a new project?</h2>
+<p style="margin: 0; color: #24401A">Send us your design or bill of quantities and we will get back to you with a quote. We work exclusively B2B and B2G.</p>
+</div>
+<a href="#kontakt-en" class="sr-btn" style="background: #1F3D12; color: #ffffff; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 15px">Send an enquiry</a>
+</div>
+</section>
+
+<section id="kontakt-en" class="sr-sec" style="padding: 96px max(5vw, 16px); background: #F4F7F1">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px">
+<h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-avion" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="av"><path d="M3 11.5 21 4l-6 17-3.5-7.5z"/><path d="M11.5 13.5 21 4"/></g></svg></span>Contact</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div><div style="font-size: 13px; color: #4A5A42">Address</div><div style="font-weight: 700; color: #17191A">Luka 3, 21230 Sinj, Croatia</div></div>
+<div><div style="font-size: 13px; color: #4A5A42">E-mail</div><a href="mailto:info@smart-relay.hr" style="font-weight: 700">info@smart-relay.hr</a></div>
+<div><div style="font-size: 13px; color: #4A5A42">Working hours</div><div style="font-weight: 700; color: #17191A">Monday – Friday, 8:00 – 16:00</div><div style="font-size: 13px; color: #4A5A42">Closed on public holidays</div></div>
+<a href="https://www.google.com/maps/place/Luka+3,+21230,+Sinj" style="font-weight: 700">Open location in maps →</a>
+</div>
+</div>
+<form method="post" action="#kontakt-en" class="sr-form" style="flex: 2 1 520px; background: #ffffff; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px">
+{% csrf_token %}
+{% if form.errors %}<div style="grid-column: 1 / -1; background: #FDECEA; color: #8A1C12; border-radius: 6px; padding: 12px 14px; font-size: 14px">Please check the details you entered.</div>{% endif %}{% if poslano %}<div role="status" style="grid-column: 1 / -1; background: #E5F3DC; color: #1F3D12; border: 1px solid #B5D69B; border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 700">Thank you! Your enquiry has been received and we will reply as soon as possible.</div>{% endif %}
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Company name<input name="company" required type="text" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Company VAT / OIB<input name="oib" type="text" inputmode="numeric" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Contact person<input name="name" required type="text" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">E-mail address<input name="email" required type="email" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Phone<input name="phone" type="tel" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Type of work<input name="work_type" type="text" placeholder="e.g. construction, electrical works" style="height: 48px; border: 1px solid #B9C6AF; border-radius: 6px; padding: 0 14px"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #17191A">Message<textarea name="message" required rows="5" style="border: 1px solid #B9C6AF; border-radius: 6px; padding: 12px 14px; resize: vertical"></textarea></label>
+<p class="sr-obrazac-napomena" style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A42">We use the details from this form only to reply to your enquiry and prepare a quote, and keep them for no longer than 2 years. Read more about this and your rights in our <a href="/politika-privatnosti/" style="color: #3A6F1F; text-decoration: underline; font-weight: 600">Privacy Policy</a>.</p>
+<button type="submit" class="sr-btn" style="grid-column: 1 / -1; justify-self: start; background: #3A6F1F; color: #ffffff; border: 0; border-radius: 6px; padding: 16px 32px; font: inherit; font-weight: 700; cursor: pointer">Send an enquiry</button>
+</form>
+</div>
+</section>
+
+<section id="eu-financiranje-en" class="sr-sec" style="background: #ffffff; padding: 40px max(5vw, 16px); border-top: 1px solid #E3E6DF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h2 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0"><span class="sr-mini sr-mini-eu" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%"><g class="krug"><circle cx="20.00" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.93" cy="16.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.00" cy="18.93" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="20.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.00" cy="18.93" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.07" cy="16.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.00" cy="12.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.07" cy="8.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.00" cy="5.07" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.00" cy="4.00" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.00" cy="5.07" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.93" cy="8.00" r="1.1" fill="currentColor" stroke="none"/></g></svg></span>Funding from European Union funds</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: center">
+<img src="{% static 'sufinancira_eu.png' %}" alt="Co-funded by the European Union" style="height: 60px; width: auto">
+<a href="https://hamagbicro.hr/" rel="noopener" aria-label="HAMAG-BICRO – Croatian Agency for SMEs, Innovations and Investments"><img src="{% static 'hmb.png' %}" alt="HAMAG-BICRO" style="height: 36px; width: auto; display: block"></a>
+</div>
+<p style="margin: 0; max-width: 820px; font-size: 14px; line-height: 1.6; color: #4A5A42">Smart Relay d.o.o. is a final recipient of the financial instrument “ERDF Small Loans for Working Capital” of the Croatian Agency for SMEs, Innovations and Investments (HAMAG-BICRO). The “ERDF Loans” programme is financed by the European Regional Development Fund under the Competitiveness and Cohesion Programme 2021–2027.</p>
+</div>
+</section>
+
+<footer style="background: #13280B; color: #A9BC9C; font-size: 13px; padding: 56px max(5vw, 16px) 32px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #2C4A1D">
+<div>
+<div style="font-weight: 800; font-size: 15px; color: #ffffff; margin-bottom: 8px">Smart Relay d.o.o.</div>
+<div>Luka 3, 21230 Sinj, Croatia</div>
+<div>info@smart-relay.hr</div>
+<div>Mon – Fri 8:00 – 16:00</div>
+<div>closed on public holidays</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Company details</div>
+<div>OIB: 97018954107</div>
+<div>VAT ID: HR97018954107</div>
+<div>Reg. no. (MBS): 060473353, Commercial Court in Split</div>
+<div>Company ID (MB): 05866944</div>
+<div>Activity: 41.00 Construction of residential and non-residential buildings</div>
+<div>Share capital: €2,500.00 – paid in full</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Bank</div>
+<div>OTP banka d.d.</div>
+<div>IBAN: HR9124070001100772651</div>
+<div>SWIFT: OTPVHR2X</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Management board</div>
+<div>Stipe Labrović</div>
+<div>Ante Šušnjara</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 24px">
+<span>© {% now "Y" %} Smart Relay d.o.o. All rights reserved.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/politika-privatnosti/" style="color: #DCE6D4; text-decoration: underline">Privacy Policy</a><button type="button" class="sr-kol-postavke" data-kol-open style="background: none; border: 0; padding: 0; font: inherit; color: #DCE6D4; text-decoration: underline; cursor: pointer">Cookie settings</button></span>
+</div>
+</div>
+</footer>
+
+</div>
+<div class="sr-wt" hidden role="dialog" aria-modal="true" aria-labelledby="sr-wt-naslov-en" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2A2E2B; line-height: 1.55; position: fixed; inset: 0; z-index: 50; background: rgba(19,40,11,.55); display: flex; justify-content: center; align-items: flex-start; padding: 110px 16px 24px; overflow-y: auto">
+<div style="position: relative; width: 100%; max-width: 640px; background: #ffffff; border-radius: 16px; box-shadow: 0 24px 64px rgba(19,40,11,.35); overflow: hidden">
+<button type="button" data-wt-close aria-label="Close" style="position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,.15); color: #ffffff; font: inherit; font-size: 24px; line-height: 1; cursor: pointer">×</button>
+<div style="background: #1F3D12; padding: 28px 28px 8px">
+<svg viewBox="0 0 480 250" width="100%" role="img" aria-label="Animation: web shop under construction" style="display: block; max-height: 250px">
+<defs>
+<pattern id="sr-wt-pruge-en" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#FFD640"></rect><rect x="8" width="8" height="16" fill="#13280B"></rect></pattern>
+<clipPath id="sr-wt-ispod-grane-en"><rect x="0" y="38" width="480" height="212"></rect></clipPath>
+</defs>
+<path d="M0 238 H480" stroke="#3A6F1F" stroke-width="3"></path>
+<rect x="34" y="40" width="300" height="182" rx="10" fill="#ffffff" stroke="#B5D69B" stroke-width="3"></rect>
+<path d="M34 50 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v16 h-300 z" fill="#EEF4E8"></path>
+<circle cx="50" cy="53" r="4" fill="#FF6B5B"></circle><circle cx="63" cy="53" r="4" fill="#FFD640"></circle><circle cx="76" cy="53" r="4" fill="#5BD45B"></circle>
+<rect x="92" y="46" width="200" height="14" rx="7" fill="#ffffff" stroke="#C9D3C2"></rect>
+<text x="102" y="57" font-size="9" font-family="IBM Plex Sans, sans-serif" fill="#4A5A42">smart-relay.hr/trgovina</text>
+<rect class="sr-wt-kursor" x="204" y="49" width="1.5" height="9" fill="#13280B"></rect>
+<g class="sr-wt-gradi"><rect x="52" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4"></rect><rect x="60" y="90" width="64" height="44" rx="4" fill="#B5D69B"></rect><rect x="60" y="142" width="48" height="6" rx="3" fill="#C9D3C2"></rect><rect x="60" y="154" width="30" height="6" rx="3" fill="#DCE6D4"></rect><rect x="60" y="168" width="64" height="12" rx="4" fill="#3A6F1F"></rect></g>
+<g class="sr-wt-gradi sr-wt-g2"><rect x="144" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4"></rect><rect x="152" y="90" width="64" height="44" rx="4" fill="#B5D69B"></rect><rect x="152" y="142" width="48" height="6" rx="3" fill="#C9D3C2"></rect><rect x="152" y="154" width="30" height="6" rx="3" fill="#DCE6D4"></rect><rect x="152" y="168" width="64" height="12" rx="4" fill="#3A6F1F"></rect></g>
+<g class="sr-wt-gradi sr-wt-g3"><rect x="236" y="82" width="80" height="106" rx="6" fill="#F4F7F1" stroke="#DCE6D4" stroke-dasharray="5 4"></rect><rect x="244" y="90" width="64" height="44" rx="4" fill="#EEF4E8"></rect><rect x="244" y="142" width="48" height="6" rx="3" fill="#EEF4E8"></rect></g>
+<rect x="40" y="196" width="170" height="18" rx="3" fill="url(#sr-wt-pruge-en)" stroke="#13280B" stroke-width="1.5"></rect>
+<path d="M52 214 V238 M198 214 V238" stroke="#13280B" stroke-width="5" stroke-linecap="round"></path>
+<rect x="74" y="186" width="102" height="16" rx="3" fill="#13280B"></rect>
+<text x="125" y="198" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" font-family="IBM Plex Sans, sans-serif" fill="#FFD640">IN PROGRESS</text>
+<path d="M432 238 V30 M450 238 V30 M432 238 L450 210 L432 182 L450 154 L432 126 L450 98 L432 70 L450 42" stroke="#FFD640" stroke-width="4" fill="none"></path>
+<path d="M340 34 H472" stroke="#FFD640" stroke-width="8" stroke-linecap="round"></path>
+<rect x="452" y="38" width="20" height="16" rx="2" fill="#13280B" stroke="#FFD640" stroke-width="2"></rect>
+<path d="M441 30 L441 12 L346 34" stroke="#FFD640" stroke-width="2" fill="none"></path>
+<g clip-path="url(#sr-wt-ispod-grane-en)"><g class="sr-wt-teret"><g class="sr-wt-ljulja">
+<path d="M372 0 V112" stroke="#13280B" stroke-width="2"></path>
+<path d="M366 112 h12 l-6 8 z" fill="#13280B"></path>
+<path d="M346 124 h8 l8 30 h30 l8 -22 h-42" stroke="#13280B" stroke-width="4" fill="#FFD640" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M372 120 L366 132 M372 120 L392 132" stroke="#13280B" stroke-width="2"></path>
+<circle cx="366" cy="162" r="5" fill="#13280B"></circle><circle cx="388" cy="162" r="5" fill="#13280B"></circle>
+</g></g></g>
+</svg>
+</div>
+<div style="padding: 24px 28px 28px">
+<span style="display: inline-block; background: #FFD640; color: #13280B; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase">Project under construction</span>
+<h2 id="sr-wt-naslov-en" style="margin: 14px 0 8px; font-size: 26px; line-height: 1.1; font-weight: 800; color: #1F3D12">Web shop</h2>
+<p style="margin: 0 0 20px; color: #4A5A42">We are building the Smart Relay web shop. The page is currently under construction – more information coming soon.</p>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #1F3D12; margin-bottom: 6px"><span>Progress</span><span>in progress</span></div>
+<div style="height: 10px; border-radius: 999px; background: #EEF4E8; overflow: hidden; margin-bottom: 24px"><div class="sr-wt-traka" style="height: 100%; width: 60%; border-radius: 999px; background: #3A6F1F"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-wt-close style="background: #3A6F1F; color: #ffffff; border: 0; border-radius: 6px; padding: 13px 24px; font: inherit; font-weight: 700; cursor: pointer">Close</button>
+<a href="#kontakt-en" data-wt-close style="display: inline-flex; align-items: center; border: 1.5px solid #3A6F1F; color: #1F3D12; border-radius: 6px; padding: 12px 22px; font-weight: 700">Send an enquiry</a>
+</div>
+</div>
+</div>
+</div>
+<div class="sr-kol" hidden role="dialog" aria-modal="false" aria-labelledby="sr-kol-naslov-en" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; line-height: 1.55; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; display: flex; justify-content: center; pointer-events: none">
+<div style="pointer-events: auto; width: 100%; max-width: 980px; background: #13280B; color: #DCE6D4; border: 1px solid #3A6F1F; border-radius: 14px; box-shadow: 0 16px 48px rgba(0,0,0,.35); padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div style="flex: 1 1 440px">
+<div id="sr-kol-naslov-en" style="font-weight: 800; color: #ffffff; font-size: 16px; margin-bottom: 4px">Cookies on this site</div>
+<p style="margin: 0; font-size: 14px">Essential cookies keep the site working and do not require consent. With your consent we also use Google Analytics to measure visits and improve the site. You can change your choice at any time via the “Cookie settings” link at the bottom of the page. More in our <a href="/politika-privatnosti/" style="color: #B5D69B; text-decoration: underline">Privacy Policy</a>.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" class="sr-kol-odbij" data-kol style="min-width: 132px; min-height: 46px; padding: 12px 22px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #ffffff; color: #13280B; border: 0">Reject</button>
+<button type="button" class="sr-kol-prihvati" data-kol style="min-width: 132px; min-height: 46px; padding: 12px 22px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #B5D69B; color: #13280B; border: 0">Accept</button>
+</div>
+</div>
+</div>
+</div>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261130u"></script>
+</body>
 </html>
-{% endblock %}

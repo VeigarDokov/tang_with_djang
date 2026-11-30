@@ -1,0 +1,31 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}{% if objekt %}Uredi novost{% else %}Nova novost{% endif %}{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}">← Natrag</a></p>
+<h1>{% if objekt %}Uredi novost{% else %}Nova novost{% endif %}</h1>
+<p class="pod">Polja označena zvjezdicom su obavezna.</p>
+<form method="post" class="karta" style="max-width:860px" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+<fieldset><legend>Vijest</legend>
+{% with f=form.naslov %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=form.kategorija %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.datum %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% with f=form.sazetak %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<label class="kvacica">{{ form.objavljeno }} {{ form.objavljeno.label }}</label>
+<label class="kvacica">{{ form.na_traci }} {{ form.na_traci.label }}</label>
+</fieldset>
+<fieldset><legend>Istaknuti podaci (nije obavezno)</legend>
+<p class="pomoc" style="margin-top:0">Npr. „≈ 1,2 mil. €” – „vrijednost ugovorenih radova”.</p>
+<div class="mreza">{% with f=form.podatak_1 %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.podatak_1_opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% with f=form.podatak_2 %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.podatak_2_opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<fieldset><legend>Poveznica na cijelu vijest (nije obavezno)</legend>
+<div class="mreza">{% with f=form.poveznica %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.poveznica_naziv %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<details{% if form.naslov_en.value or form.sazetak_en.errors %} open{% endif %}><summary>Engleska verzija (nije obavezno)</summary>
+{% with f=form.naslov_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=form.sazetak_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=form.podatak_1_opis_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.podatak_2_opis_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</details>
+<div class="gumbi"><button class="btn" type="submit">Spremi</button><a class="btn sek" href="{% url 'sadrzaj:nadzorna' %}">Odustani</a></div>
+</form>
+{% endblock %}

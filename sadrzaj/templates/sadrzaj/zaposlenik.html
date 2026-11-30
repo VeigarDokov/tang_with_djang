@@ -1,0 +1,76 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}{{ z.ime_prezime }}{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-zap">← Natrag</a></p>
+<h1>{{ z.ime_prezime }}</h1>
+<p class="pod">{{ z.funkcija }} · {% if z.aktivan %}<span class="oznaka">Zaposlen</span>{% else %}<span class="oznaka siva">Nije prijavljen danas</span>{% endif %} · korisničko ime <b>{{ k.get_username }}</b>{% if not k.has_usable_password %} · <span class="oznaka siva">Lozinka još nije postavljena</span>{% endif %}{% if not k.is_active %} · <span class="oznaka siva">Račun je isključen</span>{% endif %}{% if k.is_staff or k.is_superuser %} · <span class="oznaka {{ ovl.klasa }}">{{ ovl.oznaka }}</span>{% endif %}{% if k.last_login %} · zadnja prijava {{ k.last_login|date:"j. n. Y. H:i" }}{% else %} · još se nije prijavio{% endif %}</p>
+
+<section class="karta" aria-labelledby="h-dat">
+<div class="karta-glava"><h2 id="h-dat">Datoteke za preuzimanje</h2>{% if datoteke %}<span class="pomoc">{{ datoteke|length }} datotek{{ datoteke|length|pluralize:"a,e" }}</span>{% endif %}</div>
+<div class="scroll"><table>
+<thead><tr><th>Naziv</th><th>Vrsta</th><th class="br">Veličina</th><th class="br">Dodano</th><th></th></tr></thead>
+<tbody>{% for d in datoteke %}<tr>
+<td><b>{{ d.prikazni_naziv }}</b>{% if d.opis %}<br><span class="pomoc">{{ d.opis }}</span>{% endif %}</td>
+<td><span class="oznaka">{{ d.nastavak }}</span></td><td class="br">{{ d.velicina_tekst }}</td><td class="br">{{ d.dodano|date:"j. n. Y." }}</td>
+<td class="br"><a class="btn sek mali" href="{% url 'sadrzaj:preuzmi' d.pk %}">Preuzmi</a>{% if ureduje %} <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'datoteka' d.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">Radnik još nema datoteka.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if ureduje %}<form method="post" enctype="multipart/form-data" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px" novalidate>{% csrf_token %}
+<input type="hidden" name="akcija" value="datoteka">
+<h3 style="margin:0 0 12px;font-size:16px;color:var(--g8)">Dodaj datoteku</h3>
+{% with f=datoteka_form.datoteka %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=datoteka_form.naziv %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=datoteka_form.opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<button class="btn" type="submit">⬆ Dodaj datoteku</button>
+</form>{% endif %}
+</section>
+
+{% if ureduje %}<form method="post" class="karta" novalidate>{% csrf_token %}<input type="hidden" name="akcija" value="podaci">
+<div class="karta-glava"><h2>Podaci zaposlenika</h2>{% if osjetljivo %}<span class="pomoc">Neto {{ neto|default:"–" }} · bruto <b>{{ placa }}</b> · trošak poslodavca {{ trosak|default:"–" }}</span>{% endif %}</div>
+{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+<fieldset><legend>Osobni podaci</legend>
+<div class="mreza">{% with f=form.ime %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.prezime %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% if "datum_rodenja" in form.fields %}{% with f=form.datum_rodenja %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% endif %}{% with f=form.redni_broj %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<fieldset><legend>Radni odnos</legend>
+<div class="mreza">{% with f=form.funkcija %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.radno_vrijeme %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% with f=form.datum_prijave %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.datum_odjave %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% if "bruto_placa" in form.fields %}<div class="mreza">{% with f=form.neto_placa %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.bruto_placa %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.trosak_poslodavca %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>{% endif %}
+<div class="mreza">{% with f=form.napomena %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% if racun_ok %}<label class="kvacica">{{ form.racun_aktivan }} {{ form.racun_aktivan.label }}</label>{% endif %}
+</fieldset>
+<button class="btn sek" type="submit">Spremi podatke</button>
+</form>
+{% else %}
+<section class="karta">
+<div class="karta-glava"><h2>Podaci zaposlenika</h2><span class="oznaka siva">Samo pregled</span></div>
+<div class="scroll"><table><tbody>
+<tr><th>Funkcija</th><td>{{ z.funkcija }}</td></tr>
+<tr><th>Redni broj</th><td>{{ z.redni_broj|default:"–" }}</td></tr>
+<tr><th>Radno vrijeme</th><td>{{ z.get_radno_vrijeme_display }}</td></tr>
+<tr><th>Datum prijave</th><td>{{ z.datum_prijave|date:"j. n. Y." }}</td></tr>
+<tr><th>Datum odjave</th><td>{{ z.datum_odjave|date:"j. n. Y."|default:"–" }}</td></tr>
+{% if osjetljivo %}<tr><th>Datum rođenja</th><td>{{ z.datum_rodenja|date:"j. n. Y." }}</td></tr>
+<tr><th>Neto plaća</th><td>{{ neto|default:"–" }}</td></tr>
+<tr><th>Bruto plaća</th><td>{{ placa }}</td></tr>
+<tr><th>Trošak poslodavca</th><td>{{ trosak|default:"–" }}</td></tr>{% endif %}
+{% if z.napomena %}<tr><th>Napomena</th><td>{{ z.napomena }}</td></tr>{% endif %}
+</tbody></table></div>
+</section>
+
+{% endif %}
+
+{% if ureduje and racun_ok %}<form method="post" class="karta" style="max-width:620px" novalidate>{% csrf_token %}<input type="hidden" name="akcija" value="lozinka">
+<h2 style="margin-bottom:14px">{% if k.has_usable_password %}Nova lozinka{% else %}Postavi lozinku{% endif %}</h2>
+{% for e in lozinka_form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+{% with f=lozinka_form.new_password1 %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=lozinka_form.new_password2 %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<button class="btn sek" type="submit">{% if k.has_usable_password %}Promijeni lozinku{% else %}Postavi lozinku{% endif %}</button>
+</form>{% endif %}
+
+{% include "sadrzaj/_ovlasti.html" %}
+
+{% if ureduje and racun_ok %}<section class="karta" style="border-color:#F3B8B2">
+<div class="karta-glava"><h2>Brisanje zaposlenika</h2><a class="btn opas mali" href="{% url 'sadrzaj:obrisi' 'korisnik' k.pk %}">Obriši zaposlenika</a></div>
+<p class="pomoc" style="margin:0">Briše se zaposlenik, njegov račun i sve njegove datoteke. Kad radnik ode, bolje je upisati datum odjave – tada ostaje u popisu odjavljenih, a ne ulazi u broj na stranici.</p>
+</section>{% endif %}
+{% endblock %}

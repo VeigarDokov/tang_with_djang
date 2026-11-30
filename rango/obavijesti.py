@@ -1,0 +1,49 @@
+"""Slanje upita s kontakt obrasca na e-postu tvrtke (Zoho Mail, SMTP).
+
+Podaci za prijavu na posluzitelj e-poste citaju se iz datoteke .env (ne ide na GitHub).
+Upit je prije slanja vec spremljen u bazu, pa se ne gubi ni kad slanje ne uspije ili
+podaci za e-postu nisu upisani: tada je vidljiv samo u /upravljanje/.
+"""
+import logging
+
+from django.conf import settings
+from django.core.mail import EmailMessage
+from django.utils import timezone
+
+log = logging.getLogger(__name__)
+
+NASLOV = "Ovo je upit sa www.smart-relay.hr"
+
+
+def tekst_poruke(upit):
+    zaprimljeno = timezone.localtime(upit.datetime_submitted)
+    return (
+        f"{NASLOV}\n"
+        f"{'=' * len(NASLOV)}\n\n"
+        f"Tvrtka / predmet: {upit.subject}\n"
+        f"Ime i prezime:    {upit.name}\n"
+        f"E-pošta:          {upit.email}\n"
+        f"Zaprimljeno:      {zaprimljeno:%d. %m. %Y. u %H:%M}\n\n"
+        f"Poruka:\n{upit.message}\n\n"
+        f"--\n"
+        f"Na ovu poruku možete odgovoriti izravno – odgovor ide pošiljatelju upita ({upit.email}).\n"
+        f"Svi upiti su i u sučelju za upravljanje: https://www.smart-relay.hr/upravljanje/#h-upiti\n"
+    )
+
+
+def posalji_obavijest_o_upitu(upit):
+    """Posalji upit na adresu tvrtke. Vraca True ako je poslano."""
+    primatelji = getattr(settings, "UPITI_PRIMATELJI", [])
+    if not primatelji:
+        return False
+    if not getattr(settings, "EMAIL_HOST_PASSWORD", ""):
+        log.warning("Upit %s nije poslan e-postom: u .env nije upisana SR_EMAIL_LOZINKA.", upit.pk)
+        return False
+    try:
+        EmailMessage(subject=NASLOV, body=tekst_poruke(upit), from_email=settings.DEFAULT_FROM_EMAIL,
+                     to=primatelji, reply_to=[upit.email]).send(fail_silently=False)
+        log.info("Upit %s poslan e-poštom na %s.", upit.pk, ", ".join(primatelji))
+        return True
+    except Exception:  # noqa: BLE001 - posjetitelj ne smije vidjeti gresku posluzitelja e-poste
+        log.exception("Obavijest o upitu %s nije poslana", upit.pk)
+        return False

@@ -1,0 +1,12 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}{% if objekt %}Uredi {{ objekt.godina }}.{% else %}Nova financijska godina{% endif %}{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}">← Natrag</a></p>
+<h1>{% if objekt %}Financije za {{ objekt.godina }}.{% else %}Nova financijska godina{% endif %}</h1>
+<p class="pod">Dobit prije poreza izračunat će se kao prihodi − rashodi.</p>
+<form method="post" class="karta" style="max-width:640px" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+{% for f in form %}{% include "sadrzaj/_polje.html" %}{% endfor %}
+<div class="gumbi"><button class="btn" type="submit">Spremi</button><a class="btn sek" href="{% url 'sadrzaj:nadzorna' %}">Odustani</a></div>
+</form>
+{% endblock %}

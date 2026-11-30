@@ -1,0 +1,20 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Novi korisnik{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-kor">← Natrag</a></p>
+<h1>Novi korisnik</h1>
+<p class="pod">Korisnik se prijavljuje preko gumba „Prijava” na stranici i vidi samo datoteke koje mu vi dodate. Nema pristup upravljanju sadržajem.</p>
+<form method="post" class="karta" style="max-width:760px" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+<fieldset><legend>Podaci za prijavu</legend>
+{% with f=form.username %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<div class="mreza">{% with f=form.password1 %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.password2 %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<fieldset><legend>O korisniku (nije obavezno)</legend>
+<div class="mreza">{% with f=form.first_name %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.last_name %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+<div class="mreza">{% with f=form.tvrtka %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.email %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+</fieldset>
+<p class="pomoc">Lozinku javite korisniku osobno ili telefonom, ne e-poštom u istoj poruci s korisničkim imenom.</p>
+<div class="gumbi"><button class="btn" type="submit">Dodaj korisnika</button><a class="btn sek" href="{% url 'sadrzaj:nadzorna' %}">Odustani</a></div>
+</form>
+{% endblock %}

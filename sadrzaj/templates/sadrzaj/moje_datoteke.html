@@ -1,0 +1,19 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}Moje datoteke{% endblock %}
+{% block sadrzaj %}
+<h1>Dobro došli{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
+<p class="pod">Ovdje su dokumenti koje vam je pripremila tvrtka Smart Relay d.o.o. Kliknite „Preuzmi” za spremanje na računalo.</p>
+<section class="karta" aria-labelledby="h-moje">
+<div class="karta-glava"><h2 id="h-moje">Datoteke za preuzimanje</h2></div>
+{% if datoteke %}<div class="scroll"><table>
+<thead><tr><th>Naziv</th><th>Vrsta</th><th class="br">Veličina</th><th class="br">Dodano</th><th></th></tr></thead>
+<tbody>{% for d in datoteke %}<tr>
+<td><b>{{ d.prikazni_naziv }}</b>{% if d.opis %}<br><span class="pomoc">{{ d.opis }}</span>{% endif %}</td>
+<td><span class="oznaka">{{ d.nastavak }}</span></td><td class="br">{{ d.velicina_tekst }}</td><td class="br">{{ d.dodano|date:"j. n. Y." }}</td>
+<td class="br"><a class="btn mali" href="{% url 'sadrzaj:preuzmi' d.pk %}">⬇ Preuzmi</a></td>
+</tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p style="margin:0">Trenutno nemate datoteka za preuzimanje. Kad vam ih dodamo, pojavit će se ovdje.</p>{% endif %}
+</section>
+<p class="pomoc">Pitanja: <a href="mailto:info@smart-relay.hr">info@smart-relay.hr</a> · pon.–pet. 8.00–16.00</p>
+{% endblock %}

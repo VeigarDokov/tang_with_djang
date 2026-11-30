@@ -1,0 +1,384 @@
+"""Podaci za pocetnu stranicu: cijene goriva i struje, financije i novosti."""
+import os
+import uuid
+from decimal import Decimal
+
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
+from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
+from django.utils import timezone
+from django.utils.text import get_valid_filename
+
+
+class CijenaGoriva(models.Model):
+    """Jedno ocitanje cijene goriva. Najnovije po vrsti prikazuje se na stranici."""
+
+    # Goriva s INA-inih benzinskih postaja (cijene izvan autocesta)
+    ES95 = "ina_es95"
+    ED = "ina_ed"
+    ES95_PREMIUM = "ina_es95_premium"
+    ED_PREMIUM = "ina_ed_premium"
+    PLAVI = "ina_plavi"
+    VRSTE = [
+        (ES95, "Eurosuper 95 Class Plus"),
+        (ED, "Eurodizel Class Plus"),
+        (ES95_PREMIUM, "Eurosuper 95 Class Plus Premium"),
+        (ED_PREMIUM, "Eurodizel Class Plus Premium"),
+        (PLAVI, "Eurodizel plavi"),
+    ]
+
+    vrsta = models.CharField("vrsta goriva", max_length=20, choices=VRSTE)
+    cijena = models.DecimalField("cijena (€/l)", max_digits=6, decimal_places=3)
+    promjena = models.DecimalField(
+        "zadnja promjena (€/l)", max_digits=6, decimal_places=3, default=Decimal("0"),
+        help_text="Razlika u odnosu na prethodnu različitu cijenu. Negativno = pojeftinjenje.")
+    datum = models.DateField("datum podatka")
+    izvor = models.CharField("izvor", max_length=200, default="INA – Ministarstvo gospodarstva (mzoe-gor.hr)")
+    preuzeto = models.DateTimeField("spremljeno", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "cijena goriva"
+        verbose_name_plural = "cijene goriva"
+        ordering = ["-datum", "-preuzeto"]
+
+    def __str__(self):
+        return f"{self.get_vrsta_display()}: {self.cijena} €/l ({self.datum:%d.%m.%Y.})"
+
+
+class CijenaStruje(models.Model):
+    """Cijena radne energije HEP Elektre za kategoriju poduzetnistvo."""
+
+    naziv = models.CharField("naziv", max_length=120, default="HEP Elektra – poduzetništvo")
+    jedinstvena_tarifa = models.DecimalField("jedinstvena tarifa (€/kWh)", max_digits=8, decimal_places=6)
+    visa_tarifa = models.DecimalField("viša tarifa VT (€/kWh)", max_digits=8, decimal_places=6)
+    niza_tarifa = models.DecimalField("niža tarifa NT (€/kWh)", max_digits=8, decimal_places=6)
+    vrijedi_od = models.DateField("vrijedi od", null=True, blank=True)
+    vrijedi_do = models.DateField("vrijedi do", null=True, blank=True)
+    izvor = models.URLField("izvor", default="https://www.hep.hr/elektra/poduzetnistvo/tarifne-stavke-cijene/1578")
+    preuzeto = models.DateTimeField("spremljeno", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "cijena struje"
+        verbose_name_plural = "cijene struje"
+        ordering = ["-preuzeto"]
+
+    def __str__(self):
+        return f"{self.naziv}: {self.jedinstvena_tarifa} €/kWh"
+
+
+class FinancijskaGodina(models.Model):
+    """Godisnji rezultati. Admin unosi jednom godisnje nakon predaje GFI-ja."""
+
+    godina = models.PositiveSmallIntegerField("godina", unique=True)
+    prihodi = models.DecimalField("ukupni prihodi (€)", max_digits=14, decimal_places=2)
+    rashodi = models.DecimalField("ukupni rashodi (€)", max_digits=14, decimal_places=2)
+    napomena = models.CharField("napomena", max_length=200, blank=True)
+
+    class Meta:
+        verbose_name = "financijska godina"
+        verbose_name_plural = "financijske godine"
+        ordering = ["godina"]
+
+    def __str__(self):
+        return str(self.godina)
+
+    @property
+    def dobit(self):
+        """Dobit prije poreza = ukupni prihodi - ukupni rashodi."""
+        return self.prihodi - self.rashodi
+
+    @property
+    def marza(self):
+        if not self.prihodi:
+            return None
+        return self.dobit / self.prihodi * 100
+
+
+class Novost(models.Model):
+    PROJEKTI = "projekti"
+    TVRTKA = "tvrtka"
+    ZAPOSLJAVANJE = "zaposljavanje"
+    PARTNERSTVO = "partnerstvo"
+    UGOVORI = "ugovori"
+    OSTALO = "ostalo"
+    KATEGORIJE = [
+        (PROJEKTI, "Projekti"),
+        (TVRTKA, "Tvrtka"),
+        (ZAPOSLJAVANJE, "Zapošljavanje"),
+        (PARTNERSTVO, "Partnerstvo"),
+        (UGOVORI, "Ugovori"),
+        (OSTALO, "Ostalo"),
+    ]
+    KATEGORIJE_EN = {PROJEKTI: "Projects", TVRTKA: "Company", ZAPOSLJAVANJE: "Careers",
+                     PARTNERSTVO: "Partnership", UGOVORI: "Contracts", OSTALO: "News"}
+
+    naslov = models.CharField("naslov (HR)", max_length=200)
+    naslov_en = models.CharField("naslov (EN)", max_length=200, blank=True)
+    kategorija = models.CharField("kategorija", max_length=20, choices=KATEGORIJE, default=PROJEKTI)
+    datum = models.DateField("datum")
+    sazetak = models.TextField("tekst (HR)", help_text="Dva do četiri odlomka; prazan red odvaja odlomke.")
+    sazetak_en = models.TextField("tekst (EN)", blank=True)
+    podatak_1 = models.CharField("istaknuti podatak 1", max_length=40, blank=True, help_text="npr. ≈ 1,2 mil. €")
+    podatak_1_opis = models.CharField("opis podatka 1 (HR)", max_length=80, blank=True)
+    podatak_1_opis_en = models.CharField("opis podatka 1 (EN)", max_length=80, blank=True)
+    podatak_2 = models.CharField("istaknuti podatak 2", max_length=40, blank=True)
+    podatak_2_opis = models.CharField("opis podatka 2 (HR)", max_length=80, blank=True)
+    podatak_2_opis_en = models.CharField("opis podatka 2 (EN)", max_length=80, blank=True)
+    poveznica = models.URLField("poveznica na cijelu vijest", blank=True)
+    poveznica_naziv = models.CharField("naziv izvora poveznice", max_length=60, blank=True, help_text="npr. solta.hr")
+    objavljeno = models.BooleanField("objavljeno", default=True)
+    na_traci = models.BooleanField("prikaži na pokretnoj traci", default=True)
+
+    class Meta:
+        verbose_name = "novost"
+        verbose_name_plural = "novosti"
+        ordering = ["-datum", "-id"]
+
+    def __str__(self):
+        return f"{self.datum:%d.%m.%Y.} – {self.naslov}"
+
+    def kategorija_en(self):
+        return self.KATEGORIJE_EN.get(self.kategorija, "News")
+
+    @staticmethod
+    def _odlomci(tekst):
+        return [p.strip() for p in (tekst or "").replace("\r\n", "\n").split("\n\n") if p.strip()]
+
+    def odlomci(self):
+        return self._odlomci(self.sazetak)
+
+    def odlomci_en(self):
+        return self._odlomci(self.sazetak_en) or self.odlomci()
+
+
+
+class ZaposleniQuerySet(models.QuerySet):
+    def aktivni(self, dan=None):
+        """Zaposlenici prijavljeni na zadani dan (danas): prijava do tog dana, odjava nije ili je taj dan ili kasnije."""
+        dan = dan or timezone.localdate()
+        return self.filter(datum_prijave__lte=dan).filter(
+            models.Q(datum_odjave__isnull=True) | models.Q(datum_odjave__gte=dan))
+
+
+class Zaposlenik(models.Model):
+    """Radnik tvrtke. Ima korisnički račun (za preuzimanje datoteka); broj aktivnih prikazuje se na stranici.
+
+    Datum rođenja i bruto plaća vide se samo u sučelju za upravljanje, nikad na javnoj stranici.
+    """
+
+    PUNO, NEPUNO = "puno", "nepuno"
+    RADNO_VRIJEME = [(PUNO, "Puno radno vrijeme"), (NEPUNO, "Nepuno radno vrijeme")]
+
+    korisnik = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="zaposlenik",
+                                    verbose_name="korisnički račun")
+    redni_broj = models.PositiveSmallIntegerField("redni broj", null=True, blank=True,
+                                                  help_text="Nije obavezno, npr. broj iz popisa zaposlenika.")
+    datum_rodenja = models.DateField("datum rođenja")
+    funkcija = models.CharField("funkcija / radno mjesto", max_length=150)
+    datum_prijave = models.DateField("datum prijave")
+    radno_vrijeme = models.CharField("radno vrijeme", max_length=6, choices=RADNO_VRIJEME, default=PUNO)
+    neto_placa = models.DecimalField("neto plaća (€)", max_digits=9, decimal_places=2, null=True, blank=True,
+                                     help_text="Iz obračuna plaće. Nije obavezno.")
+    bruto_placa = models.DecimalField("prijavljena bruto plaća (€)", max_digits=9, decimal_places=2)
+    trosak_poslodavca = models.DecimalField("trošak poslodavca (€)", max_digits=9, decimal_places=2, null=True,
+                                            blank=True, help_text="Bruto 2 – ukupni trošak plaće za poslodavca. Nije obavezno.")
+    datum_odjave = models.DateField("datum odjave", null=True, blank=True,
+                                    help_text="Prazno dok je radnik zaposlen. Zadnji dan rada.")
+    napomena = models.CharField("napomena", max_length=300, blank=True)
+
+    objects = ZaposleniQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "zaposlenik"
+        verbose_name_plural = "zaposlenici"
+        ordering = ["datum_odjave", "redni_broj", "korisnik__last_name", "korisnik__first_name"]
+
+    def __str__(self):
+        return f"{self.ime_prezime} – {self.funkcija}"
+
+    @property
+    def ime_prezime(self):
+        return self.korisnik.get_full_name() or self.korisnik.get_username()
+
+    def aktivan(self, dan=None):
+        dan = dan or timezone.localdate()
+        return self.datum_prijave <= dan and (self.datum_odjave is None or self.datum_odjave >= dan)
+
+    @property
+    def nepuno(self):
+        return self.radno_vrijeme == self.NEPUNO
+
+
+def privatno_spremiste():
+    """Datoteke korisnika spremaju se izvan static/media mapa, pa ih nitko ne moze otvoriti izravnom adresom."""
+    return FileSystemStorage(location=getattr(settings, "PRIVATNE_DATOTEKE_ROOT",
+                                              os.path.join(settings.BASE_DIR, "privatne_datoteke")))
+
+
+def _put_datoteke(instanca, ime):
+    return f"korisnik_{instanca.korisnik_id}/{uuid.uuid4().hex[:10]}_{get_valid_filename(os.path.basename(ime))}"
+
+
+class Datoteka(models.Model):
+    """Datoteka koju administrator dodijeli jednom korisniku; samo taj korisnik je moze preuzeti."""
+
+    korisnik = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="datoteke",
+                                 verbose_name="korisnik")
+    naziv = models.CharField("naziv", max_length=150, blank=True,
+                             help_text="Nije obavezno – ako ostane prazno, koristi se ime datoteke.")
+    opis = models.CharField("opis", max_length=300, blank=True)
+    datoteka = models.FileField("datoteka", upload_to=_put_datoteke, storage=privatno_spremiste, max_length=300)
+    ime_datoteke = models.CharField("izvorno ime datoteke", max_length=255, editable=False)
+    velicina = models.PositiveBigIntegerField("veličina (B)", default=0, editable=False)
+    dodano = models.DateTimeField("dodano", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "datoteka"
+        verbose_name_plural = "datoteke"
+        ordering = ["-dodano", "-id"]
+
+    def __str__(self):
+        return f"{self.prikazni_naziv} ({self.korisnik})"
+
+    @property
+    def prikazni_naziv(self):
+        return self.naziv or self.ime_datoteke
+
+    @property
+    def nastavak(self):
+        return os.path.splitext(self.ime_datoteke)[1].lstrip(".").upper() or "DATOTEKA"
+
+    def velicina_tekst(self):
+        b = self.velicina
+        for jed in ("B", "KB", "MB", "GB"):
+            if b < 1024 or jed == "GB":
+                return (f"{b:.0f} {jed}" if jed == "B" else f"{b:.1f} {jed}").replace(".", ",")
+            b /= 1024
+
+    def save(self, *args, **kwargs):
+        if self.datoteka and not self.ime_datoteke:
+            self.ime_datoteke = os.path.basename(self.datoteka.name)[:255]
+        if self.datoteka and not self.velicina:
+            try:
+                self.velicina = self.datoteka.size
+            except (OSError, ValueError):
+                pass
+        super().save(*args, **kwargs)
+
+
+@receiver(post_delete, sender=Datoteka)
+def _obrisi_s_diska(sender, instance, **kwargs):
+    """Kad se zapis obrise (i kad se obrise korisnik), obrisi i datoteku s diska."""
+    if instance.datoteka:
+        instance.datoteka.delete(save=False)
+
+
+class Ovlasti(models.Model):
+    """Što korisnik smije u sučelju za upravljanje (/upravljanje/).
+
+    Glavni administrator (superuser) uvijek smije sve i nitko ga ne može mijenjati ni obrisati.
+    Administrator vidi i uređuje sve, dodaje korisnike i dodjeljuje ovlasti.
+    Prilagođeno: za svaki dio upravljanja razina 0 = nema pristupa, 1 = samo pregled, 2 = pregled i uređivanje.
+    """
+
+    KORISNIK, PRILAGODENO, ADMINISTRATOR = "korisnik", "prilagodeno", "administrator"
+    ULOGE = [(KORISNIK, "Korisnik"), (PRILAGODENO, "Prilagođeno"), (ADMINISTRATOR, "Administrator")]
+    NEMA, PREGLED, UREDIVANJE = 0, 1, 2
+    RAZINE = [(NEMA, "Nema pristupa"), (PREGLED, "Samo pregled"), (UREDIVANJE, "Pregled i uređivanje")]
+    # (polje, naziv, opis) – redoslijed kao u upravljanju
+    DIJELOVI = [
+        ("upiti", "Upiti s web stranice", "čitanje upita; uređivanje = brisanje upita"),
+        ("korisnici", "Korisnici i datoteke", "uređivanje = dodavanje korisnika i datoteka (bez dodjele ovlasti)"),
+        ("zaposleni", "Zaposleni", "ime, funkcija, datum prijave, radno vrijeme, datoteke"),
+        ("zaposleni_osjetljivo", "Zaposleni – plaće i datumi rođenja", "osjetljivi podaci; samo uz pristup „Zaposleni”"),
+        ("financije", "Financije", "prihodi i rashodi po godinama"),
+        ("novosti", "Novosti", ""),
+        ("cijene", "Cijene goriva i struje", "pregled i ručno osvježavanje"),
+    ]
+
+    korisnik = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ovlasti",
+                                    verbose_name="korisnik")
+    uloga = models.CharField("uloga", max_length=15, choices=ULOGE, default=KORISNIK)
+    upiti = models.PositiveSmallIntegerField("upiti s web stranice", choices=RAZINE, default=NEMA)
+    korisnici = models.PositiveSmallIntegerField("korisnici i datoteke", choices=RAZINE, default=NEMA)
+    zaposleni = models.PositiveSmallIntegerField("zaposleni", choices=RAZINE, default=NEMA)
+    zaposleni_osjetljivo = models.PositiveSmallIntegerField("zaposleni – plaće i datumi rođenja", choices=RAZINE,
+                                                            default=NEMA)
+    financije = models.PositiveSmallIntegerField("financije", choices=RAZINE, default=NEMA)
+    novosti = models.PositiveSmallIntegerField("novosti", choices=RAZINE, default=NEMA)
+    cijene = models.PositiveSmallIntegerField("cijene goriva i struje", choices=RAZINE, default=NEMA)
+    azurirano = models.DateTimeField("ažurirano", auto_now=True)
+
+    class Meta:
+        verbose_name = "ovlasti korisnika"
+        verbose_name_plural = "ovlasti korisnika"
+
+    def __str__(self):
+        return f"{self.korisnik} – {self.get_uloga_display()}"
+
+
+def razina(korisnik, dio):
+    """Razina pristupa (0, 1, 2) korisnika za dio upravljanja."""
+    if not (korisnik and korisnik.is_authenticated and korisnik.is_active):
+        return Ovlasti.NEMA
+    if korisnik.is_superuser:
+        return Ovlasti.UREDIVANJE
+    if not korisnik.is_staff:
+        return Ovlasti.NEMA
+    o = getattr(korisnik, "ovlasti", None) if _ima_ovlasti(korisnik) else None
+    # osoblje bez zapisa o ovlastima (stari racuni) ima puni pristup, kao administrator
+    if o is None or o.uloga == Ovlasti.ADMINISTRATOR:
+        return Ovlasti.UREDIVANJE
+    if o.uloga != Ovlasti.PRILAGODENO:
+        return Ovlasti.NEMA
+    r = getattr(o, dio)
+    if dio == "zaposleni_osjetljivo":
+        r = min(r, o.zaposleni)
+    return r
+
+
+def _ima_ovlasti(korisnik):
+    try:
+        korisnik.ovlasti
+        return True
+    except Ovlasti.DoesNotExist:
+        return False
+
+
+def je_administrator(korisnik):
+    """Smije li korisnik dodavati korisnike s pristupom upravljanju i dodjeljivati ovlasti."""
+    if not (korisnik and korisnik.is_authenticated and korisnik.is_active):
+        return False
+    if korisnik.is_superuser:
+        return True
+    if not korisnik.is_staff:
+        return False
+    return not _ima_ovlasti(korisnik) or korisnik.ovlasti.uloga == Ovlasti.ADMINISTRATOR
+
+
+def prava(korisnik):
+    """Sve razine korisnika na jednom mjestu (za predloske): prava.financije, prava.admin, prava.ikakav_pristup."""
+    p = {dio: razina(korisnik, dio) for dio, _, _ in Ovlasti.DIJELOVI}
+    p["admin"] = je_administrator(korisnik)
+    p["ikakav_pristup"] = any(v for k, v in p.items() if k != "admin") or p["admin"]
+    return p
+
+
+def opis_ovlasti(korisnik):
+    """(oznaka, css klasa, detalj) za popis korisnika."""
+    if korisnik.is_superuser:
+        return "Glavni administrator", "glavni", ""
+    if not korisnik.is_staff:
+        return "Korisnik", "siva", "samo svoje datoteke"
+    if je_administrator(korisnik):
+        return "Administrator", "admin", ""
+    o = korisnik.ovlasti
+    dijelovi = []
+    for dio, naziv, _ in Ovlasti.DIJELOVI:
+        r = getattr(o, dio)
+        if r:
+            dijelovi.append(naziv.replace("Zaposleni – plaće i datumi rođenja", "plaće")
+                            + (" (pregled)" if r == Ovlasti.PREGLED else ""))
+    return "Prilagođeno", "prilag", ", ".join(dijelovi) or "bez pristupa"

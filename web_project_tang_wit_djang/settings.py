@@ -12,28 +12,67 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
-MEDIA_DIR = os.path.join(BASE_DIR, 'media')
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!lnr=q596v^f1*1)0u31rzj&ta4$3e8rsxoif!)k#liyr(0pm5'
+def _ucitaj_env(put):
+    """Tajni podaci (lozinke) citaju se iz datoteke .env koja ne ide na GitHub."""
+    _iz_env = set(k for k in os.environ.get("SR_ENV_KLJUCEVI", "").split(",") if k)
+    try:
+        with open(put, encoding="utf-8") as f:
+            for red in f:
+                red = red.strip()
+                if red and not red.startswith("#") and "=" in red:
+                    kljuc, vrijednost = red.split("=", 1)
+                    kljuc, vrijednost = kljuc.strip(), vrijednost.strip().strip('"').strip("'")
+                    # vrijednost koja je vec dosla iz .env (npr. prije automatskog ponovnog pokretanja
+                    # runservera) zamjenjuje se novom; prava varijabla okruzenja ima prednost
+                    if kljuc not in os.environ or kljuc in _iz_env:
+                        os.environ[kljuc] = vrijednost
+                        _iz_env.add(kljuc)
+    except FileNotFoundError:
+        pass
+    os.environ["SR_ENV_KLJUCEVI"] = ",".join(sorted(_iz_env))
 
-# SECURITY WARNING: don't run with debug turned True in production!
-DEBUG = True
 
-ALLOWED_HOSTS = ['veigar.pythonanywhere.com', 'localhost', '127.0.0.1', 'www.smart-relay.hr']
+_ucitaj_env(BASE_DIR / ".env")
+
+# ---------- sigurnost: tajni kljuc i DEBUG citaju se iz .env ----------
+# Lokalno u .env stoji SR_DEBUG=1; na posluzitelju SR_DEBUG ne postoji (ili je 0), pa je DEBUG iskljucen.
+DEBUG = os.environ.get("SR_DEBUG", "0") == "1"
+
+SECRET_KEY = os.environ.get("SR_SECRET_KEY", "")
+if not SECRET_KEY:
+    if DEBUG or (len(sys.argv) > 1 and sys.argv[1] == "test"):
+        SECRET_KEY = "samo-lokalno-nesigurni-kljuc-ne-koristiti-na-posluzitelju"
+    else:
+        from django.core.exceptions import ImproperlyConfigured
+        raise ImproperlyConfigured("U .env nedostaje SR_SECRET_KEY (vidi .env.primjer).")
+
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get(
+    "SR_ALLOWED_HOSTS",
+    "www.smart-relay.hr,smart-relay.hr,veigar.pythonanywhere.com,localhost,127.0.0.1").split(",") if h.strip()]
+CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h not in ("localhost", "127.0.0.1")]
+
+if not DEBUG:
+    # PythonAnywhere: HTTPS zavrsava na njihovom posluzitelju i javlja se zaglavljem X-Forwarded-Proto
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+    X_FRAME_OPTIONS = "DENY"
 
 # Application definition
 
 INSTALLED_APPS = [
     # myapp
     'rango',
+    'sadrzaj',
     # sys apps
     'django.contrib.admin',
     'django.contrib.auth',
@@ -114,7 +153,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Zagreb'
 
 USE_I18N = True
 
@@ -135,7 +174,10 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # for serving static in production whitenoise
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
 
 
 # Default primary key field type
@@ -143,9 +185,55 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# add by veigar
-MEDIA_ROOT = MEDIA_DIR
-MEDIA_URL = '/media/'
+# Datoteke koje admin dodijeli korisnicima: izvan static/media, preuzimaju se samo nakon prijave
+PRIVATNE_DATOTEKE_ROOT = os.path.join(BASE_DIR, 'privatne_datoteke')
+# veci prijenosi idu u privremenu datoteku umjesto u memoriju
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 # redirect not loged in users
-LOGIN_URL = '/rango/login/'
+LOGIN_URL = '/prijava/'
+
+
+# ---------- e-pošta: obavijest o svakom upitu s kontakt obrasca ----------
+# Salje se preko Zoho Maila (SMTP). Lozinka se ne upisuje ovdje nego u datoteku .env
+# (vidi .env.primjer). Bez lozinke upiti se ne salju e-postom, nego su samo u /upravljanje/.
+UPITI_PRIMATELJI = [a.strip() for a in os.environ.get("SR_UPITI_PRIMATELJ", "ante.susnjara@smart-relay.hr").split(",") if a.strip()]
+EMAIL_HOST = os.environ.get("SR_EMAIL_HOST", "smtppro.zoho.eu")
+EMAIL_PORT = int(os.environ.get("SR_EMAIL_PORT", "465"))
+# port 465 = SSL, port 587 = STARTTLS
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_HOST_USER = os.environ.get("SR_EMAIL_KORISNIK", "")
+EMAIL_HOST_PASSWORD = os.environ.get("SR_EMAIL_LOZINKA", "")
+EMAIL_TIMEOUT = 20
+# bez lozinke (npr. lokalno) poruka se samo ispise u terminal umjesto da se salje
+EMAIL_BACKEND = ("django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST_PASSWORD
+                 else "django.core.mail.backends.console.EmailBackend")
+# Zoho dopusta slanje samo s adrese racuna na koji se prijavljuje
+DEFAULT_FROM_EMAIL = f"Smart Relay web <{EMAIL_HOST_USER or 'noreply@smart-relay.hr'}>"
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+
+# ---------- zapis gresaka ----------
+# Greske pri slanju upita e-postom (i ostale greske aplikacije) zapisuju se u logs/smart_relay.log,
+# da se vide i kad terminal s runserverom nije otvoren. Mapa logs/ ne ide na GitHub.
+(BASE_DIR / "logs").mkdir(exist_ok=True)
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"obicno": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {
+        "konzola": {"class": "logging.StreamHandler", "formatter": "obicno"},
+        "datoteka": {"class": "logging.handlers.RotatingFileHandler", "formatter": "obicno",
+                     "filename": BASE_DIR / "logs" / "smart_relay.log", "maxBytes": 1_000_000, "backupCount": 3,
+                     "encoding": "utf-8"},
+    },
+    "loggers": {
+        "rango": {"handlers": ["konzola", "datoteka"], "level": "INFO"},
+        "sadrzaj": {"handlers": ["konzola", "datoteka"], "level": "INFO"},
+    },
+}
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    # testovi ne pisu u pravi zapis
+    for _l in LOGGING["loggers"].values():
+        _l["handlers"] = ["konzola"]
