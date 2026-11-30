@@ -331,3 +331,12 @@ html body #eu-financiranje p[style]{font-size:10.5px !important;line-height:1.4 
 html body #eu-financiranje > div[style]{flex-direction:column !important;gap:6px !important;text-align:center !important}
 html body #eu-financiranje p[style]{font-size:10px !important}
 }
+/* Novosti kao pokretna traka (mobitel): sama klizi, staje na dodir (smart_relay.js) */
+.sr-klon{display:none !important}
+@media(max-width:760px){
+html body .sr-novosti-lista[class]{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none !important;gap:12px;padding:0 0 2px !important;border-bottom:0 !important;scrollbar-width:none;overscroll-behavior-x:contain}
+html body .sr-novosti-lista::-webkit-scrollbar{display:none}
+html body .sr-novosti-lista > article{flex:0 0 86%;min-width:0}
+html body .sr-novosti-lista > .sr-klon{display:flex !important}
+html body .sr-novosti-uputa{display:none}
+}

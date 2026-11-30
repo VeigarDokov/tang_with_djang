@@ -21,7 +21,7 @@
     document.querySelectorAll('.sr-novosti-lista.sr-vise').forEach(function (lista) {
       if (lista.offsetParent === null) { return; } // skrivena jezicna verzija
       var n = parseInt(lista.getAttribute('data-vidljivo'), 10) || 3;
-      var kartica = lista.children[n - 1];
+      var kartica = lista.querySelectorAll(':scope > article:not(.sr-klon)')[n - 1];
       if (!kartica) { return; }
       lista.style.maxHeight = (kartica.offsetTop + kartica.offsetHeight + 6) + 'px';
     });
@@ -212,8 +212,14 @@
   function idiNa(el) {
     var kartica = el.closest('article') || el;
     var lista = el.closest('.sr-novosti-lista.sr-vise');
+    var traka = nadjiTraku(el);
     var y;
-    if (lista) {
+    if (traka) {
+      // mobitel: pomakni traku novosti do trazene novosti i zadrzi je
+      traka.stani(8000);
+      traka.lista.scrollLeft = traka.sirina() + kartica.offsetLeft - traka.prva.offsetLeft;
+      y = stranicaY(kartica);
+    } else if (lista) {
       // starija novost: prvo pomakni popis novosti, zatim stranicu do popisa
       lista.scrollTop = Math.max(kartica.offsetTop - 4, 0);
       y = stranicaY(kartica) - lista.scrollTop;
@@ -465,4 +471,84 @@
     var p = procitajPristanak();
     if (p === 'da') { ucitajGA(); } else if (p !== 'ne') { prikaziTraku(true); }
   })();
+
+  // ---------- Novosti na mobitelu: pokretna traka (sama klizi, staje na dodir) ----------
+  var imaMQ = typeof window.matchMedia === 'function';
+  var MOB = imaMQ ? window.matchMedia('(max-width: 760px)') : { matches: false };
+  var MIRNO = imaMQ ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
+  var BRZINA = 30;     // px u sekundi
+  var STANKA = 3500;   // ms nakon sto korisnik pusti traku
+  var trakeNovosti = [];
+
+  function nadjiTraku(el) {
+    if (!MOB.matches) { return null; }
+    var lista = el.closest('.sr-novosti-lista');
+    for (var i = 0; i < trakeNovosti.length; i++) { if (trakeNovosti[i].lista === lista) { return trakeNovosti[i]; } }
+    return null;
+  }
+
+  function napraviTraku(lista) {
+    var izvorne = Array.prototype.filter.call(lista.children, function (c) { return c.tagName === 'ARTICLE'; });
+    if (izvorne.length < 2) { return; }
+    // kopije ispred popisa daju beskonacnu traku u oba smjera (na racunalu su skrivene)
+    var prvi = lista.firstChild;
+    izvorne.forEach(function (k) {
+      var klon = k.cloneNode(true);
+      klon.classList.add('sr-klon');
+      klon.setAttribute('aria-hidden', 'true');
+      klon.querySelectorAll('a, button, [tabindex]').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      lista.insertBefore(klon, prvi);
+    });
+    var t = { lista: lista, prva: izvorne[0], klon: lista.firstElementChild, pos: 0, dodir: false, nastaviOd: 0, vidljiva: true };
+    t.sirina = function () { return t.prva.offsetLeft - t.klon.offsetLeft; };
+    t.stani = function (ms) { t.nastaviOd = performance.now() + ms; };
+    function pusti() { t.dodir = false; t.stani(STANKA); }
+    lista.addEventListener('touchstart', function () { t.dodir = true; }, { passive: true });
+    lista.addEventListener('touchend', pusti, { passive: true });
+    lista.addEventListener('touchcancel', pusti, { passive: true });
+    lista.addEventListener('mouseenter', function () { t.dodir = true; });
+    lista.addEventListener('mouseleave', pusti);
+    lista.addEventListener('wheel', function () { t.stani(STANKA); }, { passive: true });
+    lista.addEventListener('focusin', function () { t.dodir = true; });
+    lista.addEventListener('focusout', pusti);
+    lista.addEventListener('scroll', function () {
+      if (!MOB.matches) { return; }
+      var w = t.sirina();
+      if (w <= 0) { return; }
+      if (lista.scrollLeft >= 2 * w) { lista.scrollLeft -= w; } else if (lista.scrollLeft < 1) { lista.scrollLeft += w; }
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (u) { t.vidljiva = u[0].isIntersecting; }).observe(lista);
+    }
+    trakeNovosti.push(t);
+  }
+
+  var zadnji = 0;
+  function korakTrake(ts) {
+    var dt = zadnji ? Math.min((ts - zadnji) / 1000, 0.1) : 0;
+    zadnji = ts;
+    if (MOB.matches) {
+      trakeNovosti.forEach(function (t) {
+        if (t.lista.offsetParent === null) { return; }
+        var w = t.sirina();
+        if (w <= 0) { return; }
+        var ide = !MIRNO.matches && !document.hidden && t.vidljiva && !t.dodir && ts >= t.nastaviOd;
+        if (!ide) {
+          t.pos = t.lista.scrollLeft;
+          if (!t.dodir && t.pos < 1) { t.pos = w; t.lista.scrollLeft = w; }
+          return;
+        }
+        if (t.pos < 1) { t.pos = w; }
+        t.pos += BRZINA * dt;
+        if (t.pos >= 2 * w) { t.pos -= w; }
+        t.lista.scrollLeft = t.pos;
+      });
+    }
+    window.requestAnimationFrame(korakTrake);
+  }
+
+  if (imaMQ && window.requestAnimationFrame) {
+    document.querySelectorAll('.sr-novosti-lista').forEach(napraviTraku);
+    if (trakeNovosti.length) { window.requestAnimationFrame(korakTrake); }
+  }
 })();

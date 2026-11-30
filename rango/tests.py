@@ -7,7 +7,7 @@ from unittest import mock
 
 from django.contrib.staticfiles import finders
 from django.core import mail
-from django.test import override_settings
+from django.test import SimpleTestCase, override_settings
 
 from rango.models import ContactMessage
 from sadrzaj.tests.pomoc import OsnovniTest
@@ -595,3 +595,19 @@ class RokCuvanjaUpitaTest(OsnovniTest):
         self.client.force_login(self.admin())
         self.assertContains(self.client.get("/upravljanje/"), "brišu se sami")
         self.assertFalse(ContactMessage.objects.filter(subject="Stari 3").exists())
+
+
+class TrakaNovostiTest(SimpleTestCase):
+    """Na mobitelu su novosti pokretna traka koja staje na dodir (bez tipki)."""
+
+    def test_css_i_js_trake(self):
+        from pathlib import Path
+        from django.conf import settings
+        css = (Path(settings.BASE_DIR) / "static/smart_relay/css/smart_relay.css").read_text(encoding="utf-8")
+        js = (Path(settings.BASE_DIR) / "static/smart_relay/js/smart_relay.js").read_text(encoding="utf-8")
+        self.assertIn(".sr-klon{display:none !important}", css)
+        self.assertIn("overflow-x:auto", css)
+        self.assertNotIn("novosti bez vlastitog pomicanja", css)
+        self.assertIn("function napraviTraku", js)
+        self.assertIn("prefers-reduced-motion", js)
+        self.assertIn("touchstart", js)
