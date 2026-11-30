@@ -107,6 +107,93 @@ details summary{margin-bottom:8px}
 /* Kompaktnija polja i gumbi u upravljanju (iPhone zadrzava 16px da se stranica ne povecava pri unosu) */
 .polje input[type=text],.polje input[type=number],.polje input[type=date],.polje input[type=url],.polje input[type=password],.polje input[type=email],.polje input[type=file],.polje select,.polje textarea{font-size:14px;padding:8px 10px}
 .btn{min-height:36px;padding:7px 14px;font-size:13px}.btn.mali{min-height:30px;padding:4px 10px;font-size:12px}
+
+/* Uskladeno s pocetnom stranicom: tekst 13,5 px, gumbi 13 px / 32 px, polja 13 px / 34 px, oznake 12 px */
+body{font-size:13.5px}
+.brand img{height:44px}.brand b{font-size:13.5px;font-weight:800}.brand span{font-size:12px}
+.akcije{font-size:13px}
+h1{font-size:22px;font-weight:800}h2{font-size:17px}
+.pod{font-size:13.5px}
+.btn{min-height:32px;padding:7px 14px;font-size:13px;line-height:18.2px;border-radius:5px}
+.btn.mali{min-height:28px;padding:4px 10px;font-size:12px}
+.polje label{font-size:12px;font-weight:600}
+.polje input[type=text],.polje input[type=number],.polje input[type=date],.polje input[type=url],.polje input[type=password],.polje input[type=email],.polje input[type=file],.polje select,.polje textarea{font-size:13px;min-height:34px;padding:6px 10px;border-radius:6px}
+table{font-size:13px}th{font-size:12px}
+.pomoc,.greska{font-size:12px}
+.poruka{font-size:13px}
+@media (max-width:760px){h1{font-size:19px}h2{font-size:15px}.brand img{height:34px}
+.polje input[type=text],.polje input[type=number],.polje input[type=date],.polje input[type=url],.polje input[type=password],.polje input[type=email],.polje input[type=file],.polje select,.polje textarea{min-height:32px}}
+
+/* Datum u obliku dan. mjesec. godina. s gumbom za kalendar */
+.datum-polje{position:relative;display:flex;gap:6px;align-items:stretch}
+.datum-polje input[data-datum]{flex:1 1 auto;min-width:0}
+.datum-gumb{flex:none;width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #B9C6AF;border-radius:6px;background:#fff;color:var(--g8);cursor:pointer;padding:0}
+.datum-gumb:hover{background:var(--g1)}
+.datum-kalendar{position:absolute;right:0;bottom:0;width:34px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+
+/* Racunalo: sire upravljanje i zbijena tablica zaposlenih – svi stupci vidljivi bez vodoravnog pomicanja (od 1100 px) */
+@media (min-width:1100px){
+main,.top-in{max-width:1440px}
+#tablica-zaposlenih th{white-space:normal;vertical-align:bottom;line-height:1.25}
+#tablica-zaposlenih th,#tablica-zaposlenih td{padding:7px 6px}
+#tablica-zaposlenih td.br{white-space:nowrap}
+#tablica-zaposlenih td.staz{white-space:normal;min-width:72px}
+}
+
+/* Manji ekrani: tablice zaposlenih skrolaju u oba smjera, nazivi stupaca ostaju gore, imena ostaju lijevo */
+@media (max-width:1099px){
+.tablica-okvir{max-height:65vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:auto;border:1px solid var(--line);border-radius:8px}
+table.ljepljiva{border-collapse:separate;border-spacing:0}
+table.ljepljiva th,table.ljepljiva td{background:#fff}
+table.ljepljiva thead th{position:sticky;top:0;z-index:2;border-bottom:2px solid var(--line)}
+table.ljepljiva [data-lijevo]{position:sticky;z-index:1}
+table.ljepljiva thead th[data-lijevo]{z-index:3}
+table.ljepljiva .zadnji-lijevo{box-shadow:inset -2px 0 0 var(--line)}
+table.ljepljiva td.ime{min-width:120px;max-width:170px;white-space:normal}
+table.ljepljiva tfoot td{position:sticky;bottom:0;z-index:1;background:#F4F7F1}
+.placa.ljepljiva tr.odabran td{background:#FFFBE6}
+}
+/* Mobitel: nepomicni dio (kvacica, br., ime) uzi od pola ekrana – samo ime, bez oznaka i korisnickog imena */
+@media (max-width:760px){
+table.ljepljiva td[data-lijevo],table.ljepljiva th[data-lijevo]{padding-left:5px;padding-right:5px}
+table.ljepljiva td.ime{min-width:0;width:92px;max-width:92px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+table.ljepljiva td.ime b{font-weight:700}
+table.ljepljiva td.ime .pomoc,table.ljepljiva td.ime .oznaka,table.ljepljiva td.ime br{display:none}
+.placa.ljepljiva input[type=checkbox]{width:16px;height:16px}
+table.ljepljiva th[data-razvrstaj]{padding:0}
+table.ljepljiva .razvrstaj{padding:6px 5px}
+}
+
+/* Napomena uz zbroj placa: sto nije ukljuceno */
+.napomena-zbroj{display:block;margin-top:3px;font-size:10px;font-weight:500;line-height:1.35;color:var(--red);white-space:normal}
+.zbroj-odabranih .napomena-zbroj{flex-basis:100%;margin-top:0;color:#FFB4AB}
+
+/* Razvrstavanje tablica klikom na naziv stupca */
+th[data-razvrstaj]{padding:0}
+th[data-razvrstaj]{text-align:left}th.br[data-razvrstaj]{text-align:right}
+.razvrstaj{all:unset;box-sizing:border-box;display:inline-block;max-width:100%;padding:8px 10px;cursor:pointer;font:inherit;font-weight:700;color:inherit;text-align:inherit}
+.razvrstaj:hover{color:var(--g8);background:var(--g1)}
+.razvrstaj:focus-visible{outline:3px solid var(--g3);outline-offset:-3px}
+.razvrstaj-ikona{display:none;margin-left:3px;font-size:10px;line-height:1;white-space:nowrap}
+th[aria-sort] .razvrstaj-ikona{display:inline-block}
+th[aria-sort] .razvrstaj{color:var(--g8);background:var(--g1)}
+th[aria-sort=ascending] .razvrstaj-ikona::before{content:"\25B2";color:var(--g6)}
+th[aria-sort=descending] .razvrstaj-ikona::before{content:"\25BC";color:var(--g6)}
+@media (min-width:1100px){#tablica-zaposlenih th[data-razvrstaj]{padding:0}#tablica-zaposlenih .razvrstaj{padding:7px 6px}}
+
+/* Racunalo: tablica zaposlenih pokazuje najvise 10 radnika, ostali se skrolaju; nazivi stupaca gore, zbroj dolje */
+@media (min-width:1100px){
+.tablica-okvir[data-najvise-redova]{overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.tablica-okvir[data-najvise-redova] table{border-collapse:separate;border-spacing:0}
+.tablica-okvir[data-najvise-redova] thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid var(--line)}
+.tablica-okvir[data-najvise-redova] tfoot td{position:sticky;bottom:0;z-index:1;background:#F4F7F1}
+}
+
+/* Prekidac kontakt obrasca */
+.obrazac-stanje{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;border:1px solid var(--line);border-left:4px solid var(--g6);border-radius:8px;padding:10px 14px;margin:0 0 14px;background:#F8FBF5}
+.obrazac-stanje>div{display:flex;flex-direction:column;gap:3px;flex:1 1 420px}
+.obrazac-stanje.iskljucen{border-left-color:var(--red);background:#FDF3F2}
+.oznaka.crveno-oznaka{background:#FDECEA;color:#8A1C12}
 </style>
 </head>
 <body>
@@ -122,5 +209,110 @@ details summary{margin-bottom:8px}
 {% for m in messages %}<div class="poruka {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
 {% block sadrzaj %}{% endblock %}
 </main>
+<script>
+/* Kalendar za polja s datumom: prikaz uvijek kao dan. mjesec. godina. */
+(function () {
+  function uTekst(iso) { var d = iso.split('-'); return parseInt(d[2], 10) + '. ' + parseInt(d[1], 10) + '. ' + d[0] + '.'; }
+  function uIso(t) {
+    var m = /^\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{4})/.exec(t || '');
+    if (!m) { return ''; }
+    return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  }
+  document.querySelectorAll('.datum-polje').forEach(function (okvir) {
+    var tekst = okvir.querySelector('input[data-datum]');
+    var kal = okvir.querySelector('.datum-kalendar');
+    var gumb = okvir.querySelector('[data-datum-gumb]');
+    if (!tekst || !kal || !gumb) { return; }
+    gumb.addEventListener('click', function () {
+      kal.value = uIso(tekst.value);
+      try { if (kal.showPicker) { kal.showPicker(); return; } } catch (e) {}
+      kal.focus(); kal.click();
+    });
+    kal.addEventListener('change', function () {
+      if (kal.value) { tekst.value = uTekst(kal.value); tekst.dispatchEvent(new Event('change', { bubbles: true })); }
+      tekst.focus();
+    });
+    tekst.addEventListener('blur', function () {
+      var iso = uIso(tekst.value);
+      if (iso) { tekst.value = uTekst(iso); }
+    });
+  });
+})();
+</script>
+<script>
+/* Ljepljivi stupci: svaki stupac s data-lijevo dobiva lijevi odmak = zbroj sirina prethodnih ljepljivih stupaca */
+(function () {
+  function postavi() {
+    document.querySelectorAll('table.ljepljiva').forEach(function (t) {
+      var zaglavlje = t.querySelector('thead tr');
+      if (!zaglavlje) { return; }
+      var x = 0, zadnji = -1;
+      Array.prototype.forEach.call(zaglavlje.children, function (th, i) {
+        if (!th.hasAttribute('data-lijevo')) { return; }
+        t.querySelectorAll('tr').forEach(function (tr) {
+          var c = tr.children[i];
+          if (c && c.hasAttribute('data-lijevo')) { c.style.left = x + 'px'; c.classList.remove('zadnji-lijevo'); }
+        });
+        x += th.getBoundingClientRect().width;
+        zadnji = i;
+      });
+      if (zadnji >= 0) {
+        t.querySelectorAll('tr').forEach(function (tr) {
+          var c = tr.children[zadnji];
+          if (c && c.hasAttribute('data-lijevo')) { c.classList.add('zadnji-lijevo'); }
+        });
+      }
+    });
+  }
+  var RACUNALO = window.matchMedia ? window.matchMedia('(min-width:1100px)') : { matches: true };
+  function visina() {
+    document.querySelectorAll('.tablica-okvir[data-najvise-redova]').forEach(function (o) {
+      var t = o.querySelector('table'), n = parseInt(o.getAttribute('data-najvise-redova'), 10) || 10;
+      var redovi = t.tBodies[0] ? t.tBodies[0].rows : [];
+      if (!RACUNALO.matches || redovi.length <= n) { o.style.maxHeight = ''; return; }
+      var h = (t.tHead ? t.tHead.getBoundingClientRect().height : 0) + (t.tFoot ? t.tFoot.getBoundingClientRect().height : 0) + 2;
+      for (var i = 0; i < n; i++) { h += redovi[i].getBoundingClientRect().height; }
+      o.style.maxHeight = Math.ceil(h) + 'px';
+    });
+  }
+  window.srVisinaTablica = visina;
+  function sve() { postavi(); visina(); }
+  sve();
+  window.addEventListener('resize', sve);
+  window.addEventListener('load', sve);
+  document.querySelectorAll('details').forEach(function (d) { d.addEventListener('toggle', sve); });
+})();
+</script>
+<script>
+/* Razvrstavanje: klik na naziv stupca slaze od manjeg prema vecem, drugi klik obrnuto; prazna polja uvijek na kraju */
+(function () {
+  document.querySelectorAll('th[data-razvrstaj]').forEach(function (th) {
+    th.querySelector('.razvrstaj').addEventListener('click', function () {
+      var t = th.closest('table'), tb = t.tBodies[0];
+      var i = Array.prototype.indexOf.call(th.parentNode.children, th);
+      var tip = th.getAttribute('data-razvrstaj');
+      var smjer = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      t.querySelectorAll('th[data-razvrstaj]').forEach(function (o) { o.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', smjer === 1 ? 'ascending' : 'descending');
+      var redovi = Array.prototype.filter.call(tb.rows, function (r) { return r.cells.length > i; });
+      function vrijednost(r) {
+        var c = r.cells[i]; var v = c.hasAttribute('data-v') ? c.getAttribute('data-v') : c.textContent.trim();
+        if (v === '' || v === '–') { return null; }
+        return tip === 'broj' ? parseFloat(v) : v;
+      }
+      redovi.sort(function (a, b) {
+        var x = vrijednost(a), y = vrijednost(b);
+        if (x === null && y === null) { return 0; }
+        if (x === null) { return 1; }
+        if (y === null) { return -1; }
+        var r = tip === 'broj' ? x - y : String(x).localeCompare(String(y), 'hr', { sensitivity: 'base', numeric: true });
+        return r * smjer;
+      });
+      redovi.forEach(function (r) { tb.appendChild(r); });
+      if (window.srVisinaTablica) { window.srVisinaTablica(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 {% block sadrzaj %}
 <p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-zap">← Natrag</a></p>
 <h1>{{ z.ime_prezime }}</h1>
-<p class="pod">{{ z.funkcija }} · {% if z.aktivan %}<span class="oznaka">Zaposlen</span>{% else %}<span class="oznaka siva">Nije prijavljen danas</span>{% endif %} · korisničko ime <b>{{ k.get_username }}</b>{% if not k.has_usable_password %} · <span class="oznaka siva">Lozinka još nije postavljena</span>{% endif %}{% if not k.is_active %} · <span class="oznaka siva">Račun je isključen</span>{% endif %}{% if k.is_staff or k.is_superuser %} · <span class="oznaka {{ ovl.klasa }}">{{ ovl.oznaka }}</span>{% endif %}{% if k.last_login %} · zadnja prijava {{ k.last_login|date:"j. n. Y. H:i" }}{% else %} · još se nije prijavio{% endif %}</p>
+<p class="pod">{{ z.funkcija }} · {% if z.aktivan %}<span class="oznaka">Zaposlen</span>{% else %}<span class="oznaka siva">Nije prijavljen danas</span>{% endif %} · {% if z.datum_odjave and not z.aktivan %}ukupni radni staž{% else %}radni staž{% endif %} <b>{{ z.staz_tekst }}</b> · minuli rad <b>{{ z.minuli_rad_tekst }}</b> · korisničko ime <b>{{ k.get_username }}</b>{% if not k.has_usable_password %} · <span class="oznaka siva">Lozinka još nije postavljena</span>{% endif %}{% if not k.is_active %} · <span class="oznaka siva">Račun je isključen</span>{% endif %}{% if k.is_staff or k.is_superuser %} · <span class="oznaka {{ ovl.klasa }}">{{ ovl.oznaka }}</span>{% endif %}{% if k.last_login %} · zadnja prijava {{ k.last_login|date:"j. n. Y. H:i" }}{% else %} · još se nije prijavio{% endif %}</p>
 
 <section class="karta" aria-labelledby="h-dat">
 <div class="karta-glava"><h2 id="h-dat">Datoteke za preuzimanje</h2>{% if datoteke %}<span class="pomoc">{{ datoteke|length }} datotek{{ datoteke|length|pluralize:"a,e" }}</span>{% endif %}</div>
@@ -49,6 +49,8 @@
 <tr><th>Radno vrijeme</th><td>{{ z.get_radno_vrijeme_display }}</td></tr>
 <tr><th>Datum prijave</th><td>{{ z.datum_prijave|date:"j. n. Y." }}</td></tr>
 <tr><th>Datum odjave</th><td>{{ z.datum_odjave|date:"j. n. Y."|default:"–" }}</td></tr>
+<tr><th>{% if z.datum_odjave and not z.aktivan %}Ukupni radni staž{% else %}Radni staž{% endif %}</th><td>{{ z.staz_tekst }}</td></tr>
+<tr><th>Minuli rad</th><td>{{ z.minuli_rad_tekst }}{% if osjetljivo and z.minuli_rad_iznos %} (≈ {{ z.minuli_rad_iznos|floatformat:2 }} € mjesečno, uključeno u bruto plaću){% endif %}</td></tr>
 {% if osjetljivo %}<tr><th>Datum rođenja</th><td>{{ z.datum_rodenja|date:"j. n. Y." }}</td></tr>
 <tr><th>Neto plaća</th><td>{{ neto|default:"–" }}</td></tr>
 <tr><th>Bruto plaća</th><td>{{ placa }}</td></tr>

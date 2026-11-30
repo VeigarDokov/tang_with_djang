@@ -7,14 +7,22 @@ from unittest import mock
 
 from django.contrib.staticfiles import finders
 from django.core import mail
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from rango.models import ContactMessage
 from sadrzaj.tests.pomoc import OsnovniTest
 
+def _token_otvaranja(prije_sekundi=60):
+    """Potpisano vrijeme otvaranja obrasca kao da ga je covjek otvorio prije minutu (zastita od botova)."""
+    import time
+    from django.core import signing
+    from rango.zastita import SOL
+    return signing.dumps(int(time.time()) - prije_sekundi, salt=SOL)
+
+
 KONTAKT = {"company": "Primjer gradnja d.o.o.", "oib": "12345678901", "name": "Ana Anić",
            "email": "ana@primjer.hr", "phone": "+385 21 000 000", "work_type": "Elektroinstalacije",
-           "message": "Molimo ponudu za elektroinstalacije stambene zgrade."}
+           "message": "Molimo ponudu za elektroinstalacije stambene zgrade.", "t": _token_otvaranja()}
 
 
 class PocetnaTest(OsnovniTest):
@@ -83,7 +91,7 @@ class KontaktTest(OsnovniTest):
         self.assertContains(r, "Thank you! Your enquiry has been received")
 
     def test_samo_obavezna_polja(self):
-        self.client.post("/", {k: KONTAKT[k] for k in ("company", "name", "email", "message")})
+        self.client.post("/", {k: KONTAKT[k] for k in ("company", "name", "email", "message", "t")})
         self.assertEqual(ContactMessage.objects.get().subject, "Primjer gradnja d.o.o.")
 
     def test_neispravan_upit(self):
@@ -611,3 +619,139 @@ class TrakaNovostiTest(SimpleTestCase):
         self.assertIn("function napraviTraku", js)
         self.assertIn("prefers-reduced-motion", js)
         self.assertIn("touchstart", js)
+        self.assertIn("order:var(--sr-red", css)  # najnovija skroz desno
+        self.assertIn("--sr-red", js)
+        self.assertIn("t.pos = t.x(t.najstarija)", js)  # krece od najstarije
+        self.assertIn("t.pos += BRZINA * dt", js)  # s desna na lijevo
+
+
+class JedinstveniStilTest(SimpleTestCase):
+    """Podstranice koriste iste velicine kao pocetna: gumbi 13 px / 32 px, tekst 13,5 px."""
+
+    def test_podstranice_uskladene(self):
+        from pathlib import Path
+        from django.conf import settings
+        b = Path(settings.BASE_DIR)
+        glavni = (b / "static/smart_relay/css/smart_relay.css").read_text(encoding="utf-8")
+        politika = (b / "static/smart_relay/css/politika.css").read_text(encoding="utf-8")
+        portal = (b / "sadrzaj/templates/sadrzaj/portal_base.html").read_text(encoding="utf-8")
+        self.assertIn("Jedinstveni gumbi na svim dijelovima", glavni)
+        self.assertIn('[aria-label^="Language"] button', glavni)  # EN izbornik jezika iste velicine
+        self.assertIn(".pp .gumb{min-height:32px;padding:7px 14px;font-size:13px", politika)
+        self.assertIn(".btn{min-height:32px;padding:7px 14px;font-size:13px", portal)
+        self.assertIn("body{font-size:13.5px}", portal)
+
+
+class EngleskaVerzijaIstiStilTest(SimpleTestCase):
+    """Pravila vezana uz oznaku sekcije (#elektro, #eu-financiranje...) vrijede i za englesku kopiju (-en)."""
+
+    def test_pravila_za_en_sekcije(self):
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        b = Path(settings.BASE_DIR)
+        css = (b / "static/smart_relay/css/smart_relay.css").read_text(encoding="utf-8")
+        html = (b / "templates/rango/index.html").read_text(encoding="utf-8")
+        hr_sekcije = [s for s in re.findall(r'<section id="([a-z-]+)"', html) if not s.endswith("-en")]
+        for sid in hr_sekcije:
+            if re.search(r"#%s[ .\[>{,:]" % re.escape(sid), css):
+                self.assertIn("#%s-en" % sid, css, "CSS pravilo za #%s nema englesku kopiju" % sid)
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", EMAIL_HOST_PASSWORD="x",
+                   UPITI_PRIMATELJI=["ante.susnjara@smart-relay.hr"])
+class ZastitaObrascaTest(OsnovniTest):
+    """Zastita od spama: ista pravila za bazu i e-postu, prekidac u upravljanju."""
+
+    def posalji(self, ip="10.0.0.1", **izmjene):
+        return self.client.post("/", {**KONTAKT, "t": _token_otvaranja(), **izmjene}, HTTP_X_REAL_IP=ip)
+
+    def test_zamka_za_botove(self):
+        r = self.posalji(web_adresa="http://spam.example")
+        self.assertRedirects(r, "/?poslano=1#kontakt", fetch_redirect_response=False)  # bot ne zna da je odbijen
+        self.assertEqual(ContactMessage.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_prebrzo_i_bez_tokena(self):
+        self.posalji(t=_token_otvaranja(0))
+        self.client.post("/", {k: v for k, v in KONTAKT.items() if k != "t"})
+        self.assertEqual(ContactMessage.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_istekao_obrazac(self):
+        r = self.posalji(t=_token_otvaranja(25 * 3600))
+        self.assertContains(r, "predugo bio otvoren")
+        self.assertEqual(ContactMessage.objects.count(), 0)
+
+    def test_ogranicenje_po_adresi(self):
+        from rango.zastita import PO_IP_10_MIN
+        for _ in range(PO_IP_10_MIN):
+            self.posalji()
+        r = self.posalji()
+        self.assertContains(r, "previše upita u kratkom vremenu")
+        self.assertEqual(ContactMessage.objects.count(), PO_IP_10_MIN)
+        self.assertEqual(len(mail.outbox), PO_IP_10_MIN)  # ista pravila za bazu i e-postu
+        self.posalji(ip="10.0.0.2")
+        self.assertEqual(ContactMessage.objects.count(), PO_IP_10_MIN + 1)
+
+    def test_ukupno_ogranicenje_i_jedno_upozorenje(self):
+        from rango.zastita import UKUPNO_SAT
+        for i in range(UKUPNO_SAT):
+            self.posalji(ip=f"10.1.0.{i}")
+        mailova = len(mail.outbox)
+        r = self.posalji(ip="10.2.0.1")
+        self.assertContains(r, "prima previše upita")
+        self.posalji(ip="10.2.0.2")
+        self.assertEqual(ContactMessage.objects.count(), UKUPNO_SAT)
+        upozorenja = [m for m in mail.outbox[mailova:] if "Upozorenje" in m.subject]
+        self.assertEqual(len(upozorenja), 1)  # najvise jedno upozorenje dnevno
+        self.assertEqual(len(mail.outbox), mailova + 1)
+
+    def test_preduga_poruka_i_previse_poveznica(self):
+        self.posalji(message="x" * 3001)
+        self.posalji(ip="10.0.0.9", message="http://a.hr http://b.hr www.c.hr https://d.hr")
+        self.assertEqual(ContactMessage.objects.count(), 0)
+
+    def test_prekidac(self):
+        from django.contrib.auth.models import User
+        from rango.models import PostavkeObrasca
+        admin = User.objects.create_superuser("sef", "s@x.hr", "x")
+        self.client.force_login(admin)
+        h = self.client.get("/upravljanje/").content.decode()
+        self.assertIn("Isključi obrazac", h)
+        self.assertIn("Kontakt obrazac:", h)
+        self.client.post("/upravljanje/obrazac/", {"ukljuci": "0"})
+        self.assertFalse(PostavkeObrasca.trenutne().ukljucen)
+        self.client.logout()
+        r = self.client.get("/")
+        self.assertContains(r, "Obrazac je privremeno isključen")
+        self.assertContains(r, 'class="sr-btn" disabled')
+        self.posalji()
+        self.assertEqual(ContactMessage.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
+        self.client.force_login(admin)
+        self.client.post("/upravljanje/obrazac/", {"ukljuci": "1"})
+        self.assertTrue(PostavkeObrasca.trenutne().ukljucen)
+        self.client.logout()
+        self.posalji()
+        self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_prekidac_samo_s_ovlasti(self):
+        from django.contrib.auth.models import User
+        from rango.models import PostavkeObrasca
+        obican = User.objects.create_user("obican", "o@x.hr", "x")
+        self.client.force_login(obican)
+        self.client.post("/upravljanje/obrazac/", {"ukljuci": "0"})
+        self.assertTrue(PostavkeObrasca.trenutne().ukljucen)
+
+    def test_ip_se_ne_sprema_i_stari_zapisi_se_brisu(self):
+        import datetime
+        from django.utils import timezone
+        from rango.models import PokusajSlanja
+        self.posalji(ip="203.0.113.7")
+        z = PokusajSlanja.objects.get()
+        self.assertNotIn("203.0.113.7", z.ip_sazetak)
+        self.assertEqual(len(z.ip_sazetak), 64)
+        PokusajSlanja.objects.update(vrijeme=timezone.now() - datetime.timedelta(days=3))
+        self.posalji(ip="203.0.113.8")
+        self.assertEqual(PokusajSlanja.objects.count(), 1)

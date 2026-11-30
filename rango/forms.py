@@ -1,4 +1,6 @@
 """Kontakt obrazac pocetne stranice."""
+import re
+
 from django import forms
 
 from rango.models import ContactMessage
@@ -19,6 +21,17 @@ class ContactForm(forms.ModelForm):
         """Connect with  ContactMessage model"""
         model = ContactMessage
         fields = ['name', 'email', 'message']
+
+    NAJVISE_ZNAKOVA = 3000
+    NAJVISE_POVEZNICA = 3
+
+    def clean_message(self):
+        poruka = self.cleaned_data["message"]
+        if len(poruka) > self.NAJVISE_ZNAKOVA:
+            raise forms.ValidationError(f"Poruka može imati najviše {self.NAJVISE_ZNAKOVA} znakova.")
+        if len(re.findall(r"https?://|www\.", poruka, re.I)) > self.NAJVISE_POVEZNICA:
+            raise forms.ValidationError("Poruka sadrži previše poveznica.")
+        return poruka
 
     def save(self, commit=True):
         obj = super().save(commit=False)

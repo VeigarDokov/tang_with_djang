@@ -217,7 +217,7 @@
     if (traka) {
       // mobitel: pomakni traku novosti do trazene novosti i zadrzi je
       traka.stani(8000);
-      traka.lista.scrollLeft = traka.sirina() + kartica.offsetLeft - traka.prva.offsetLeft;
+      traka.lista.scrollLeft = traka.x(kartica) - (traka.lista.clientWidth - kartica.offsetWidth) / 2;
       y = stranicaY(kartica);
     } else if (lista) {
       // starija novost: prvo pomakni popis novosti, zatim stranicu do popisa
@@ -473,6 +473,8 @@
   })();
 
   // ---------- Novosti na mobitelu: pokretna traka (sama klizi, staje na dodir) ----------
+  // Poredak na traci: najstarija lijevo, najnovija skroz desno. Kao pokretna traka putuje
+  // s desna na lijevo: krece od najstarije, za njom dolaze novije; na kraju se vrti u krug.
   var imaMQ = typeof window.matchMedia === 'function';
   var MOB = imaMQ ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var MIRNO = imaMQ ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
@@ -489,18 +491,29 @@
 
   function napraviTraku(lista) {
     var izvorne = Array.prototype.filter.call(lista.children, function (c) { return c.tagName === 'ARTICLE'; });
-    if (izvorne.length < 2) { return; }
-    // kopije ispred popisa daju beskonacnu traku u oba smjera (na racunalu su skrivene)
-    var prvi = lista.firstChild;
-    izvorne.forEach(function (k) {
-      var klon = k.cloneNode(true);
-      klon.classList.add('sr-klon');
-      klon.setAttribute('aria-hidden', 'true');
-      klon.querySelectorAll('a, button, [tabindex]').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-      lista.insertBefore(klon, prvi);
+    var n = izvorne.length;
+    if (n < 2) { return; }
+    function klon(k) {
+      var c = k.cloneNode(true);
+      c.classList.add('sr-klon');
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a, button, [tabindex]').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      return c;
+    }
+    // izvorni poredak je od najnovije; na mobitelu CSS 'order' slaze: kopije | izvorne | kopije, starije lijevo
+    var prviKlon = null;
+    izvorne.forEach(function (k, i) {
+      var red = n - i;                       // najnovija = n (desno), najstarija = 1
+      k.style.setProperty('--sr-red', red);
+      var lijevo = klon(k); lijevo.style.setProperty('--sr-red', red - n - 1);
+      var desno = klon(k); desno.style.setProperty('--sr-red', red + n + 1);
+      lista.insertBefore(lijevo, izvorne[0]);
+      lista.appendChild(desno);
+      if (i === 0) { prviKlon = lijevo; }
     });
-    var t = { lista: lista, prva: izvorne[0], klon: lista.firstElementChild, pos: 0, dodir: false, nastaviOd: 0, vidljiva: true };
-    t.sirina = function () { return t.prva.offsetLeft - t.klon.offsetLeft; };
+    var t = { lista: lista, prva: izvorne[0], najstarija: izvorne[n - 1], klon: prviKlon, pos: 0, dodir: false, nastaviOd: 0, vidljiva: true, spremna: false };
+    t.x = function (el) { return el.getBoundingClientRect().left - lista.getBoundingClientRect().left + lista.scrollLeft; };
+    t.sirina = function () { return t.x(t.prva) - t.x(t.klon); };
     t.stani = function (ms) { t.nastaviOd = performance.now() + ms; };
     function pusti() { t.dodir = false; t.stani(STANKA); }
     lista.addEventListener('touchstart', function () { t.dodir = true; }, { passive: true });
@@ -512,10 +525,10 @@
     lista.addEventListener('focusin', function () { t.dodir = true; });
     lista.addEventListener('focusout', pusti);
     lista.addEventListener('scroll', function () {
-      if (!MOB.matches) { return; }
+      if (!MOB.matches || !t.spremna) { return; }
       var w = t.sirina();
       if (w <= 0) { return; }
-      if (lista.scrollLeft >= 2 * w) { lista.scrollLeft -= w; } else if (lista.scrollLeft < 1) { lista.scrollLeft += w; }
+      if (lista.scrollLeft < w / 2) { lista.scrollLeft += w; } else if (lista.scrollLeft > 2 * w) { lista.scrollLeft -= w; }
     }, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (u) { t.vidljiva = u[0].isIntersecting; }).observe(lista);
@@ -529,20 +542,24 @@
     zadnji = ts;
     if (MOB.matches) {
       trakeNovosti.forEach(function (t) {
-        if (t.lista.offsetParent === null) { return; }
+        if (t.lista.offsetParent === null) { t.spremna = false; return; }
         var w = t.sirina();
         if (w <= 0) { return; }
-        var ide = !MIRNO.matches && !document.hidden && t.vidljiva && !t.dodir && ts >= t.nastaviOd;
-        if (!ide) {
-          t.pos = t.lista.scrollLeft;
-          if (!t.dodir && t.pos < 1) { t.pos = w; t.lista.scrollLeft = w; }
+        if (!t.spremna) {
+          // pocetak: najstarija novost poravnata uz lijevi rub
+          t.pos = t.x(t.najstarija);
+          t.lista.scrollLeft = t.pos;
+          t.spremna = true;
           return;
         }
-        if (t.pos < 1) { t.pos = w; }
-        t.pos += BRZINA * dt;
-        if (t.pos >= 2 * w) { t.pos -= w; }
+        var ide = !MIRNO.matches && !document.hidden && t.vidljiva && !t.dodir && ts >= t.nastaviOd;
+        if (!ide) { t.pos = t.lista.scrollLeft; return; }
+        t.pos += BRZINA * dt;                // s desna na lijevo: dolaze novije novosti
+        if (t.pos > 2 * w) { t.pos -= w; }
         t.lista.scrollLeft = t.pos;
       });
+    } else {
+      trakeNovosti.forEach(function (t) { t.spremna = false; });
     }
     window.requestAnimationFrame(korakTrake);
   }

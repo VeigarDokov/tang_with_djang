@@ -53,7 +53,15 @@ def conv(b,lang):
     b=re.sub(r'<input [^>]*>',inp,b); assert i[0]==6
     b=b.replace('<textarea rows="5"','<textarea name="message" required rows="5"')
     b=re.sub(r'<form ([^>]*)>',lambda m:'<form method="post" action="#kontakt'+('-en' if lang=='en' else '')+'" '+m.group(1)+'>\n{% csrf_token %}\n{% if form.errors %}<div style="grid-column: 1 / -1; background: #FDECEA; color: #8A1C12; border-radius: 6px; padding: 12px 14px; font-size: 14px">'+('Molimo provjerite unesene podatke.' if lang=='hr' else 'Please check the details you entered.')+'</div>{% endif %}{% if poslano %}<div role="status" style="grid-column: 1 / -1; background: #E5F3DC; color: #1F3D12; border: 1px solid #B5D69B; border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 700">'+('Hvala! Vaš upit je zaprimljen, odgovorit ćemo u najkraćem mogućem roku.' if lang=='hr' else 'Thank you! Your enquiry has been received and we will reply as soon as possible.')+'</div>{% endif %}',b)
-    b=b.replace('<button type="button" class="sr-btn" style="grid-column','<button type="submit" class="sr-btn" style="grid-column')
+    b=b.replace('<button type="button" class="sr-btn" style="grid-column','<button type="submit" class="sr-btn"{% if obrazac_iskljucen %} disabled{% endif %} style="grid-column')
+    # zastita od spama (rango/zastita.py): vrijeme otvaranja, skriveno polje-zamka, poruke o odbijanju i iskljucenom obrascu
+    isk=('Obrazac je privremeno isključen. Upit nam pošaljite e-poštom na <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>.' if lang=='hr'
+         else 'The form is temporarily disabled. Please send your enquiry by e-mail to <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>.')
+    zamka='Ne ispunjavajte ovo polje' if lang=='hr' else 'Leave this field empty'
+    b=b.replace('{% csrf_token %}\n','{% csrf_token %}\n<input type="hidden" name="t" value="{{ obrazac_token }}"><div class="sr-zamka" aria-hidden="true"><label>'+zamka+'<input type="text" name="web_adresa" tabindex="-1" autocomplete="off" value=""></label></div>\n'
+        '{% if obrazac_iskljucen %}<div role="status" style="grid-column: 1 / -1; background: #FFF4CC; color: #5C4600; border: 1px solid #F1D98A; border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight: 600">'+isk+'</div>{% endif %}'
+        '{% if odbijeno %}<div role="alert" style="grid-column: 1 / -1; background: #FDECEA; color: #8A1C12; border-radius: 6px; padding: 12px 14px; font-size: 14px">{{ odbijeno.'+lang+' }}</div>{% endif %}\n',1)
+    b=b.replace('<textarea name="message" required rows="5"','<textarea name="message" required maxlength="3000" rows="5"')
     # Web trgovina: prozor iz dizajna (sc-if) postaje skriveni dijalog kojim upravlja smart_relay.js
     b=re.sub(r'<sc-if value="\{\{ (?:shopOpen|cookieOpen) \}\}"[^>]*>\n?','',b)
     # traka za kolacice: skrivena dok skripta ne utvrdi da posjetitelj jos nije odabrao
@@ -64,7 +72,7 @@ def conv(b,lang):
     assert b.count('<div class="sr-wt" role="dialog"')==1
     b=b.replace('<div class="sr-wt" role="dialog"','<div class="sr-wt" hidden role="dialog"')
     b=b.replace('onClick="{{ openShop }}"','data-wt-open').replace('onClick="{{ closeShop }}"','data-wt-close')
-    assert '{{' not in b and '<sc-if' not in b
+    assert '{{' not in b.replace('{{ obrazac_token }}','').replace('{{ odbijeno.hr }}','').replace('{{ odbijeno.en }}','') and '<sc-if' not in b
     b=dinamicno(b,lang)
     b=trazilica.ubaci(b,lang)
     return b
@@ -80,8 +88,8 @@ tpl='''<!DOCTYPE html>
 <link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
 <!-- IBM Plex Sans je na vlastitom posluzitelju (static/smart_relay/fonts), bez poziva prema Googleu -->
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261130w" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261130w" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201c" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201c" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -92,7 +100,7 @@ tpl='''<!DOCTYPE html>
 <div class="sr-lang" data-lang="en" hidden>
 '''+conv(en,'en')+'''
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261130w"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201c"></script>
 </body>
 </html>
 '''

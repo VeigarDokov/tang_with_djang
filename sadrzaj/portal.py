@@ -17,7 +17,10 @@ from django.views.decorators.http import require_POST
 
 from .forms import (DatotekaForm, FinancijskaGodinaForm, NovaLozinkaForm, NoviKorisnikForm, NovostForm, OvlastiForm,
                     RacunZaposlenikaForm, UrediKorisnikaForm, ZaposlenikForm)
-from rango.models import ContactMessage
+from django.utils import timezone
+
+from rango import zastita
+from rango.models import ContactMessage, PostavkeObrasca
 
 from .models import (CijenaGoriva, CijenaStruje, Datoteka, FinancijskaGodina, Novost, Ovlasti, Zaposlenik,
                      je_administrator, opis_ovlasti, prava, razina)
@@ -156,6 +159,7 @@ def nadzorna(request):
         "gorivo": [g for g in gorivo if g] if p["cijene"] else [],
         "struja": CijenaStruje.objects.first() if p["cijene"] else None,
         "upiti": ContactMessage.objects.all()[:100] if p["upiti"] else [],
+        "obrazac": zastita.pregled() if p["upiti"] else None,
         "zaposleni": _zaposleni_pregled() if p["zaposleni"] else None,
         "korisnici": korisnici,
     })
@@ -416,3 +420,19 @@ def preuzmi(request, pk):
     except (FileNotFoundError, OSError):
         raise Http404("Datoteka nije pronađena na poslužitelju.")
     return FileResponse(f, as_attachment=True, filename=d.ime_datoteke)
+
+
+@treba("upiti")
+@require_POST
+def obrazac_prekidac(request):
+    """Prekidac (kill switch) za kontakt obrazac na pocetnoj stranici."""
+    postavke = PostavkeObrasca.trenutne()
+    postavke.ukljucen = request.POST.get("ukljuci") == "1"
+    postavke.promijenio = request.user.get_full_name() or request.user.get_username()
+    postavke.promijenjeno = timezone.now()
+    postavke.save(update_fields=["ukljucen", "promijenio", "promijenjeno"])
+    if postavke.ukljucen:
+        messages.success(request, "Kontakt obrazac je ponovno uključen – posjetitelji mogu slati upite.")
+    else:
+        messages.success(request, "Kontakt obrazac je isključen. Posjetitelji vide poruku da upit pošalju e-poštom.")
+    return redirect(reverse("sadrzaj:nadzorna") + "#h-upiti")

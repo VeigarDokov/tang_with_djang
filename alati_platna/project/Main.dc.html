@@ -310,8 +310,8 @@ html body .sr-hero-in[class]{gap:10px !important}
 html body .sr-sec h2.sr-h2[class]{margin-bottom:8px !important}
 html body .sr-sec h2.sr-h2 + p{margin-bottom:0 !important}
 html body .sr-sec h2.sr-h2 + p + p{margin-top:8px !important}
-html body [role=group][aria-label^="Jezik"]{padding:2px !important;gap:2px !important;border-width:1px !important;border-radius:6px !important}
-html body [role=group][aria-label^="Jezik"] button{height:24px !important;min-width:28px !important;font-size:11px !important;border-radius:4px !important;padding:0 6px !important}
+html body [role=group][aria-label^="Jezik"],html body [role=group][aria-label^="Language"]{padding:2px !important;gap:2px !important;border-width:1px !important;border-radius:6px !important}
+html body [role=group][aria-label^="Jezik"] button,html body [role=group][aria-label^="Language"] button{height:24px !important;min-width:28px !important;font-size:11px !important;border-radius:4px !important;padding:0 6px !important}
 @media(min-width:761px){
 html body .sr-sec h2.sr-h2 + :not(p){margin-top:24px !important}
 html body .sr-sec h2.sr-h2 + p + :not(p),html body .sr-sec h2.sr-h2 + p + p + *{margin-top:24px !important}
@@ -344,16 +344,29 @@ html body #eu-financiranje p[style]{font-size:10px !important}
 @media(max-width:760px){
 html body .sr-novosti-lista[class]{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none !important;gap:12px;padding:0 0 2px !important;border-bottom:0 !important;scrollbar-width:none;overscroll-behavior-x:contain}
 html body .sr-novosti-lista::-webkit-scrollbar{display:none}
-html body .sr-novosti-lista > article{flex:0 0 86%;min-width:0}
+html body .sr-novosti-lista > article{flex:0 0 86%;min-width:0;order:var(--sr-red,0)}
 html body .sr-novosti-lista > .sr-klon{display:flex !important}
 html body .sr-novosti-uputa{display:none}
 }
-/* Samo pregled na platnu: traka se sama pomice i staje na dodir (na stranici to radi smart_relay.js) */
+/* Samo pregled na platnu: s desna na lijevo, od najstarije prema najnovijoj, staje na dodir (na stranici to radi smart_relay.js) */
 @keyframes sr-traka{to{transform:translateX(calc(-300% - 36px))}}
 @media(max-width:760px){
-.sr-novosti-lista > article{animation:sr-traka 24s linear infinite alternate}
+.sr-novosti-lista > article:nth-child(1){order:4}
+.sr-novosti-lista > article:nth-child(2){order:3}
+.sr-novosti-lista > article:nth-child(3){order:2}
+.sr-novosti-lista > article:nth-child(4){order:1}
+.sr-novosti-lista > article{animation:sr-traka 24s linear infinite}
 .sr-novosti-lista:hover > article,.sr-novosti-lista:active > article{animation-play-state:paused}
 }
+/* Jedinstveni gumbi na svim dijelovima stranice: 13 px slova, 32 px visine (kolacici, web trgovina, obrubljeni gumbi) */
+html body .sr-ghost[class]{padding:5.5px 14px !important}
+html body .sr-kol .sr-kol-odbij[class],html body .sr-kol .sr-kol-prihvati[class]{min-height:32px !important;padding:6px 14px !important;font-size:13px !important;border-radius:5px !important}
+html body .sr-wt [id^=sr-wt-naslov][style]{font-size:22px !important;margin:10px 0 6px !important}
+html body .sr-wt p[style]{font-size:13.5px !important;line-height:1.6 !important}
+html body .sr-wt button[style]:not([aria-label]){padding:7px 14px !important;font-size:13px !important;line-height:18.2px !important;border-radius:5px !important}
+html body .sr-wt a[href="#kontakt"][style]{padding:5.5px 14px !important;font-size:13px !important;line-height:18.2px !important;border-radius:5px !important}
+html body .sr-wt button[aria-label][style]{width:32px !important;height:32px !important;font-size:20px !important}
+@media(max-width:760px){html body .sr-wt [id^=sr-wt-naslov][style]{font-size:19px !important}}
 </style>
 </helmet>
 <sc-if value="{{ isHr }}" hint-placeholder-val="{{ true }}">

@@ -9,6 +9,7 @@ urlpatterns = [
     path("odjava/", portal.odjava, name="odjava"),
     path("upravljanje/", portal.nadzorna, name="nadzorna"),
     path("upravljanje/osvjezi-cijene/", portal.osvjezi, name="osvjezi"),
+    path("upravljanje/obrazac/", portal.obrazac_prekidac, name="obrazac_prekidac"),
     path("upravljanje/zaposleni/novi/", portal.zaposlenik_novi, name="zaposlenik_novi"),
     path("upravljanje/zaposleni/<int:pk>/", portal.zaposlenik, name="zaposlenik"),
     path("upravljanje/financije/nova/", portal.financije_uredi, name="financije_nova"),

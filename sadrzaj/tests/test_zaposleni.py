@@ -227,7 +227,7 @@ class PlaceTest(OsnovniTest):
         radnik("c", ime="Ce", prezime="C", placa="999.00", neto_placa=Decimal("500"), odjava=DANAS - D(days=3))
         self.client.force_login(self.admin())
         h = self.client.get("/upravljanje/").content.decode()
-        for t in ("<th class=\"br\">Neto plaća</th>", "<th class=\"br\">Trošak poslodavca</th>",
+        for t in ("Neto plaća<span class=\"razvrstaj-ikona\"", "Trošak poslodavca<span class=\"razvrstaj-ikona\"",
                   "1.420,00 €", "2.446,50 €", "Ukupno – svi prijavljeni danas (2)",
                   "2.570,00 €", "3.750,00 €", "nije upisano za 1", 'id="zbroj-odabranih"', "data-odaberi"):
             self.assertIn(t, h, t)

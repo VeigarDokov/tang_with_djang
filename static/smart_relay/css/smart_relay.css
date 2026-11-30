@@ -267,7 +267,7 @@ html body .sr-hero-in[class]{gap:10px !important}
 
 /* Mini animacije uz naslove sekcija  */
 .sr-mini{box-sizing:border-box;display:inline-flex;vertical-align:middle;width:36px;height:36px;padding:6px;margin:-4px 12px 0 0;border-radius:9px;background:rgba(58,111,31,.1);color:#3A6F1F;flex:none}
-#elektro .sr-mini,#o-nama .sr-mini,#podrucje .sr-mini{background:rgba(181,214,155,.16);color:#B5D69B}
+#elektro .sr-mini,#o-nama .sr-mini,#podrucje .sr-mini,#elektro-en .sr-mini,#o-nama-en .sr-mini,#podrucje-en .sr-mini{background:rgba(181,214,155,.16);color:#B5D69B}
 .sr-mini svg{overflow:visible}
 .sr-mini *{transform-box:fill-box}
 .sr-mini-gradnja .k{transform-origin:50% 100%;animation:srm-kat 3.2s ease-in-out infinite both}.sr-mini-gradnja .k2{animation-delay:.35s}.sr-mini-gradnja .k3{animation-delay:.7s}
@@ -302,8 +302,8 @@ html body .sr-hero-in[class]{gap:10px !important}
 html body .sr-sec h2.sr-h2[class]{margin-bottom:8px !important}
 html body .sr-sec h2.sr-h2 + p{margin-bottom:0 !important}
 html body .sr-sec h2.sr-h2 + p + p{margin-top:8px !important}
-html body [role=group][aria-label^="Jezik"]{padding:2px !important;gap:2px !important;border-width:1px !important;border-radius:6px !important}
-html body [role=group][aria-label^="Jezik"] button{height:24px !important;min-width:28px !important;font-size:11px !important;border-radius:4px !important;padding:0 6px !important}
+html body [role=group][aria-label^="Jezik"],html body [role=group][aria-label^="Language"]{padding:2px !important;gap:2px !important;border-width:1px !important;border-radius:6px !important}
+html body [role=group][aria-label^="Jezik"] button,html body [role=group][aria-label^="Language"] button{height:24px !important;min-width:28px !important;font-size:11px !important;border-radius:4px !important;padding:0 6px !important}
 @media(min-width:761px){
 html body .sr-sec h2.sr-h2 + :not(p){margin-top:24px !important}
 html body .sr-sec h2.sr-h2 + p + :not(p),html body .sr-sec h2.sr-h2 + p + p + *{margin-top:24px !important}
@@ -321,22 +321,34 @@ html body .sr-hdr[class]{top:44px !important}
 html body section[id]{scroll-margin-top:110px}
 }
 /* EU / HAMAG-BICRO – sitna, nenametljiva traka */
-html body #eu-financiranje[style]{padding:12px max(5vw,16px) !important}
-html body #eu-financiranje > div[style]{flex-direction:row !important;gap:16px !important;text-align:left !important;justify-content:center !important}
-html body #eu-financiranje > div > div[style]{gap:12px !important;flex-wrap:nowrap !important;flex:0 0 auto}
-html body #eu-financiranje img[alt*="Europ"]{height:28px !important}
-html body #eu-financiranje img[alt="HAMAG-BICRO"]{height:16px !important}
-html body #eu-financiranje p[style]{font-size:10.5px !important;line-height:1.4 !important;color:#8A9682 !important;max-width:720px !important}
+html body #eu-financiranje[style],html body #eu-financiranje-en[style]{padding:12px max(5vw,16px) !important}
+html body #eu-financiranje > div[style],html body #eu-financiranje-en > div[style]{flex-direction:row !important;gap:16px !important;text-align:left !important;justify-content:center !important}
+html body #eu-financiranje > div > div[style],html body #eu-financiranje-en > div > div[style]{gap:12px !important;flex-wrap:nowrap !important;flex:0 0 auto}
+html body #eu-financiranje img[alt*="Europ"],html body #eu-financiranje-en img[alt*="Europ"]{height:28px !important}
+html body #eu-financiranje img[alt="HAMAG-BICRO"],html body #eu-financiranje-en img[alt="HAMAG-BICRO"]{height:16px !important}
+html body #eu-financiranje p[style],html body #eu-financiranje-en p[style]{font-size:10.5px !important;line-height:1.4 !important;color:#8A9682 !important;max-width:720px !important}
 @media(max-width:760px){
-html body #eu-financiranje > div[style]{flex-direction:column !important;gap:6px !important;text-align:center !important}
-html body #eu-financiranje p[style]{font-size:10px !important}
+html body #eu-financiranje > div[style],html body #eu-financiranje-en > div[style]{flex-direction:column !important;gap:6px !important;text-align:center !important}
+html body #eu-financiranje p[style],html body #eu-financiranje-en p[style]{font-size:10px !important}
 }
-/* Novosti kao pokretna traka (mobitel): sama klizi, staje na dodir (smart_relay.js) */
+/* Novosti kao pokretna traka (mobitel): s desna na lijevo, od najstarije prema najnovijoj, staje na dodir (smart_relay.js) */
 .sr-klon{display:none !important}
 @media(max-width:760px){
 html body .sr-novosti-lista[class]{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none !important;gap:12px;padding:0 0 2px !important;border-bottom:0 !important;scrollbar-width:none;overscroll-behavior-x:contain}
 html body .sr-novosti-lista::-webkit-scrollbar{display:none}
-html body .sr-novosti-lista > article{flex:0 0 86%;min-width:0}
+html body .sr-novosti-lista > article{flex:0 0 86%;min-width:0;order:var(--sr-red,0)}
 html body .sr-novosti-lista > .sr-klon{display:flex !important}
 html body .sr-novosti-uputa{display:none}
 }
+/* Jedinstveni gumbi na svim dijelovima stranice: 13 px slova, 32 px visine (kolacici, web trgovina, obrubljeni gumbi) */
+html body .sr-ghost[class]{padding:5.5px 14px !important}
+html body .sr-kol .sr-kol-odbij[class],html body .sr-kol .sr-kol-prihvati[class]{min-height:32px !important;padding:6px 14px !important;font-size:13px !important;border-radius:5px !important}
+html body .sr-wt [id^=sr-wt-naslov][style]{font-size:22px !important;margin:10px 0 6px !important}
+html body .sr-wt p[style]{font-size:13.5px !important;line-height:1.6 !important}
+html body .sr-wt button[data-wt-close][style]:not([aria-label]){padding:7px 14px !important;font-size:13px !important;line-height:18.2px !important;border-radius:5px !important}
+html body .sr-wt a[data-wt-close][style]{padding:5.5px 14px !important;font-size:13px !important;line-height:18.2px !important;border-radius:5px !important}
+html body .sr-wt button[data-wt-close][aria-label][style]{width:32px !important;height:32px !important;font-size:20px !important}
+@media(max-width:760px){html body .sr-wt [id^=sr-wt-naslov][style]{font-size:19px !important}}
+/* Kontakt obrazac: skriveno polje-zamka za automatsko slanje (ljudi ga ne vide) i iskljucen gumb */
+.sr-zamka{position:absolute !important;left:-10000px !important;top:auto !important;width:1px !important;height:1px !important;overflow:hidden !important}
+.sr-form button[disabled]{opacity:.45;cursor:not-allowed}

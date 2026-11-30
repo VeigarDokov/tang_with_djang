@@ -38,3 +38,26 @@
 .pp .pp-poveznica{background:none;border:0;padding:0;font:inherit;color:#DCE6D4;text-decoration:underline;cursor:pointer}
 .pp .vrh{position:sticky;top:0;z-index:20}
 @media (max-width:640px){.pp h1{font-size:30px}.pp .sadrzaj ol{columns:1}.pp .vrh-in{flex-wrap:wrap}}
+/* Uskladeno s pocetnom stranicom: ista slova, naslovi i gumbi */
+.pp{font-size:13.5px;line-height:1.6}
+.pp .vrh-in{padding:8px max(5vw,16px)}
+.pp .logo span span:first-child{font-size:13.5px !important;font-weight:800 !important}
+.pp .logo span span:last-child{font-size:12px !important}
+.pp .natrag{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:700;padding:5.5px 14px;border-radius:5px;line-height:18.2px}
+.pp .uvod{padding:36px max(5vw,16px) 32px}
+.pp .uvod .nadnaslov{font-size:12px}
+.pp .uvod .datum{font-size:12px}
+.pp h1{font-size:30px;font-weight:800}
+.pp main{padding:32px max(5vw,16px) 56px}
+.pp .sadrzaj{padding:14px 18px;margin:0 0 28px}
+.pp .sadrzaj ol{font-size:13.5px}
+.pp h2{font-size:22px;font-weight:800;margin:32px 0 8px}
+.pp h3{font-size:17px;margin:18px 0 4px}
+.pp table{font-size:13px}
+.pp th{font-size:12px;padding:8px 10px}
+.pp td{padding:8px 10px}
+.pp .pravo{font-size:13.5px;padding:12px 14px}
+.pp .okvir{padding:12px 16px}
+.pp .gumb{min-height:32px;padding:7px 14px;font-size:13px;line-height:18.2px;border-radius:5px}
+.pp footer{font-size:12px}
+@media (max-width:760px){.pp h1{font-size:23px}.pp h2{font-size:19px}.pp h3{font-size:15px}.pp .uvod{padding:24px 16px}.pp main{padding:20px 16px 40px}}

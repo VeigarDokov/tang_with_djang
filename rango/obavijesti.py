@@ -47,3 +47,28 @@ def posalji_obavijest_o_upitu(upit):
     except Exception:  # noqa: BLE001 - posjetitelj ne smije vidjeti gresku posluzitelja e-poste
         log.exception("Obavijest o upitu %s nije poslana", upit.pk)
         return False
+
+
+def posalji_upozorenje_o_limitu():
+    """Jedno upozorenje dnevno kad obrazac dosegne ograničenje broja upita."""
+    from rango.zastita import UKUPNO_DAN, UKUPNO_SAT
+    primatelji = getattr(settings, "UPITI_PRIMATELJI", [])
+    if not primatelji or not getattr(settings, "EMAIL_HOST_PASSWORD", ""):
+        log.warning("Obrazac je dosegnuo ograničenje upita (upozorenje nije poslano e-poštom).")
+        return False
+    tekst = (
+        "Kontakt obrazac na www.smart-relay.hr dosegnuo je ograničenje broja upita "
+        f"({UKUPNO_SAT} na sat ili {UKUPNO_DAN} u 24 sata).\n\n"
+        "Novi upiti se trenutno odbijaju – ne spremaju se i ne šalju e-poštom – dok broj ne padne.\n"
+        "Ako sumnjate na napad, obrazac možete potpuno isključiti u upravljanju:\n"
+        "https://www.smart-relay.hr/upravljanje/#h-upiti\n\n"
+        "Ovo upozorenje šalje se najviše jednom dnevno."
+    )
+    try:
+        EmailMessage(subject="Upozorenje: kontakt obrazac prima previše upita", body=tekst,
+                     from_email=settings.DEFAULT_FROM_EMAIL, to=primatelji).send(fail_silently=False)
+        log.warning("Obrazac je dosegnuo ograničenje upita – poslano upozorenje.")
+        return True
+    except Exception:  # noqa: BLE001
+        log.exception("Upozorenje o ograničenju obrasca nije poslano")
+        return False

@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import SetPasswordForm, UserCreationForm
 
+from .datum import DatumWidget
 from .models import Datoteka, FinancijskaGodina, Novost, Ovlasti, Zaposlenik
 
 User = get_user_model()
@@ -53,7 +54,7 @@ class NovostForm(forms.ModelForm):
         help_texts = {"sazetak": "Prazan red između odlomaka odvaja odlomke.",
                       "sazetak_en": "Nije obavezno – ako ostane prazno, prikazuje se hrvatski tekst."}
         widgets = {
-            "datum": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "datum": DatumWidget(),
             "sazetak": forms.Textarea(attrs={"rows": 7}),
             "sazetak_en": forms.Textarea(attrs={"rows": 5}),
         }
@@ -128,9 +129,6 @@ class DatotekaForm(forms.ModelForm):
         return f
 
 
-DATUM = {"type": "date"}
-
-
 class ZaposlenikForm(forms.ModelForm):
     """Podaci o radniku. Ime i prezime spremaju se u korisnički račun."""
 
@@ -143,11 +141,13 @@ class ZaposlenikForm(forms.ModelForm):
         model = Zaposlenik
         fields = ("redni_broj", "funkcija", "datum_rodenja", "datum_prijave", "radno_vrijeme", "neto_placa",
                   "bruto_placa", "trosak_poslodavca", "datum_odjave", "napomena")
-        help_texts = {"bruto_placa": "Osnovna mjesečna bruto plaća iz ugovora o radu ili zadnjeg aneksa, npr. 1201.20"}
+        help_texts = {"bruto_placa": "Mjesečna bruto plaća za puni mjesec: osnovna plaća iz ugovora uvećana za minuli rad, bez nagrada i naknada, npr. 2444.20",
+                      "neto_placa": "Neto za puni mjesec iz obračuna plaće, bez naknada (prehrana, terenski dodatak, nagrade).",
+                      "trosak_poslodavca": "Bruto + 16,5 % zdravstvenog osiguranja, bez naknada."}
         widgets = {
-            "datum_rodenja": forms.DateInput(attrs=DATUM, format="%Y-%m-%d"),
-            "datum_prijave": forms.DateInput(attrs=DATUM, format="%Y-%m-%d"),
-            "datum_odjave": forms.DateInput(attrs=DATUM, format="%Y-%m-%d"),
+            "datum_rodenja": DatumWidget(),
+            "datum_prijave": DatumWidget(),
+            "datum_odjave": DatumWidget(),
             "bruto_placa": forms.NumberInput(attrs={"step": "0.01", "min": 0}),
             "neto_placa": forms.NumberInput(attrs={"step": "0.01", "min": 0}),
             "trosak_poslodavca": forms.NumberInput(attrs={"step": "0.01", "min": 0}),

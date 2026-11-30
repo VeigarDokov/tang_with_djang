@@ -1,4 +1,5 @@
 """Podaci za pocetnu stranicu: cijene goriva i struje, financije i novosti."""
+import datetime
 import os
 import uuid
 from decimal import Decimal
@@ -209,6 +210,84 @@ class Zaposlenik(models.Model):
     @property
     def nepuno(self):
         return self.radno_vrijeme == self.NEPUNO
+
+    # ---------- Radni staz kod poslodavca i minuli rad ----------
+    MINULI_RAD_PO_GODINI = Decimal("0.5")  # posto za svaku napunjenu godinu rada kod poslodavca
+
+    def staz(self, dan=None):
+        """(godine, mjeseci, dani) rada kod poslodavca, racunajuci i prvi i zadnji dan.
+
+        Za zaposlene se racuna do danas, za odjavljene do datuma odjave. Prije pocetka rada je (0, 0, 0)."""
+        dan = dan or timezone.localdate()
+        kraj = self.datum_odjave if self.datum_odjave and self.datum_odjave < dan else dan
+        if not self.datum_prijave or kraj < self.datum_prijave:
+            return (0, 0, 0)
+        poc = self.datum_prijave
+        do = kraj + datetime.timedelta(days=1)  # zadnji dan rada se racuna
+        g, m, d = do.year - poc.year, do.month - poc.month, do.day - poc.day
+        if d < 0:
+            m -= 1
+            prethodni = (do.replace(day=1) - datetime.timedelta(days=1))
+            d += prethodni.day
+        if m < 0:
+            g -= 1
+            m += 12
+        return (g, m, d)
+
+    @property
+    def staz_dani(self):
+        """Ukupni broj dana rada kod poslodavca (za razvrstavanje)."""
+        dan = timezone.localdate()
+        kraj = self.datum_odjave if self.datum_odjave and self.datum_odjave < dan else dan
+        if not self.datum_prijave or kraj < self.datum_prijave:
+            return 0
+        return (kraj - self.datum_prijave).days + 1
+
+    @property
+    def napunjene_godine(self):
+        return self.staz()[0]
+
+    @property
+    def staz_tekst(self):
+        g, m, d = self.staz()
+        if not (g or m or d):
+            return "–"
+        dijelovi = []
+        if g:
+            dijelovi.append(f"{g} god.")
+        if m:
+            dijelovi.append(f"{m} mj.")
+        if d or not dijelovi:
+            dijelovi.append(f"{d} {'dan' if d % 10 == 1 and d % 100 != 11 else 'dana'}")
+        return " ".join(dijelovi)
+
+    @property
+    def staz_kratko(self):
+        """Kraci zapis za tablicu, npr. '2 g. 10 mj. 26 d.'"""
+        g, m, d = self.staz()
+        if not (g or m or d):
+            return "–"
+        return " ".join(x for x in (f"{g} g." if g else "", f"{m} mj." if m else "", f"{d} d." if d else "") if x)
+
+    @property
+    def minuli_rad(self):
+        """Postotak dodatka za minuli rad: 0,5 % za svaku napunjenu godinu rada kod poslodavca."""
+        return self.MINULI_RAD_PO_GODINI * self.napunjene_godine
+
+    @property
+    def minuli_rad_tekst(self):
+        t = f"{self.minuli_rad:.1f}".replace(".", ",")
+        if t.endswith(",0"):
+            t = t[:-2]
+        return t + "\u00a0%"
+
+    @property
+    def minuli_rad_iznos(self):
+        """Mjesecni iznos minulog rada sadrzan u upisanoj bruto placi (bruto ukljucuje minuli rad), ili None."""
+        if not self.minuli_rad or self.bruto_placa is None:
+            return None
+        osnovna = self.bruto_placa * Decimal(100) / (Decimal(100) + self.minuli_rad)
+        return (self.bruto_placa - osnovna).quantize(Decimal("0.01"))
 
 
 def privatno_spremiste():
