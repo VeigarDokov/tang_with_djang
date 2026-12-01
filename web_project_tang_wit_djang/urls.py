@@ -8,6 +8,7 @@ from rango import views
 urlpatterns = [
     path("", views.index, name="index"),
     path("politika-privatnosti/", views.politika_privatnosti, name="politika_privatnosti"),
+    path("prijava-posao/", views.prijava_posao, name="prijava_posao"),
     path("admin/", admin.site.urls),
     # prijava, upravljanje sadrzajem i korisnicke datoteke
     path("", include("sadrzaj.urls")),

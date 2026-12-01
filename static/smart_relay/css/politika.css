@@ -61,3 +61,18 @@
 .pp .gumb{min-height:32px;padding:7px 14px;font-size:13px;line-height:18.2px;border-radius:5px}
 .pp footer{font-size:12px}
 @media (max-width:760px){.pp h1{font-size:23px}.pp h2{font-size:19px}.pp h3{font-size:15px}.pp .uvod{padding:24px 16px}.pp main{padding:20px 16px 40px}}
+
+/* Nocni nacin (klasa sr-tamno na <html>) */
+.sr-tamno .pp{background:#161C14;color:#DCE4D8}
+.sr-tamno .pp a{color:#98D173}
+.sr-tamno .pp .vrh{background:#161C14;border-color:#33412F}
+.sr-tamno .pp .logo,.sr-tamno .pp .natrag{color:#C2E0A8}
+.sr-tamno .pp .natrag{border-color:#98D173}
+.sr-tamno .pp .uvod{background:#10150E}
+.sr-tamno .pp .sadrzaj,.sr-tamno .pp th,.sr-tamno .pp .okvir{background:#1F2B1B;border-color:#33412F}
+.sr-tamno .pp .sadrzaj b,.sr-tamno .pp h2,.sr-tamno .pp h3,.sr-tamno .pp th,.sr-tamno .pp .pravo b{color:#C2E0A8}
+.sr-tamno .pp .tablica,.sr-tamno .pp td,.sr-tamno .pp .pravo{border-color:#33412F}
+.sr-tamno .pp .nuzno{background:#1F2B1B;color:#C2E0A8}.sr-tamno .pp .pristanak{background:#3A3215;color:#FFE38A}
+.sr-tamno .pp .gumb{background:#3A6F1F;color:#fff}
+.sr-tamno .pp footer{background:#0B0F0A}
+.pp .sr-tema-gumb{margin-left:0}

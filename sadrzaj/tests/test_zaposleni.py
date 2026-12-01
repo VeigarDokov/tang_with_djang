@@ -61,7 +61,7 @@ class ModelTest(OsnovniTest):
 
 class BrojNaStraniciTest(OsnovniTest):
     # plocica: naslov i samo broj, bez opisa ispod
-    PLOCICA = ('>{naslov}</div><div style="font-size: 23px; font-weight: 800; color: #1F3D12">{n}</div></div>')
+    PLOCICA = ('>{naslov}</div><div style="font-size: 23px; font-weight: 800; color: #1F3D12">{n}</div>')
 
     def test_bez_zaposlenih_nema_plocice(self):
         h = self.client.get("/").content.decode()

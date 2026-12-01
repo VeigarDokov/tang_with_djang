@@ -245,3 +245,33 @@ T.update({'u tis. €': 'in € thousands'})
 T.update({'Prihodi +135\xa0%': 'Revenue +135%', 'Rashodi +146\xa0%': 'Expenses +146%', '+59\xa0%': '+59%'})
 
 T.update({'Upravljanje novostima': 'News controls', 'Prethodna novost': 'Previous news item', 'Sljedeća novost': 'Next news item', 'Zaustavi automatsko pomicanje': 'Pause automatic scrolling'})
+
+T.update({
+ 'Karijera': 'Careers', 'Zapošljavamo': 'We are hiring', 'Zapošljavamo →': 'We are hiring →',
+ 'Tim gradimo jednako pažljivo kao i objekte. Tražimo pouzdane ljude za rad na gradilištima u Splitsko-dalmatinskoj i Zagrebačkoj županiji.': 'We build our team as carefully as our buildings. We are looking for reliable people to work on construction sites in Split-Dalmatia and Zagreb counties.',
+ 'Ugovor o radu i redovita plaća': 'Employment contract and regular pay',
+ 'Minuli rad 0,5 % za svaku godinu kod nas': 'Seniority bonus of 0.5% for every year with us',
+ 'Topli obrok i terenski dodatak': 'Meal allowance and field allowance',
+ 'Rad na stambenim, javnim i poslovnim objektima': 'Work on residential, public and commercial buildings',
+ 'Elektroinstalater': 'Electrician', 'Pomoćni električar': 'Electrician’s assistant', 'Tesar': 'Carpenter',
+ 'Izvođenje elektroinstalacija jake i slabe struje na novogradnji i rekonstrukcijama.': 'Installing power and low-voltage electrical systems in new builds and renovations.',
+ 'Pomoć pri razvodu kabela, ugradnji opreme i pripremi gradilišta. Iskustvo nije uvjet.': 'Helping with cable routing, equipment installation and site preparation. No experience required.',
+ 'Izrada oplata i drvenih konstrukcija na stambenim i poslovnim objektima.': 'Formwork and timber structures on residential and commercial buildings.',
+ 'Puno radno vrijeme': 'Full time', 'Teren': 'On site', 'Pošaljite prijavu': 'Apply now',
+ 'Ne vidite odgovarajuće mjesto? Pošaljite otvorenu prijavu na': 'Don’t see a suitable position? Send an open application to',
+ '. Podatke iz prijave koristimo samo za odabir kandidata.': '. We use the details from your application only to select candidates.',
+})
+
+T.update({
+ 'Ne vidite odgovarajuće mjesto? Pošaljite': 'Don’t see a suitable position? Send an',
+ 'otvorenu prijavu putem obrasca': 'open application using the form',
+ '– javit ćemo vam se kad se otvori prikladno mjesto.': '– we will get in touch when a suitable position opens.',
+ 'Prijava za posao': 'Job application',
+ 'Ispunite kratki obrazac – javit ćemo vam se telefonom. Životopis nije potreban, dovoljno je u nekoliko rečenica napisati iskustvo i kada možete početi.': 'Fill in the short form and we will call you. No CV is needed – a few sentences about your experience and when you can start are enough.',
+ 'Ime i prezime': 'Full name', 'Telefon': 'Phone', 'Adresa e-pošte (nije obavezno)': 'E-mail address (optional)',
+ 'Radno mjesto': 'Position', 'Otvorena prijava': 'Open application', 'Ukratko o sebi': 'About you',
+ 'Iskustvo, kvalifikacije, kada možete početi': 'Experience, qualifications, when you can start',
+ 'Podatke iz prijave koristimo samo za odabir kandidata i čuvamo ih najdulje 6 mjeseci. Više o tome pročitajte u': 'We use the details from your application only to select candidates and keep them for no longer than 6 months. Read more in our',
+})
+
+T.update({'Noćni način': 'Dark mode'})

@@ -208,6 +208,8 @@ def _zaposleni(lang):
 
 def kontekst():
     danas = timezone.localdate()
+    from .models import OglasPosao
+    oglasi = list(OglasPosao.objects.filter(otvoren=True))
     out = {}
     for lang in ("hr", "en"):
         nov = _novosti(lang)
@@ -218,5 +220,6 @@ def kontekst():
             "novosti": nov,
             "zaposleni": _zaposleni(lang),
             "novost_traka": next((n for n in nov if n["na_traci"]), None),
+            "oglasi": [o.prikaz(lang) for o in oglasi],
         }
     return {"sr": out}

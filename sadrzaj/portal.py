@@ -15,14 +15,15 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .forms import (DatotekaForm, FinancijskaGodinaForm, NovaLozinkaForm, NoviKorisnikForm, NovostForm, OvlastiForm,
+from .forms import (DatotekaForm, FinancijskaGodinaForm, NovaLozinkaForm, NoviKorisnikForm, NovostForm, OglasForm, OvlastiForm,
                     RacunZaposlenikaForm, UrediKorisnikaForm, ZaposlenikForm)
 from django.utils import timezone
 
 from rango import zastita
 from rango.models import ContactMessage, PostavkeObrasca
 
-from .models import (CijenaGoriva, CijenaStruje, Datoteka, FinancijskaGodina, Novost, Ovlasti, Zaposlenik,
+from .models import (CijenaGoriva, CijenaStruje, Datoteka, FinancijskaGodina, Novost, OglasPosao, Ovlasti, PrijavaPosao,
+                     Zaposlenik,
                      je_administrator, opis_ovlasti, prava, razina)
 
 User = get_user_model()
@@ -131,6 +132,7 @@ def _eur(v):
 @samo_osoblje
 def nadzorna(request):
     ContactMessage.obrisi_stare()  # rok cuvanja upita iz politike privatnosti
+    PrijavaPosao.obrisi_stare()  # prijave za posao cuvaju se najdulje 6 mjeseci
     p = prava(request.user)
     godine = list(FinancijskaGodina.objects.order_by("godina"))
     redovi = []
@@ -160,6 +162,8 @@ def nadzorna(request):
         "struja": CijenaStruje.objects.first() if p["cijene"] else None,
         "upiti": ContactMessage.objects.all()[:100] if p["upiti"] else [],
         "obrazac": zastita.pregled() if p["upiti"] else None,
+        "oglasi": OglasPosao.objects.annotate(br_prijava=Count("prijave")) if p["karijera"] else [],
+        "prijave": PrijavaPosao.objects.select_related("oglas")[:200] if p["karijera"] else [],
         "zaposleni": _zaposleni_pregled() if p["zaposleni"] else None,
         "korisnici": korisnici,
     })
@@ -198,6 +202,18 @@ def financije_uredi(request, pk=None):
                   "Financijska godina je spremljena. Stranica je odmah ažurirana.")
 
 
+@treba("karijera")
+def oglas_uredi(request, pk=None):
+    o = get_object_or_404(OglasPosao, pk=pk) if pk else None
+    form = OglasForm(request.POST or None, instance=o)
+    if request.method == "POST" and form.is_valid():
+        oglas = form.save()
+        messages.success(request, "Oglas je spremljen." + (" Prikazuje se na stranici." if oglas.otvoren else
+                                                           " Zatvoren je i ne prikazuje se na stranici."))
+        return redirect(reverse("sadrzaj:nadzorna") + "#h-karijera")
+    return render(request, "sadrzaj/oglas_form.html", {"form": form, "objekt": o})
+
+
 @treba("novosti")
 def novost_uredi(request, pk=None):
     n = get_object_or_404(Novost, pk=pk) if pk else None
@@ -209,7 +225,7 @@ def novost_uredi(request, pk=None):
 @samo_osoblje
 def obrisi(request, vrsta, pk):
     model = {"financije": FinancijskaGodina, "novost": Novost, "datoteka": Datoteka, "korisnik": User,
-             "upit": ContactMessage}.get(vrsta)
+             "upit": ContactMessage, "oglas": OglasPosao, "prijava": PrijavaPosao}.get(vrsta)
     if model is None:
         raise Http404
     o = get_object_or_404(model, pk=pk)
@@ -221,11 +237,13 @@ def obrisi(request, vrsta, pk):
     elif vrsta == "datoteka":
         dio = _dio_za_korisnika(o.korisnik)
     else:
-        dio = {"financije": "financije", "novost": "novosti", "upit": "upiti"}[vrsta]
+        dio = {"financije": "financije", "novost": "novosti", "upit": "upiti", "oglas": "karijera",
+               "prijava": "karijera"}[vrsta]
     if razina(request.user, dio) < Ovlasti.UREDIVANJE:
         return _odbij(request)
     natrag = (redirect("sadrzaj:korisnik", o.korisnik_id) if vrsta == "datoteka"
               else redirect(reverse("sadrzaj:nadzorna") + "#h-upiti") if vrsta == "upit"
+              else redirect(reverse("sadrzaj:nadzorna") + "#h-karijera") if vrsta in ("oglas", "prijava")
               else redirect(reverse("sadrzaj:nadzorna") + "#h-zap") if vrsta == "korisnik" and hasattr(o, "zaposlenik")
               else redirect(reverse("sadrzaj:nadzorna") + "#h-kor") if vrsta == "korisnik"
               else redirect("sadrzaj:nadzorna"))

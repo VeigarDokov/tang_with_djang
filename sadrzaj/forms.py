@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import SetPasswordForm, UserCreationForm
 
 from .datum import DatumWidget
-from .models import Datoteka, FinancijskaGodina, Novost, Ovlasti, Zaposlenik
+from .models import Datoteka, FinancijskaGodina, Novost, OglasPosao, Ovlasti, Zaposlenik
 
 User = get_user_model()
 NAJVECA_DATOTEKA_MB = 50
@@ -248,3 +248,18 @@ class OvlastiForm(forms.ModelForm):
             u.save(update_fields=["is_staff", "is_superuser"])
             o.save()
         return o
+
+
+class OglasForm(forms.ModelForm):
+    """Otvoreno radno mjesto u sekciji Karijera."""
+
+    class Meta:
+        model = OglasPosao
+        fields = ["naziv", "opis", "oznake", "otvoren", "redoslijed", "naziv_en", "opis_en", "oznake_en"]
+        labels = {"naziv": "Naziv radnog mjesta", "opis": "Kratki opis", "otvoren": "Oglas je otvoren (prikazuje se na stranici)",
+                  "redoslijed": "Redoslijed na stranici", "naziv_en": "Naziv (engleski)", "opis_en": "Kratki opis (engleski)",
+                  "oznake_en": "Oznake (engleski)"}
+        help_texts = {"redoslijed": "Manji broj = prikazuje se prije.",
+                      "opis": "Jedna do dvije rečenice, npr. što radnik radi i je li iskustvo uvjet."}
+        widgets = {"opis": forms.Textarea(attrs={"rows": 3}), "opis_en": forms.Textarea(attrs={"rows": 3}),
+                   "redoslijed": forms.NumberInput(attrs={"min": 0, "max": 99})}

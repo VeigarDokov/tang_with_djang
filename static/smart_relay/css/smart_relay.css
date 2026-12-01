@@ -352,3 +352,107 @@ html body .sr-wt button[data-wt-close][aria-label][style]{width:32px !important;
 /* Kontakt obrazac: skriveno polje-zamka za automatsko slanje (ljudi ga ne vide) i iskljucen gumb */
 .sr-zamka{position:absolute !important;left:-10000px !important;top:auto !important;width:1px !important;height:1px !important;overflow:hidden !important}
 .sr-form button[disabled]{opacity:.45;cursor:not-allowed}
+/* Karijera: stavka izbornika, oznaka, prednosti, poveznica, mala animacija (kaciga) i obrazac za prijavu */
+.sr-kar-nav{display:inline-flex;align-items:center;gap:6px}
+.sr-kar-oznaka{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#B5D69B;color:#13280B;border-radius:999px;padding:2px 7px}
+.sr-kar-prednost{background:#ffffff;border:1px solid #DCE6D4;color:#1F3D12;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.sr-kar-link{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#3A6F1F}
+.sr-mini-kaciga .kac{transform-origin:50% 90%;animation:srm-kaciga 2.8s ease-in-out infinite}
+@keyframes srm-kaciga{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-1.5px) rotate(-6deg)}60%{transform:translateY(-1.5px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.sr-mini-kaciga .kac{animation:none}}
+.sr-pp[hidden]{display:none !important}
+.sr-pp select{font:inherit}
+.sr-sec select[style*="height: 48px"],.sr-pp select[style*="height: 48px"]{height:34px !important;padding:0 10px !important;font-size:13px !important}
+.sr-pp input[style*="height: 48px"]{height:34px !important;padding:0 10px !important}
+.sr-pp input,.sr-pp textarea{font-size:13px !important}
+.sr-pp textarea{padding:9px 12px !important}
+html body .sr-pp form.sr-form[class]{gap:12px !important}
+html body .sr-pp button[type=submit][class]{padding:7px 14px !important;font-size:13px !important;border-radius:5px !important}
+@media(max-width:760px){html body .sr-kar-prednost{font-size:12px;padding:4px 10px}.sr-pp{padding:60px 10px 16px !important}.sr-pp-okvir{padding:20px 16px !important}html body .sr-pp form.sr-form[class]{grid-template-columns:1fr !important}.sr-pp select[style*="height: 48px"],.sr-pp input[style*="height: 48px"]{height:32px !important}}
+/* Prijava za posao: uvod iste velicine kao ostali tekst, obrazac bez dodatnog razmaka, prozor iznad trake za kolacice */
+html body .sr-pp p{font-size:13.5px;line-height:1.6}
+html body .sr-pp form.sr-form[class]{padding:0 !important}
+html body .sr-pp[class]{z-index:70 !important}
+
+/* Nocni nacin: svijetle povrsine i tekst dobivaju tamne parove, zeleni naglasci ostaju (klasa sr-tamno). Svaka boja u oba zapisa (#hex i rgb), jer skripte preglednika ponekad prepisu stil. */
+.sr-tema-gumb{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;margin-left:6px;padding:0;border:1px solid #3A6F1F;border-radius:6px;background:transparent;color:#1F3D12;cursor:pointer;flex:none}
+.sr-tema-gumb:hover{background:#EEF4E8}
+.sr-tema-gumb .ik-sunce{display:none}
+.sr-tamno .sr-tema-gumb .ik-sunce{display:block}.sr-tamno .sr-tema-gumb .ik-mjesec{display:none}
+.sr-top-mob .sr-tema-gumb{color:#DCE6D4}
+.sr-tamno{color-scheme:dark}
+html.sr-tamno,html.sr-tamno body{background:#161C14}
+html body .sr-tamno .sr-korijen[style],html body .sr-tamno.sr-korijen[style]{background:#161C14 !important;color:#DCE4D8 !important}
+.sr-tamno [style*="background: #ffffff" i],.sr-tamno [style*="background: rgb(255, 255, 255)"]{background:#161C14 !important}
+.sr-tamno [style*="background: #F4F7F1" i],.sr-tamno [style*="background: rgb(244, 247, 241)"]{background:#10150E !important}
+.sr-tamno [style*="background: #EEF4E8" i],.sr-tamno [style*="background: rgb(238, 244, 232)"]{background:#1F2B1B !important}
+.sr-tamno [style*="color: #17191A" i],.sr-tamno [style*="color: rgb(23, 25, 26)"]{color:#E4EAE0 !important}
+.sr-tamno [style*="color: #2A2E2B" i],.sr-tamno [style*="color: rgb(42, 46, 43)"]{color:#E4EAE0 !important}
+.sr-tamno [style*="color: #4A5A42" i],.sr-tamno [style*="color: rgb(74, 90, 66)"]{color:#A9B7A1 !important}
+.sr-tamno [style*="color: #5A615B" i],.sr-tamno [style*="color: rgb(90, 97, 91)"]{color:#A9B7A1 !important}
+.sr-tamno [style*="color: #1F3D12" i],.sr-tamno [style*="color: rgb(31, 61, 18)"]{color:#C2E0A8 !important}
+.sr-tamno [style*="color: #3A6F1F" i],.sr-tamno [style*="color: rgb(58, 111, 31)"]{color:#98D173 !important}
+.sr-tamno [style*="color: #24401A" i],.sr-tamno [style*="color: rgb(36, 64, 26)"]{color:#C9DDBA !important}
+.sr-tamno [style*="solid #E3E6DF" i],.sr-tamno [style*="solid rgb(227, 230, 223)"],.sr-tamno [style*="solid #DCE6D4" i],.sr-tamno [style*="solid rgb(220, 230, 212)"],.sr-tamno [style*="solid #B9C6AF" i],.sr-tamno [style*="solid rgb(185, 198, 175)"],.sr-tamno [style*="solid #C9DDBA" i],.sr-tamno [style*="solid rgb(201, 221, 186)"]{border-color:#33412F !important}
+.sr-tamno [style*="background: #B5D69B" i][style*="color"],.sr-tamno [style*="background: #B5D69B" i] [style*="color"],.sr-tamno [style*="background: #B5D69B" i] a,.sr-tamno [style*="background: #B5D69B" i] p,.sr-tamno [style*="background: rgb(181, 214, 155)"][style*="color"],.sr-tamno [style*="background: rgb(181, 214, 155)"] [style*="color"],.sr-tamno [style*="background: rgb(181, 214, 155)"] a,.sr-tamno [style*="background: rgb(181, 214, 155)"] p,.sr-tamno [style*="background: #8FBF6B" i][style*="color"],.sr-tamno [style*="background: #8FBF6B" i] [style*="color"],.sr-tamno [style*="background: #8FBF6B" i] a,.sr-tamno [style*="background: #8FBF6B" i] p,.sr-tamno [style*="background: rgb(143, 191, 107)"][style*="color"],.sr-tamno [style*="background: rgb(143, 191, 107)"] [style*="color"],.sr-tamno [style*="background: rgb(143, 191, 107)"] a,.sr-tamno [style*="background: rgb(143, 191, 107)"] p,.sr-tamno [style*="background: #FFD640" i][style*="color"],.sr-tamno [style*="background: #FFD640" i] [style*="color"],.sr-tamno [style*="background: #FFD640" i] a,.sr-tamno [style*="background: #FFD640" i] p,.sr-tamno [style*="background: rgb(255, 214, 64)"][style*="color"],.sr-tamno [style*="background: rgb(255, 214, 64)"] [style*="color"],.sr-tamno [style*="background: rgb(255, 214, 64)"] a,.sr-tamno [style*="background: rgb(255, 214, 64)"] p{color:#13280B !important}
+.sr-tamno input,.sr-tamno textarea,.sr-tamno select{background:#0F130E !important;color:#E4EAE0 !important}
+.sr-tamno input::placeholder,.sr-tamno textarea::placeholder{color:#7F8C79}
+.sr-tamno .sr-nav a,.sr-tamno .sr-nav .sr-wt-nav,.sr-tamno .sr-mnav .sr-wt-nav,.sr-tamno .sr-mnav .sr-kar-nav{color:#E4EAE0 !important}
+.sr-tamno .sr-nav a:hover{color:#98D173 !important}
+.sr-tamno .sr-search-input{background:#0F130E;border-color:#33412F;color:#E4EAE0}
+.sr-tamno .sr-search-res{background:#161C14;border-color:#33412F}
+.sr-tamno .sr-search-res .sr-hit-opt[aria-selected="true"],.sr-tamno .sr-search-res .sr-hit-opt:hover,.sr-tamno .sr-mnav[open] summary{background:#1F2B1B}
+.sr-tamno .sr-kar-prednost{background:#161C14;border-color:#33412F;color:#C2E0A8}
+.sr-tamno .sr-kar-link{color:#98D173}
+.sr-tamno .sr-tema-gumb,.sr-tamno .sr-tema-gumb:hover{color:#FFD640;background:transparent}
+.sr-tamno .sr-mini{background:rgba(152,209,115,.14);color:#98D173}
+.sr-tamno .sr-fig [style*="color: #13280B" i],.sr-tamno .sr-fig [style*="color: rgb(19, 40, 11)"]{color:#C2E0A8 !important}
+.sr-tamno a:not([class]):not([style*="color" i]){color:#98D173}
+
+/* Izbornik (hamburger) na mobitelu: iste visine i okvira kao trazilica; otvoreni izbornik lebdi ispod zaglavlja i ne pomice sadrzaj */
+@media(max-width:760px){
+html body .sr-hdr .sr-mnav summary{top:4px;width:40px;height:32px;box-sizing:border-box;border:1.5px solid #C9D3C2;border-radius:8px;background:#F4F7F1;transition:background .2s,border-color .2s}
+html body .sr-hdr .sr-mnav summary svg{width:20px;height:20px;stroke-width:2.4}
+html body .sr-hdr .sr-mnav[open] summary{background:#EEF4E8;border-color:#3A6F1F}
+html body .sr-hdr .sr-mnav nav{position:absolute;top:calc(100% + 1px);left:calc(50% - 50vw);width:100vw;box-sizing:border-box;padding:0 14px 8px !important;background:#ffffff;border-top:1px solid #E3E6DF;box-shadow:0 14px 24px rgba(19,40,11,.14);overflow-y:auto}
+html body .sr-hdr .sr-mnav nav a:last-child,html body .sr-hdr .sr-mnav nav>*:last-child{border-bottom:0 !important}
+.sr-tamno .sr-hdr .sr-mnav summary{background:#0F130E;border-color:#33412F}
+.sr-tamno .sr-hdr .sr-mnav[open] summary{background:#1F2B1B;border-color:#98D173}
+.sr-tamno .sr-hdr .sr-mnav summary svg{stroke:#E4EAE0}
+.sr-tamno .sr-hdr .sr-mnav nav{background:#161C14;border-color:#33412F;box-shadow:0 14px 24px rgba(0,0,0,.5)}
+}
+.sr-tamno .sr-kol .sr-kol-odbij[class]{background:transparent !important;color:#E4EAE0 !important;border:1.5px solid #4F7A36 !important}
+
+/* Mobitel, gornja traka: adresa i radno vrijeme uvijek u dva uredna retka; HR/EN iste visine kao gumb nocnog nacina (24 px) */
+@media(max-width:760px){
+html body .sr-topbar .sr-top{white-space:nowrap;min-width:0;font-size:11px !important;line-height:1.35 !important}
+html body .sr-topbar .sr-top *{white-space:nowrap}
+html body .sr-topbar .sr-top>*{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html body .sr-top-mob{gap:8px !important}
+html body .sr-top-mob [role=group]{display:flex !important;align-items:stretch;height:24px;box-sizing:border-box;padding:1px !important;border-radius:6px !important;gap:0}
+html body .sr-top-mob [role=group] button{min-width:28px !important;width:28px;height:20px !important;padding:0 !important;font-size:11px !important;line-height:20px;border-radius:4px !important}
+html body .sr-top-mob .sr-tema-gumb{margin-left:0;width:28px;height:24px;box-sizing:border-box}
+html body .sr-top-mob .sr-login{min-height:24px !important;gap:4px !important}
+html body .sr-top-mob .sr-login svg{width:16px;height:16px}
+}
+@media(max-width:350px){html body .sr-top-mob .sr-login-t{display:none !important}}
+
+/* Izbornik (hamburger) v2: uvijek okomito centriran uz trazilicu; crtice se pri otvaranju glatko pretvore u X */
+@media(max-width:760px){
+html body .sr-hdr .sr-mnav summary{top:0 !important;bottom:8px;margin:auto 0;width:40px !important;height:32px !important;transition:background .3s,border-color .3s,box-shadow .3s}
+html body .sr-hdr .sr-mnav summary svg{display:none}
+html body .sr-hdr .sr-mnav summary::before,html body .sr-hdr .sr-mnav summary::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1),opacity .25s}
+html body .sr-hdr .sr-mnav summary::before{box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+html body .sr-hdr .sr-mnav summary::after{opacity:0}
+html body .sr-hdr .sr-mnav[open]:not(.sr-zatvara) summary::before{transform:rotate(45deg);box-shadow:0 0 0 currentColor,0 0 0 currentColor}
+html body .sr-hdr .sr-mnav[open]:not(.sr-zatvara) summary::after{opacity:1;transform:rotate(-45deg)}
+html body .sr-hdr .sr-mnav[open]:not(.sr-zatvara) summary{box-shadow:0 0 0 3px rgba(58,111,31,.12)}
+html body .sr-hdr .sr-mnav.sr-zatvara summary{background:#F4F7F1;border-color:#C9D3C2}
+.sr-tamno .sr-hdr .sr-mnav[open]:not(.sr-zatvara) summary{box-shadow:0 0 0 3px rgba(152,209,115,.14)}
+.sr-tamno .sr-hdr .sr-mnav.sr-zatvara summary{background:#0F130E;border-color:#33412F}
+}
+
+/* HR/EN i nocni nacin iste visine (24 px) na svim sirinama i stranicama */
+html body .sr-hdr [role=group],html body .sr-top-mob [role=group],html body .pp .vrh [role=group]{display:flex !important;align-items:stretch;height:24px;box-sizing:border-box;padding:1px !important;border-radius:6px !important;gap:0}
+html body .sr-hdr [role=group] button,html body .sr-top-mob [role=group] button,html body .pp .vrh [role=group] button{min-width:28px !important;width:28px;height:20px !important;padding:0 !important;font-size:11px !important;line-height:20px;border-radius:4px !important}
+html body .sr-tema-gumb,html body .pp .sr-tema-gumb{width:28px;height:24px;box-sizing:border-box}

@@ -47,3 +47,42 @@ class ContactForm(forms.ModelForm):
         if commit:
             obj.save()
         return obj
+
+
+class PrijavaPosaoForm(forms.ModelForm):
+    """Prijava za posao iz sekcije Karijera (skocni prozor na pocetnoj stranici)."""
+    oglas = forms.ModelChoiceField(queryset=None, required=False)
+
+    class Meta:
+        from sadrzaj.models import PrijavaPosao
+        model = PrijavaPosao
+        fields = ["ime", "telefon", "email", "oglas", "poruka"]
+
+    NAJVISE_ZNAKOVA = 1500
+    NAJVISE_POVEZNICA = 2
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from sadrzaj.models import OglasPosao
+        self.fields["oglas"].queryset = OglasPosao.objects.filter(otvoren=True)
+
+    def clean_telefon(self):
+        t = self.cleaned_data["telefon"].strip()
+        if len(re.sub(r"\D", "", t)) < 6:
+            raise forms.ValidationError("Upišite ispravan broj telefona.")
+        return t
+
+    def clean_poruka(self):
+        p = self.cleaned_data.get("poruka", "")
+        if len(p) > self.NAJVISE_ZNAKOVA:
+            raise forms.ValidationError(f"Tekst može imati najviše {self.NAJVISE_ZNAKOVA} znakova.")
+        if len(re.findall(r"https?://|www\.", p, re.I)) > self.NAJVISE_POVEZNICA:
+            raise forms.ValidationError("Tekst sadrži previše poveznica.")
+        return p
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        obj.mjesto = obj.oglas.naziv if obj.oglas else obj.OTVORENA
+        if commit:
+            obj.save()
+        return obj

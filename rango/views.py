@@ -1,11 +1,13 @@
 """Pocetna stranica Smart Relay d.o.o. s kontakt obrascem."""
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
-from rango.forms import ContactForm
+from rango.forms import ContactForm, PrijavaPosaoForm
 from rango import zastita
 from rango.models import ContactMessage, PostavkeObrasca
-from rango.obavijesti import posalji_obavijest_o_upitu
+from rango.obavijesti import posalji_obavijest_o_prijavi, posalji_obavijest_o_upitu
 from sadrzaj import pocetna
+from sadrzaj.models import PrijavaPosao
 
 
 def index(request):
@@ -30,11 +32,37 @@ def index(request):
     else:
         form = ContactForm()
 
-    context = {"form": form, "poslano": request.GET.get("poslano") == "1", "odbijeno": odbijeno,
+    return _prikazi(request, {"form": form, "odbijeno": odbijeno})
+
+
+def _prikazi(request, ctx):
+    """Pocetna stranica s kontekstom za oba obrasca (upit i prijava za posao)."""
+    context = {"form": ContactForm(), "poslano": request.GET.get("poslano") == "1",
+               "prijava_poslana": request.GET.get("prijava") == "1", "prijava_form": None,
                "obrazac_token": zastita.token(), "obrazac_iskljucen": not PostavkeObrasca.trenutne().ukljucen}
-    # cijene goriva i struje, financije i novosti iz baze (aplikacija sadrzaj)
+    context.update(ctx)
+    # cijene goriva i struje, financije, novosti i oglasi iz baze (aplikacija sadrzaj)
     context.update(pocetna.kontekst())
     return render(request, "rango/index.html", context)
+
+
+@require_POST
+def prijava_posao(request):
+    """Prijava za posao iz sekcije Karijera – ista zastita od spama i isti prekidac kao kontakt obrazac."""
+    sidro = "#karijera-en" if request.POST.get("jezik") == "en" else "#karijera"
+    form = PrijavaPosaoForm(request.POST)
+    dopusteno, kljuc, tiho = zastita.provjeri(request)
+    if tiho:
+        return redirect("/?prijava=1" + sidro)
+    if not dopusteno:
+        return _prikazi(request, {"prijava_form": form, "prijava_odbijeno": zastita.PORUKE[kljuc], "prijava_otvori": True})
+    if not form.is_valid():
+        return _prikazi(request, {"prijava_form": form, "prijava_otvori": True})
+    prijava = form.save()
+    zastita.zabiljezi_prihvacen(request)
+    posalji_obavijest_o_prijavi(prijava)
+    PrijavaPosao.obrisi_stare()  # prijave starije od 6 mjeseci (politika privatnosti)
+    return redirect("/?prijava=1" + sidro)
 
 
 def politika_privatnosti(request):

@@ -374,6 +374,7 @@ class Ovlasti(models.Model):
         ("zaposleni_osjetljivo", "Zaposleni – plaće i datumi rođenja", "osjetljivi podaci; samo uz pristup „Zaposleni”"),
         ("financije", "Financije", "prihodi i rashodi po godinama"),
         ("novosti", "Novosti", ""),
+        ("karijera", "Karijera – oglasi i prijave za posao", "čitanje prijava; uređivanje = oglasi i brisanje prijava"),
         ("cijene", "Cijene goriva i struje", "pregled i ručno osvježavanje"),
     ]
 
@@ -387,6 +388,7 @@ class Ovlasti(models.Model):
                                                             default=NEMA)
     financije = models.PositiveSmallIntegerField("financije", choices=RAZINE, default=NEMA)
     novosti = models.PositiveSmallIntegerField("novosti", choices=RAZINE, default=NEMA)
+    karijera = models.PositiveSmallIntegerField("karijera – oglasi i prijave", choices=RAZINE, default=NEMA)
     cijene = models.PositiveSmallIntegerField("cijene goriva i struje", choices=RAZINE, default=NEMA)
     azurirano = models.DateTimeField("ažurirano", auto_now=True)
 
@@ -461,3 +463,65 @@ def opis_ovlasti(korisnik):
             dijelovi.append(naziv.replace("Zaposleni – plaće i datumi rođenja", "plaće")
                             + (" (pregled)" if r == Ovlasti.PREGLED else ""))
     return "Prilagođeno", "prilag", ", ".join(dijelovi) or "bez pristupa"
+
+
+
+class OglasPosao(models.Model):
+    """Otvoreno radno mjesto u sekciji Karijera na pocetnoj stranici."""
+
+    naziv = models.CharField("naziv radnog mjesta", max_length=100)
+    naziv_en = models.CharField("naziv (engleski)", max_length=100, blank=True,
+                                help_text="Nije obavezno – ako ostane prazno, prikazuje se hrvatski naziv.")
+    opis = models.CharField("kratki opis", max_length=300)
+    opis_en = models.CharField("kratki opis (engleski)", max_length=300, blank=True)
+    oznake = models.CharField("oznake", max_length=150, default="Puno radno vrijeme, Teren", blank=True,
+                              help_text="Odvojene zarezom, npr. Puno radno vrijeme, Teren")
+    oznake_en = models.CharField("oznake (engleski)", max_length=150, default="Full time, On site", blank=True)
+    otvoren = models.BooleanField("oglas je otvoren", default=True,
+                                  help_text="Zatvoreni oglas se ne prikazuje na stranici.")
+    redoslijed = models.PositiveSmallIntegerField("redoslijed", default=0)
+    dodano = models.DateTimeField("dodano", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "oglas za posao"
+        verbose_name_plural = "oglasi za posao"
+        ordering = ["redoslijed", "id"]
+
+    def __str__(self):
+        return self.naziv + ("" if self.otvoren else " (zatvoren)")
+
+    def prikaz(self, lang="hr"):
+        en = lang == "en"
+        oznake = (self.oznake_en if en and self.oznake_en else self.oznake) or ""
+        return {"pk": self.pk, "naziv": (self.naziv_en if en and self.naziv_en else self.naziv),
+                "opis": (self.opis_en if en and self.opis_en else self.opis),
+                "oznake": [o.strip() for o in oznake.split(",") if o.strip()]}
+
+
+class PrijavaPosao(models.Model):
+    """Prijava za posao poslana obrascem u sekciji Karijera. Cuva se najdulje 6 mjeseci."""
+
+    CUVANJE_DANA = 183
+    OTVORENA = "Otvorena prijava"
+
+    ime = models.CharField("ime i prezime", max_length=80)
+    telefon = models.CharField("telefon", max_length=40)
+    email = models.EmailField("e-pošta", blank=True)
+    mjesto = models.CharField("radno mjesto", max_length=100)
+    oglas = models.ForeignKey(OglasPosao, on_delete=models.SET_NULL, null=True, blank=True, related_name="prijave",
+                              verbose_name="oglas")
+    poruka = models.TextField("ukratko o sebi", blank=True)
+    zaprimljeno = models.DateTimeField("zaprimljeno", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "prijava za posao"
+        verbose_name_plural = "prijave za posao"
+        ordering = ["-zaprimljeno", "-id"]
+
+    def __str__(self):
+        return f"{self.ime} – {self.mjesto}"
+
+    @classmethod
+    def obrisi_stare(cls, dana=None):
+        granica = timezone.now() - datetime.timedelta(days=dana or cls.CUVANJE_DANA)
+        return cls.objects.filter(zaprimljeno__lt=granica).delete()[0]

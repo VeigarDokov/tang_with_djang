@@ -27,6 +27,9 @@ def dinamicno(b, lang):
     return b
 
 def conv(b,lang):
+    # Karijera: sekcija i skocni obrazac dolaze iz baze (partiali sr_karijera i sr_prijava)
+    a_,z_=_izrezi(b, r'<section id="karijera"', '</section>'); b=a_+'@@KARIJERA@@'+z_
+    k=b.index('<sc-if value="{{ prijavaOpen }}"'); k2=b.index('</sc-if>',k)+len('</sc-if>'); b=b[:k]+'@@PRIJAVA@@'+b[k2:]
     # trazilica iz dizajna se zamjenjuje Django verzijom (ispravni id-jevi po jeziku)
     b=re.sub(r'<div class="sr-search".*?</ul></div>\n?','',b,flags=re.S)
     b=b.replace('/_blob/6e4bbfda8890aebb11af5fbbde92e6da',"{% static 'smart_relay/logo.png' %}")
@@ -35,6 +38,8 @@ def conv(b,lang):
     b=b.replace('/_blob/398d16a56f93b599f42d6fcbe377d674',"{% static 'hmb.png' %}")
     assert '/_blob/' not in b
     b=b.replace('onClick="{{ setHr }}"','data-set-lang="hr"').replace('onClick="{{ setEn }}"','data-set-lang="en"')
+    # nocni nacin: klasu sr-tamno na <html> postavlja skripta (zapamceni izbor), gumb radi preko data-tema-gumb
+    b=b.replace(' {{ temaKlasa }}','').replace('onClick="{{ toggleTema }}"','data-tema-gumb').replace('aria-pressed="{{ temaPritisnut }}"','aria-pressed="false"')
     b=b.replace('<a href="#" style="display: flex; align-items: center; gap: 14px">','<a href="/" style="display: flex; align-items: center; gap: 14px">')
     b=b.replace('© 2026','© {% now "Y" %}')
     b=b.replace('<a href="#" style="color: #A9BC9C">','<a href="/rango/login/" style="color: #A9BC9C">')
@@ -74,6 +79,15 @@ def conv(b,lang):
     b=b.replace('onClick="{{ openShop }}"','data-wt-open').replace('onClick="{{ closeShop }}"','data-wt-close')
     assert '{{' not in b.replace('{{ obrazac_token }}','').replace('{{ odbijeno.hr }}','').replace('{{ odbijeno.en }}','') and '<sc-if' not in b
     b=dinamicno(b,lang)
+    inc_k='{% include "rango/partials/sr_karijera.html" with d=sr.'+lang+' lang="'+lang+'" %}'
+    inc_p='{% include "rango/partials/sr_prijava.html" with d=sr.'+lang+' lang="'+lang+'" %}'
+    assert b.count('@@KARIJERA@@')==1 and b.count('@@PRIJAVA@@')==1
+    b=b.replace('@@KARIJERA@@',inc_k).replace('@@PRIJAVA@@',inc_p)
+    # poveznice na Karijeru samo dok ima otvorenih oglasa
+    uvjet='{% if sr.'+lang+'.oglasi %}'
+    b,n1=re.subn(r'<a [^>]*class="sr-kar-nav"[^>]*>.*?</a>',lambda m:uvjet+m.group(0)+'{% endif %}',b)
+    b,n2=re.subn(r'<a href="#karijera(?:-en)?" style="color: #DCE6D4; text-decoration: underline">[^<]*</a>',lambda m:uvjet+m.group(0)+'{% endif %}',b)
+    assert n1==2 and n2==1, (n1,n2)
     b=trazilica.ubaci(b,lang)
     return b
 tpl='''<!DOCTYPE html>
@@ -85,11 +99,12 @@ tpl='''<!DOCTYPE html>
 <title>Smart Relay d.o.o. – Građenje stambenih i nestambenih zgrada</title>
 <meta name="description" content="Smart Relay d.o.o. iz Sinja: građenje stambenih i nestambenih zgrada i elektroinstalacije za tvrtke i javni sektor (B2B i B2G) u Splitsko-dalmatinskoj i Zagrebačkoj županiji te cijeloj Hrvatskoj.">
 <meta name="theme-color" content="#1F3D12">
+<script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
 <link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
 <!-- IBM Plex Sans je na vlastitom posluzitelju (static/smart_relay/fonts), bez poziva prema Googleu -->
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201c" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201c" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -100,7 +115,7 @@ tpl='''<!DOCTYPE html>
 <div class="sr-lang" data-lang="en" hidden>
 '''+conv(en,'en')+'''
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201c"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201j"></script>
 </body>
 </html>
 '''

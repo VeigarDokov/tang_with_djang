@@ -202,16 +202,20 @@ class TrazilicaTest(OsnovniTest):
             self.assertIn(f'<label for="sr-q-{lang}" class="sr-vh">', html)  # natpis za citace ekrana
         self.assertEqual(html.count('class="sr-search"'), 2)
 
-    def test_polozaj_izmedu_logotipa_i_zatrazite_ponudu(self):
+    def test_polozaj_iza_logotipa_bez_gumba_ponude_u_zaglavlju(self):
         html = self.client.get("/").content.decode()
-        for lang, cta in (("hr", "Zatražite ponudu"), ("en", None)):
+        for lang in ("hr", "en"):
             dio = html[html.index(f'data-lang="{lang}"'):]
             header = dio[dio.index("<header"):dio.index("</header>")]
-            logo = header.index("Smart Relay d.o.o.")
-            traz = header.index('class="sr-search"')
-            gumb = header.index('class="sr-btn sr-cta"')
-            self.assertLess(logo, traz)
-            self.assertLess(traz, gumb)
+            self.assertLess(header.index("Smart Relay d.o.o."), header.index('class="sr-search"'))
+            self.assertNotIn("sr-cta", header)  # "Zatrazite ponudu" je u uvodu, ne u zaglavlju
+
+    def test_izbornik_se_sam_zatvara_pri_skrolanju(self):
+        css = Path(finders.find("smart_relay/css/smart_relay.css")).read_text(encoding="utf-8")
+        js = Path(finders.find("smart_relay/js/smart_relay.js")).read_text(encoding="utf-8")
+        self.assertIn("html body .sr-hdr .sr-mnav nav{position:absolute", css)  # lebdi, ne pomice sadrzaj
+        self.assertIn("Math.abs(window.pageYOffset - y0) > 40", js)
+        self.assertIn("prefers-reduced-motion", js)
 
     def test_css_i_js_trazilice(self):
         css = Path(finders.find("smart_relay/css/smart_relay.css")).read_text(encoding="utf-8")
@@ -333,7 +337,7 @@ class WebTrgovinaTest(OsnovniTest):
         js = Path(finders.find("smart_relay/js/smart_relay.js")).read_text(encoding="utf-8")
         css = Path(finders.find("smart_relay/css/smart_relay.css")).read_text(encoding="utf-8")
         for dio in ("function otvoriWt", "function zatvoriWt", "[data-wt-open]", "[data-wt-close]", "'Escape'", "'Tab'",
-                    ".sr-wt, .sr-kol"):  # trazilica ne pretrazuje skriveni prozor ni traku za kolacice
+                    ".sr-wt, .sr-pp, .sr-kol"):  # trazilica ne pretrazuje skriveni prozor ni traku za kolacice
             self.assertIn(dio, js)
         for dio in (".sr-wt-gradi{", "@keyframes sr-wt-teret", ".sr-wt-oznaka{", "[hidden]{display:none !important}"):
             self.assertIn(dio, css)
@@ -567,7 +571,7 @@ class PolitikaPrivatnostiTest(OsnovniTest):
 
     def test_poveznice_s_pocetne(self):
         h = self.client.get("/").content.decode()
-        self.assertEqual(h.count('href="/politika-privatnosti/"'), 6)  # obrazac, podnozje, traka x HR/EN
+        self.assertEqual(h.count('href="/politika-privatnosti/"'), 8)  # obrazac, prijava za posao, podnozje, traka x HR/EN
         self.assertIn("Podatke iz obrasca koristimo samo za odgovor na vaš upit", h)
         self.assertIn("We use the details from this form only to reply to your enquiry", h)
 

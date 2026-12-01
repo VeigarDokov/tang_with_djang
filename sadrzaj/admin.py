@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import CijenaGoriva, CijenaStruje, Datoteka, FinancijskaGodina, Novost, Ovlasti, Zaposlenik
+from .models import OglasPosao, PrijavaPosao
 
 
 @admin.register(CijenaGoriva)
@@ -69,3 +70,17 @@ class OvlastiAdmin(admin.ModelAdmin):
 admin.site.site_header = "Smart Relay d.o.o. – administracija"
 admin.site.site_title = "Smart Relay admin"
 admin.site.index_title = "Upravljanje sadržajem"
+
+
+
+@admin.register(OglasPosao)
+class OglasPosaoAdmin(admin.ModelAdmin):
+    list_display = ("naziv", "otvoren", "redoslijed", "dodano")
+    list_editable = ("otvoren", "redoslijed")
+
+
+@admin.register(PrijavaPosao)
+class PrijavaPosaoAdmin(admin.ModelAdmin):
+    list_display = ("ime", "telefon", "mjesto", "zaprimljeno")
+    search_fields = ("ime", "telefon", "email", "mjesto", "poruka")
+    readonly_fields = ("zaprimljeno",)

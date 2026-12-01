@@ -1,0 +1,22 @@
+{% extends "sadrzaj/portal_base.html" %}
+{% block naslov %}{% if objekt %}Uredi oglas{% else %}Novi oglas{% endif %}{% endblock %}
+{% block sadrzaj %}
+<p style="margin:0 0 12px"><a href="{% url 'sadrzaj:nadzorna' %}#h-karijera">← Natrag</a></p>
+<h1>{% if objekt %}Uredi oglas{% else %}Novi oglas za posao{% endif %}</h1>
+<p class="pod">Polja označena zvjezdicom su obavezna. Oglas se prikazuje u sekciji Karijera dok je označen kao otvoren.</p>
+<form method="post" class="karta" style="max-width:860px" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="poruka error">{{ e }}</div>{% endfor %}
+<fieldset><legend>Radno mjesto</legend>
+<div class="mreza">{% with f=form.naziv %}{% include "sadrzaj/_polje.html" %}{% endwith %}{% with f=form.redoslijed %}{% include "sadrzaj/_polje.html" %}{% endwith %}</div>
+{% with f=form.opis %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=form.oznake %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+<label class="kvacica">{{ form.otvoren }} {{ form.otvoren.label }}</label>
+</fieldset>
+<details{% if form.naziv_en.value or form.opis_en.errors %} open{% endif %}><summary>Engleska verzija (nije obavezno)</summary>
+{% with f=form.naziv_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=form.opis_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+{% with f=form.oznake_en %}{% include "sadrzaj/_polje.html" %}{% endwith %}
+</details>
+<div class="gumbi"><button class="btn" type="submit">Spremi</button><a class="btn sek" href="{% url 'sadrzaj:nadzorna' %}#h-karijera">Odustani</a></div>
+</form>
+{% endblock %}

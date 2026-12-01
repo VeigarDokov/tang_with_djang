@@ -104,6 +104,29 @@ osvjezi();
 </table></div></details>{% endif %}
 </section>{% endif %}
 
+{% if p.karijera %}<section class="karta" aria-labelledby="h-karijera">
+<div class="karta-glava"><h2 id="h-karijera">Karijera – oglasi i prijave za posao</h2>{% if p.karijera == 2 %}<a class="btn" href="{% url 'sadrzaj:oglas_novi' %}">+ Novi oglas</a>{% endif %}</div>
+<p class="pomoc" style="margin:-6px 0 14px">Otvoreni oglasi prikazuju se u sekciji Karijera na stranici; dok je barem jedan otvoren, u izborniku stoji „Karijera – Zapošljavamo”. Kad nema otvorenih oglasa, sekcija i poveznice se ne prikazuju. Prijave stižu i e-poštom, a starije od 6 mjeseci brišu se same (politika privatnosti).</p>
+<div class="scroll"><table>
+<thead><tr><th>Radno mjesto</th><th>Oznake</th><th>Status</th><th class="br">Prijava</th><th></th></tr></thead>
+<tbody>{% for o in oglasi %}<tr><td><b>{{ o.naziv }}</b>{% if o.naziv_en %}<br><span class="pomoc">{{ o.naziv_en }}</span>{% endif %}</td><td>{{ o.oznake }}</td>
+<td>{% if o.otvoren %}<span class="oznaka">Otvoren</span>{% else %}<span class="oznaka siva">Zatvoren</span>{% endif %}</td><td class="br">{{ o.br_prijava }}</td>
+<td class="br">{% if p.karijera == 2 %}<a class="btn sek mali" href="{% url 'sadrzaj:oglas_uredi' o.pk %}">Uredi</a> <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'oglas' o.pk %}">Obriši</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">Nema oglasa.</td></tr>{% endfor %}</tbody>
+</table></div>
+<h3 style="margin:18px 0 8px;font-size:15px;color:var(--g8)">Prijave ({{ prijave|length }})</h3>
+<div class="scroll"><table>
+<thead><tr><th>Zaprimljeno</th><th>Kandidat</th><th>Radno mjesto</th><th>Ukratko o sebi</th><th></th></tr></thead>
+<tbody>{% for r in prijave %}<tr>
+<td style="white-space:nowrap;vertical-align:top">{{ r.zaprimljeno|date:"j. n. Y. H:i" }}</td>
+<td style="vertical-align:top"><b>{{ r.ime }}</b><br><a href="tel:{{ r.telefon }}">{{ r.telefon }}</a>{% if r.email %}<br><a href="mailto:{{ r.email }}">{{ r.email }}</a>{% endif %}</td>
+<td style="vertical-align:top">{{ r.mjesto }}</td>
+<td style="vertical-align:top;max-width:420px">{% if r.poruka %}<details><summary style="font-weight:600;margin:0">{{ r.poruka|truncatechars:70 }}</summary><p style="white-space:pre-line;margin:6px 0 0">{{ r.poruka }}</p></details>{% else %}–{% endif %}</td>
+<td class="br" style="vertical-align:top"><a class="btn sek mali" href="tel:{{ r.telefon }}">Nazovi</a>{% if p.karijera == 2 %} <a class="btn sek mali" href="{% url 'sadrzaj:obrisi' 'prijava' r.pk %}">Obriši</a>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">Još nema prijava.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>{% endif %}
+
 {% if p.financije %}<section class="karta" aria-labelledby="h-fin">
 <div class="karta-glava"><h2 id="h-fin">Financije</h2>{% if p.financije == 2 %}<a class="btn" href="{% url 'sadrzaj:financije_nova' %}">+ Dodaj godinu</a>{% endif %}</div>
 <p class="pomoc" style="margin:-6px 0 14px">Jednom godišnje, nakon predaje GFI-ja, upišite ukupne prihode i rashode. Dobit, marža, postotci i grafovi računaju se sami.</p>

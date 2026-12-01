@@ -72,3 +72,33 @@ def posalji_upozorenje_o_limitu():
     except Exception:  # noqa: BLE001
         log.exception("Upozorenje o ograničenju obrasca nije poslano")
         return False
+
+
+def posalji_obavijest_o_prijavi(prijava):
+    """Posalji prijavu za posao na adresu tvrtke. Vraca True ako je poslano."""
+    primatelji = getattr(settings, "UPITI_PRIMATELJI", [])
+    if not primatelji or not getattr(settings, "EMAIL_HOST_PASSWORD", ""):
+        log.warning("Prijava za posao %s nije poslana e-poštom (nema primatelja ili lozinke).", prijava.pk)
+        return False
+    zaprimljeno = timezone.localtime(prijava.zaprimljeno)
+    tekst = (
+        f"Prijava za posao sa www.smart-relay.hr\n"
+        f"======================================\n\n"
+        f"Radno mjesto:  {prijava.mjesto}\n"
+        f"Ime i prezime: {prijava.ime}\n"
+        f"Telefon:       {prijava.telefon}\n"
+        f"E-pošta:       {prijava.email or '–'}\n"
+        f"Zaprimljeno:   {zaprimljeno:%d. %m. %Y. u %H:%M}\n\n"
+        f"Ukratko o sebi:\n{prijava.poruka or '–'}\n\n"
+        f"--\n"
+        f"Prijave su i u sučelju za upravljanje: https://www.smart-relay.hr/upravljanje/#h-karijera\n"
+        f"Prijave starije od 6 mjeseci brišu se same (politika privatnosti).\n"
+    )
+    try:
+        EmailMessage(subject=f"Prijava za posao – {prijava.mjesto}", body=tekst, from_email=settings.DEFAULT_FROM_EMAIL,
+                     to=primatelji, reply_to=[prijava.email] if prijava.email else None).send(fail_silently=False)
+        log.info("Prijava za posao %s poslana e-poštom.", prijava.pk)
+        return True
+    except Exception:  # noqa: BLE001
+        log.exception("Prijava za posao %s nije poslana e-poštom", prijava.pk)
+        return False

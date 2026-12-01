@@ -23,3 +23,6 @@ logs/
 
 # arhive (font je vec raspakiran u static/smart_relay/fonts)
 *.zip
+
+# radne datoteke za prijenos i provjere (ne idu na GitHub)
+_prijenos/

@@ -39,11 +39,14 @@ def jezik_gumbi(lang):
             + g.format(k='en', K='EN', p='true' if lang == 'en' else 'false', st=on if lang == 'en' else off) + '</div>')
 
 
+TEMA_GUMB = '<button type="button" class="sr-tema-gumb" data-tema-gumb aria-pressed="false" aria-label="Noćni način" title="Noćni način"><svg class="ik-mjesec" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="ik-sunce" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>'
+
+
 def django(t, lang):
     t = t.replace('/_blob/6e4bbfda8890aebb11af5fbbde92e6da', "{% static 'smart_relay/logo.png' %}")
     assert '/_blob/' not in t
     t = t.replace('<a class="natrag" href="/">',
-                  '<span style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">' + jezik_gumbi(lang)
+                  '<span style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">' + jezik_gumbi(lang) + TEMA_GUMB
                   + '<a class="natrag" href="/">', 1)
     t = t.replace('</a>\n</div></header>', '</a></span>\n</div></header>', 1)
     # gumb i poveznica "Postavke kolacica" otvaraju traku
@@ -69,11 +72,12 @@ tpl = '''<!DOCTYPE html>
 <title>Politika privatnosti – Smart Relay d.o.o.</title>
 <meta name="description" content="Kako Smart Relay d.o.o. prikuplja, koristi i štiti osobne podatke na stranici www.smart-relay.hr: upiti, kolačići, Google Analytics, rokovi čuvanja i vaša prava.">
 <meta name="theme-color" content="#1F3D12">
+<script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
 <link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261130d" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261130d" rel="stylesheet">
-<link href="{% static 'smart_relay/css/politika.css' %}?v=20261130d" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/politika.css' %}?v=20261201j" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -84,7 +88,7 @@ tpl = '''<!DOCTYPE html>
 <div class="sr-lang" data-lang="en" hidden>
 ''' + django(EN, 'en') + '\n' + kol['en'] + '''
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261130d"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201j"></script>
 </body>
 </html>
 '''
