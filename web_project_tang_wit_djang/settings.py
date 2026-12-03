@@ -110,6 +110,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 # add by veigar
                 'django.template.context_processors.media',
+                # podaci za trazilice (canonical, Search Console)
+                'rango.kontekst.seo',
             ],
         },
     },
@@ -237,3 +239,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "test":
     # testovi ne pisu u pravi zapis
     for _l in LOGGING["loggers"].values():
         _l["handlers"] = ["konzola"]
+
+# Trazilice (SEO): glavna adresa stranice i kod za Google Search Console (iz .env, nije obavezan)
+SR_SITE_URL = os.environ.get("SR_SITE_URL", "https://www.smart-relay.hr").rstrip("/")
+GOOGLE_VERIFIKACIJA = os.environ.get("SR_GOOGLE_VERIFIKACIJA", "")

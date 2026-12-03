@@ -7,7 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex">
 <title>{% block naslov %}{% if user.is_staff %}Upravljanje sadržajem{% else %}Korisnički pretinac{% endif %}{% endblock %} – Smart Relay</title>
-<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'smart_relay/ikone/ikona-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'smart_relay/ikone/apple-touch-icon.png' %}">
 <link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261130c" rel="stylesheet">
 <style>
 :root{--g9:#13280B;--g8:#1F3D12;--g6:#3A6F1F;--g3:#B5D69B;--g1:#EEF4E8;--ink:#17191A;--mut:#4A5A42;--line:#DCE6D4;--red:#B3261E}

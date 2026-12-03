@@ -1,5 +1,10 @@
 """Pocetna stranica Smart Relay d.o.o. s kontakt obrascem."""
+import os
+
+from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.cache import cache_page
 from django.views.decorators.http import require_POST
 
 from rango.forms import ContactForm, PrijavaPosaoForm
@@ -65,6 +70,49 @@ def prijava_posao(request):
     return redirect("/?prijava=1" + sidro)
 
 
+def elektroinstalacije(request):
+    """Podstranica Elektroinstalacije: isto zaglavlje, traka s cijenama i podnozje kao pocetna."""
+    return render(request, "rango/elektroinstalacije.html", pocetna.kontekst())
+
+
 def politika_privatnosti(request):
     """Politika privatnosti (hrvatski i engleski, isti prekidac jezika kao na pocetnoj)."""
     return render(request, "rango/politika_privatnosti.html")
+
+
+# Stranice koje trazilice ne trebaju indeksirati (prijava, portal, administracija)
+ZABRANJENO_TRAZILICAMA = ["/admin/", "/prijava/", "/odjava/", "/upravljanje/", "/moje-datoteke/", "/prijava-posao/"]
+# Javne stranice za kartu stranice (sitemap.xml): adresa, ucestalost promjena, prioritet
+JAVNE_STRANICE = [("/", "weekly", "1.0"), ("/elektroinstalacije/", "monthly", "0.9"), ("/politika-privatnosti/", "yearly", "0.3")]
+
+
+@cache_page(60 * 60)
+def robots_txt(request):
+    """Upute trazilicama: sto smiju indeksirati i gdje je karta stranice."""
+    redovi = ["User-agent: *"] + [f"Disallow: {p}" for p in ZABRANJENO_TRAZILICAMA]
+    redovi += ["", f"Sitemap: {settings.SR_SITE_URL}/sitemap.xml", ""]
+    return HttpResponse("\n".join(redovi), content_type="text/plain; charset=utf-8")
+
+
+@cache_page(60 * 60)
+def sitemap_xml(request):
+    """Karta stranice za Google i druge trazilice."""
+    stavke = "".join(
+        f"<url><loc>{settings.SR_SITE_URL}{p}</loc><changefreq>{f}</changefreq><priority>{pr}</priority></url>"
+        for p, f, pr in JAVNE_STRANICE)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + stavke + "</urlset>\n")
+    return HttpResponse(xml, content_type="application/xml; charset=utf-8")
+
+
+@cache_page(60 * 60 * 24)
+def favicon(request):
+    """Ikona stranice na /favicon.ico (Google je prikazuje uz naziv u rezultatima pretrage)."""
+    from django.contrib.staticfiles import finders
+    from django.http import FileResponse, Http404
+    put = finders.find("smart_relay/ikone/favicon.ico")
+    if not put:
+        put = os.path.join(settings.STATIC_ROOT or "", "smart_relay", "ikone", "favicon.ico")
+        if not os.path.exists(put):
+            raise Http404
+    return FileResponse(open(put, "rb"), content_type="image/x-icon")

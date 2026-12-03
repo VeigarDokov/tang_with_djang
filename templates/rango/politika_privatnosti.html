@@ -8,11 +8,14 @@
 <meta name="description" content="Kako Smart Relay d.o.o. prikuplja, koristi i štiti osobne podatke na stranici www.smart-relay.hr: upiti, kolačići, Google Analytics, rokovi čuvanja i vaša prava.">
 <meta name="theme-color" content="#1F3D12">
 <script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
-<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+{% include "rango/partials/sr_seo.html" with seo_naslov="Politika privatnosti – Smart Relay d.o.o." seo_opis="Kako Smart Relay d.o.o. prikuplja, koristi i štiti osobne podatke na stranici www.smart-relay.hr." %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'smart_relay/ikone/ikona-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'smart_relay/ikone/apple-touch-icon.png' %}">
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">
-<link href="{% static 'smart_relay/css/politika.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261203a" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261203a" rel="stylesheet">
+<link href="{% static 'smart_relay/css/politika.css' %}?v=20261203a" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -53,7 +56,7 @@
 <b style="color: #1F3D12">Smart Relay d.o.o.</b><br>
 Luka 3, 21230 Sinj, Hrvatska<br>
 OIB: 97018954107 · MBS: 060473353, Trgovački sud u Splitu<br>
-E-pošta za pitanja o osobnim podacima: <a href="mailto:info@smart-relay.hr">info@smart-relay.hr</a>
+E-pošta za pitanja o osobnim podacima: <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>
 </div>
 <p>Službenika za zaštitu podataka nismo dužni imenovati. Sva pitanja i zahtjeve u vezi s osobnim podacima pošaljite na gornju adresu e-pošte.</p>
 
@@ -143,7 +146,7 @@ E-pošta za pitanja o osobnim podacima: <a href="mailto:info@smart-relay.hr">inf
 <div class="pravo"><b>Prenosivosti</b>dobiti podatke koje ste nam dali u strojno čitljivom obliku</div>
 <div class="pravo"><b>Povlačenja pristanka</b>u bilo kojem trenutku, putem „Postavke kolačića”</div>
 </div>
-<p>Zahtjev pošaljite na <a href="mailto:info@smart-relay.hr">info@smart-relay.hr</a>. Odgovorit ćemo najkasnije u roku od mjesec dana. Ako smatrate da vaše podatke obrađujemo protivno propisima, možete podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP), Selska cesta 136, 10000 Zagreb, <a href="https://azop.hr">azop.hr</a>.</p>
+<p>Zahtjev pošaljite na <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>. Odgovorit ćemo najkasnije u roku od mjesec dana. Ako smatrate da vaše podatke obrađujemo protivno propisima, možete podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP), Selska cesta 136, 10000 Zagreb, <a href="https://azop.hr">azop.hr</a>.</p>
 
 <h2 id="izmjene">8. Izmjene politike</h2>
 <p>Ovu politiku privatnosti povremeno usklađujemo s promjenama na stranici i propisima. Važeća verzija uvijek je objavljena na ovoj adresi, s datumom od kojega vrijedi.</p>
@@ -204,7 +207,7 @@ E-pošta za pitanja o osobnim podacima: <a href="mailto:info@smart-relay.hr">inf
 <b style="color: #1F3D12">Smart Relay d.o.o.</b><br>
 Luka 3, 21230 Sinj, Croatia<br>
 OIB (tax ID): 97018954107 · MBS: 060473353, Commercial Court in Split<br>
-Email for personal data questions: <a href="mailto:info@smart-relay.hr">info@smart-relay.hr</a>
+Email for personal data questions: <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>
 </div>
 <p>We are not required to appoint a data protection officer. Please send any questions or requests about personal data to the email address above.</p>
 
@@ -294,7 +297,7 @@ Email for personal data questions: <a href="mailto:info@smart-relay.hr">info@sma
 <div class="pravo"><b>Portability</b>to receive the data you gave us in a machine-readable format</div>
 <div class="pravo"><b>Withdrawing consent</b>at any time, via “Cookie settings”</div>
 </div>
-<p>Send your request to <a href="mailto:info@smart-relay.hr">info@smart-relay.hr</a>. We will reply within one month at the latest. If you believe we process your data unlawfully, you can lodge a complaint with the Croatian Personal Data Protection Agency (AZOP), Selska cesta 136, 10000 Zagreb, <a href="https://azop.hr">azop.hr</a>.</p>
+<p>Send your request to <a href="mailto:office@smart-relay.hr">office@smart-relay.hr</a>. We will reply within one month at the latest. If you believe we process your data unlawfully, you can lodge a complaint with the Croatian Personal Data Protection Agency (AZOP), Selska cesta 136, 10000 Zagreb, <a href="https://azop.hr">azop.hr</a>.</p>
 
 <h2 id="izmjene-en">8. Changes to this policy</h2>
 <p>We update this privacy policy from time to time to reflect changes to the site and to regulations. The current version is always published at this address, together with the date from which it applies.</p>
@@ -320,6 +323,6 @@ Email for personal data questions: <a href="mailto:info@smart-relay.hr">info@sma
 </div>
 </div>
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201j"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261203a"></script>
 </body>
 </html>

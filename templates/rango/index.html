@@ -4,15 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Smart Relay d.o.o. – Građenje stambenih i nestambenih zgrada</title>
-<meta name="description" content="Smart Relay d.o.o. iz Sinja: građenje stambenih i nestambenih zgrada i elektroinstalacije za tvrtke i javni sektor (B2B i B2G) u Splitsko-dalmatinskoj i Zagrebačkoj županiji te cijeloj Hrvatskoj.">
+<title>Smart Relay – građenje zgrada i elektroinstalacije, Sinj</title>
+<meta name="description" content="Smart Relay d.o.o. iz Sinja: elektroinstalacije jake i slabe struje, razvodni ormari, rasvjeta, KNX, solarne elektrane i videonadzor te građenje stambenih i nestambenih zgrada za tvrtke i javni sektor diljem Hrvatske.">
 <meta name="theme-color" content="#1F3D12">
 <script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
-<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+{% include "rango/partials/sr_seo.html" with seo_naslov="Smart Relay – građenje zgrada i elektroinstalacije, Sinj" seo_opis="Elektroinstalacije jake i slabe struje, razvodni ormari, rasvjeta, KNX, solarne elektrane i videonadzor te građenje zgrada za tvrtke i javni sektor diljem Hrvatske." seo_tvrtka=True %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'smart_relay/ikone/ikona-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'smart_relay/ikone/apple-touch-icon.png' %}">
 <!-- IBM Plex Sans je na vlastitom posluzitelju (static/smart_relay/fonts), bez poziva prema Googleu -->
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261203a" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261203a" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -28,7 +31,7 @@
 <div class="sr-top" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; justify-content: space-between">
 <div class="sr-top-side" style="display: flex; flex-wrap: wrap; gap: 8px 24px; flex: 1 1 0">
 <span>Luka 3, 21230 Sinj</span>
-<a href="mailto:info@smart-relay.hr" style="color: #ffffff">info@smart-relay.hr</a>
+<a href="mailto:office@smart-relay.hr" style="color: #ffffff">office@smart-relay.hr</a>
 </div>
 <div class="sr-top-right" style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px">
 <div class="sr-top-side" style="text-align: right; line-height: 1.35"><div>pon. – pet. 8.00 – 16.00</div><div>državnim praznicima ne radimo</div></div>
@@ -199,6 +202,7 @@
 <span style="display: inline-block; background: #B5D69B; color: #13280B; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Naša najtraženija usluga</span>
 <h2 class="sr-h2" style="margin: 0 0 18px; font-size: 28px; line-height: 1.05; font-weight: 800; text-wrap: balance"><span class="sr-mini sr-mini-elektro" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="munja" fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Elektroinstalacije</h2>
 <p style="margin: 0; max-width: 560px; color: #E4EEDC">Pružamo visokostručne usluge u području elektroinstalacija jake i slabe struje, uz dosljedno poštivanje tehničkih standarda, ugovornih obveza i najviših kriterija kvalitete. Uz vlastiti tim brzo angažiramo dodatni stručni kadar putem mreže partnerskih tvrtki, pa učinkovito vodimo i najopsežnije projekte.</p>
+<a href="/elektroinstalacije/" class="sr-lime sr-el-vise" style="display: inline-flex; align-items: center; margin-top: 28px; background: #B5D69B; color: #13280B; padding: 16px 28px; border-radius: 6px; font-weight: 800">Saznajte više →</a>
 </div>
 <ul style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); grid-auto-rows: 1fr; gap: 12px">
 <li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Jaka i slaba struja</li>
@@ -335,7 +339,7 @@
 <h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-avion" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="av"><path d="M3 11.5 21 4l-6 17-3.5-7.5z"/><path d="M11.5 13.5 21 4"/></g></svg></span>Kontakt</h2>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div><div style="font-size: 13px; color: #4A5A42">Adresa</div><div style="font-weight: 700; color: #17191A">Luka 3, 21230 Sinj, Hrvatska</div></div>
-<div><div style="font-size: 13px; color: #4A5A42">E-pošta</div><a href="mailto:info@smart-relay.hr" style="font-weight: 700">info@smart-relay.hr</a></div>
+<div><div style="font-size: 13px; color: #4A5A42">E-pošta</div><a href="mailto:office@smart-relay.hr" style="font-weight: 700">office@smart-relay.hr</a></div>
 <div><div style="font-size: 13px; color: #4A5A42">Radno vrijeme</div><div style="font-weight: 700; color: #17191A">Ponedjeljak – petak, 8.00 – 16.00</div><div style="font-size: 13px; color: #4A5A42">Državnim praznicima ne radimo</div></div>
 <a href="https://www.google.com/maps/place/Luka+3,+21230,+Sinj" style="font-weight: 700">Otvorite lokaciju na karti →</a>
 </div>
@@ -375,7 +379,7 @@
 <div>
 <div style="font-weight: 800; font-size: 15px; color: #ffffff; margin-bottom: 8px">Smart Relay d.o.o.</div>
 <div>Luka 3, 21230 Sinj, Hrvatska</div>
-<div>info@smart-relay.hr</div>
+<div>office@smart-relay.hr</div>
 <div>pon. – pet. 8.00 – 16.00</div>
 <div>državnim praznicima ne radimo</div>
 </div>
@@ -482,7 +486,7 @@
 <div class="sr-top" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; justify-content: space-between">
 <div class="sr-top-side" style="display: flex; flex-wrap: wrap; gap: 8px 24px; flex: 1 1 0">
 <span>Luka 3, 21230 Sinj, Croatia</span>
-<a href="mailto:info@smart-relay.hr" style="color: #ffffff">info@smart-relay.hr</a>
+<a href="mailto:office@smart-relay.hr" style="color: #ffffff">office@smart-relay.hr</a>
 </div>
 <div class="sr-top-right" style="flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px">
 <div class="sr-top-side" style="text-align: right; line-height: 1.35"><div>Mon – Fri 8:00 – 16:00</div><div>closed on public holidays</div></div>
@@ -653,6 +657,7 @@
 <span style="display: inline-block; background: #B5D69B; color: #13280B; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 6px 14px; margin-bottom: 18px">Our most requested service</span>
 <h2 class="sr-h2" style="margin: 0 0 18px; font-size: 28px; line-height: 1.05; font-weight: 800; text-wrap: balance"><span class="sr-mini sr-mini-elektro" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="munja" fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Electrical installations</h2>
 <p style="margin: 0; max-width: 560px; color: #E4EEDC">We provide highly specialised power and low-voltage electrical installation services, consistently meeting technical standards, contractual obligations and the highest quality criteria. Alongside our own team, we can quickly bring in additional specialists through our network of partner companies, so we run even the largest projects efficiently.</p>
+<a href="/elektroinstalacije/" class="sr-lime sr-el-vise" style="display: inline-flex; align-items: center; margin-top: 28px; background: #B5D69B; color: #13280B; padding: 16px 28px; border-radius: 6px; font-weight: 800">Learn more →</a>
 </div>
 <ul style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); grid-auto-rows: 1fr; gap: 12px">
 <li style="background: #1F3D12; border-radius: 8px; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; min-height: 52px">Power and low-voltage systems</li>
@@ -789,7 +794,7 @@
 <h2 class="sr-h2" style="margin: 0 0 24px; font-size: 28px; line-height: 1.05; font-weight: 800; color: #1F3D12"><span class="sr-mini sr-mini-avion" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="av"><path d="M3 11.5 21 4l-6 17-3.5-7.5z"/><path d="M11.5 13.5 21 4"/></g></svg></span>Contact</h2>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div><div style="font-size: 13px; color: #4A5A42">Address</div><div style="font-weight: 700; color: #17191A">Luka 3, 21230 Sinj, Croatia</div></div>
-<div><div style="font-size: 13px; color: #4A5A42">E-mail</div><a href="mailto:info@smart-relay.hr" style="font-weight: 700">info@smart-relay.hr</a></div>
+<div><div style="font-size: 13px; color: #4A5A42">E-mail</div><a href="mailto:office@smart-relay.hr" style="font-weight: 700">office@smart-relay.hr</a></div>
 <div><div style="font-size: 13px; color: #4A5A42">Working hours</div><div style="font-weight: 700; color: #17191A">Monday – Friday, 8:00 – 16:00</div><div style="font-size: 13px; color: #4A5A42">Closed on public holidays</div></div>
 <a href="https://www.google.com/maps/place/Luka+3,+21230,+Sinj" style="font-weight: 700">Open location in maps →</a>
 </div>
@@ -829,7 +834,7 @@
 <div>
 <div style="font-weight: 800; font-size: 15px; color: #ffffff; margin-bottom: 8px">Smart Relay d.o.o.</div>
 <div>Luka 3, 21230 Sinj, Croatia</div>
-<div>info@smart-relay.hr</div>
+<div>office@smart-relay.hr</div>
 <div>Mon – Fri 8:00 – 16:00</div>
 <div>closed on public holidays</div>
 </div>
@@ -925,6 +930,6 @@
 </div>
 </div>
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201j"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261203a"></script>
 </body>
 </html>

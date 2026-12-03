@@ -32,7 +32,7 @@ class PocetnaTest(OsnovniTest):
         self.assertTemplateUsed(r, "rango/index.html")
         for tekst in ('data-lang="hr"', 'data-lang="en"', "Zatražite ponudu", "Novosti", "News",
                       'id="kontakt"', 'id="kontakt-en"', 'href="/prijava/"', "smart_relay.js", "smart_relay.css",
-                      "G-T6SLF6GEFX", "info@smart-relay.hr", "Luka 3"):
+                      "G-T6SLF6GEFX", "office@smart-relay.hr", "Luka 3"):
             self.assertContains(r, tekst)
 
     def test_nema_broja_mobitela_ni_partnera(self):
@@ -554,7 +554,7 @@ class PolitikaPrivatnostiTest(OsnovniTest):
         self.assertEqual(r.status_code, 200)
         h = r.content.decode()
         for t in ("<h1>Politika privatnosti</h1>", "<h1>Privacy Policy</h1>", "Smart Relay d.o.o.", "97018954107",
-                  "info@smart-relay.hr", "Agenciji za zaštitu osobnih podataka", "najdulje 2 godine",
+                  "office@smart-relay.hr", "Agenciji za zaštitu osobnih podataka", "najdulje 2 godine",
                   "PythonAnywhere LLP", "Okviru za privatnost podataka EU–SAD", "csrftoken", "_ga"):
             self.assertIn(t, h, t)
         # jezik: obje verzije, engleska skrivena dok se ne odabere; id-jevi se ne ponavljaju

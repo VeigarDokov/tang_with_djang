@@ -73,7 +73,10 @@ tpl = '''<!DOCTYPE html>
 <meta name="description" content="Kako Smart Relay d.o.o. prikuplja, koristi i štiti osobne podatke na stranici www.smart-relay.hr: upiti, kolačići, Google Analytics, rokovi čuvanja i vaša prava.">
 <meta name="theme-color" content="#1F3D12">
 <script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
-<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+{% include "rango/partials/sr_seo.html" with seo_naslov="Politika privatnosti – Smart Relay d.o.o." seo_opis="Kako Smart Relay d.o.o. prikuplja, koristi i štiti osobne podatke na stranici www.smart-relay.hr." %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'smart_relay/ikone/ikona-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'smart_relay/ikone/apple-touch-icon.png' %}">
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
 <link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">

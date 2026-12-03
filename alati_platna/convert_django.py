@@ -44,6 +44,9 @@ def conv(b,lang):
     b=b.replace('© 2026','© {% now "Y" %}')
     b=b.replace('<a href="#" style="color: #A9BC9C">','<a href="/rango/login/" style="color: #A9BC9C">')
     b=b.replace('<a href="#" class="sr-login"','<a href="/prijava/" class="sr-login"')
+    # podstranica Elektroinstalacije (gumb Saznajte vise u sekciji)
+    b=b.replace('href="Elektroinstalacije.dc.html"','href="/elektroinstalacije/"')
+    assert '.dc.html' not in b
     if lang=='en':
         b=b.replace('<div style="font-family: \'IBM Plex Sans\', system-ui, sans-serif; color: #2A2E2B; font-size: 15px','<div lang="en" style="font-family: \'IBM Plex Sans\', system-ui, sans-serif; color: #2A2E2B; font-size: 15px',1)
         b=re.sub(r'id="([\w-]+)"',lambda m:f'id="{m.group(1)}-en"',b)
@@ -96,15 +99,18 @@ tpl='''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Smart Relay d.o.o. – Građenje stambenih i nestambenih zgrada</title>
-<meta name="description" content="Smart Relay d.o.o. iz Sinja: građenje stambenih i nestambenih zgrada i elektroinstalacije za tvrtke i javni sektor (B2B i B2G) u Splitsko-dalmatinskoj i Zagrebačkoj županiji te cijeloj Hrvatskoj.">
+<title>Smart Relay – građenje zgrada i elektroinstalacije, Sinj</title>
+<meta name="description" content="Smart Relay d.o.o. iz Sinja: elektroinstalacije jake i slabe struje, razvodni ormari, rasvjeta, KNX, solarne elektrane i videonadzor te građenje stambenih i nestambenih zgrada za tvrtke i javni sektor diljem Hrvatske.">
 <meta name="theme-color" content="#1F3D12">
 <script>try{if(localStorage.getItem('sr-tema')==='tamna'){document.documentElement.classList.add('sr-tamno')}}catch(e){}</script>
-<link rel="icon" type="image/png" href="{% static 'smart_relay/logo.png' %}">
+{% include "rango/partials/sr_seo.html" with seo_naslov="Smart Relay – građenje zgrada i elektroinstalacije, Sinj" seo_opis="Elektroinstalacije jake i slabe struje, razvodni ormari, rasvjeta, KNX, solarne elektrane i videonadzor te građenje zgrada za tvrtke i javni sektor diljem Hrvatske." seo_tvrtka=True %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'smart_relay/ikone/ikona-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'smart_relay/ikone/apple-touch-icon.png' %}">
 <!-- IBM Plex Sans je na vlastitom posluzitelju (static/smart_relay/fonts), bez poziva prema Googleu -->
 <link rel="preload" href="{% static 'smart_relay/fonts/ibm-plex-sans-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261201j" rel="stylesheet">
-<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261201j" rel="stylesheet">
+<link href="{% static 'smart_relay/css/fontovi.css' %}?v=20261203a" rel="stylesheet">
+<link href="{% static 'smart_relay/css/smart_relay.css' %}?v=20261203a" rel="stylesheet">
 <!-- Google Analytics: ucitava ga smart_relay.js tek nakon pristanka na kolacice -->
 <meta name="sr-ga" content="G-T6SLF6GEFX">
 </head>
@@ -115,7 +121,7 @@ tpl='''<!DOCTYPE html>
 <div class="sr-lang" data-lang="en" hidden>
 '''+conv(en,'en')+'''
 </div>
-<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261201j"></script>
+<script src="{% static 'smart_relay/js/smart_relay.js' %}?v=20261203a"></script>
 </body>
 </html>
 '''

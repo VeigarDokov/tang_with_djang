@@ -1,0 +1,56 @@
+{% load static %}<link rel="canonical" href="{{ SR_SITE_URL }}{{ request.path }}">
+{% if GOOGLE_VERIFIKACIJA %}<meta name="google-site-verification" content="{{ GOOGLE_VERIFIKACIJA }}">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Relay d.o.o.">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="{{ SR_SITE_URL }}{{ request.path }}">
+<meta property="og:title" content="{{ seo_naslov }}">
+<meta property="og:description" content="{{ seo_opis }}">
+<meta property="og:image" content="{{ SR_SITE_URL }}{% static 'smart_relay/logo.png' %}">
+{% if seo_tvrtka %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["GeneralContractor", "Electrician"],
+  "@id": "{{ SR_SITE_URL }}/#tvrtka",
+  "name": "Smart Relay d.o.o.",
+  "url": "{{ SR_SITE_URL }}/",
+  "logo": "{{ SR_SITE_URL }}{% static 'smart_relay/logo.png' %}",
+  "image": "{{ SR_SITE_URL }}{% static 'smart_relay/logo.png' %}",
+  "email": "office@smart-relay.hr",
+  "description": "Elektroinstalacije jake i slabe struje i građenje stambenih i nestambenih zgrada za tvrtke i javni sektor.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Luka 3",
+    "postalCode": "21230",
+    "addressLocality": "Sinj",
+    "addressRegion": "Splitsko-dalmatinska županija",
+    "addressCountry": "HR"
+  },
+  "areaServed": {"@type": "Country", "name": "Hrvatska"},
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "16:00"
+  }],
+  "knowsAbout": ["Elektroinstalacije", "Elektroinstalacije jake i slabe struje", "Razvodni ormari", "Rasvjeta", "Uzemljenje", "Industrijske instalacije", "Ispitivanja i mjerenja elektroinstalacija", "Održavanje elektroinstalacija", "KNX pametne instalacije", "Solarne elektrane", "Videonadzor i alarmi", "Klimatizacija", "Građenje stambenih i nestambenih zgrada"]
+}
+</script>
+{% endif %}
+{% if seo_usluga %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Elektroinstalacije",
+  "name": "Elektroinstalacije za srednje i velike projekte",
+  "url": "{{ SR_SITE_URL }}/elektroinstalacije/",
+  "provider": {"@type": ["GeneralContractor", "Electrician"], "@id": "{{ SR_SITE_URL }}/#tvrtka", "name": "Smart Relay d.o.o.", "url": "{{ SR_SITE_URL }}/"},
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Splitsko-dalmatinska županija"},
+    {"@type": "AdministrativeArea", "name": "Zagrebačka županija"},
+    {"@type": "Country", "name": "Hrvatska"}
+  ]
+}
+</script>
+{% endif %}
