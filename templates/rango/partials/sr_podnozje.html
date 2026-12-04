@@ -1,0 +1,38 @@
+{# Podnozje s podacima o tvrtki – isto na svim stranicama. sr_pocetna: na pocetnoj (bez poveznice "Pocetna"); sr_portal: u portalu (bez postavki kolacica) #}
+<footer style="background: #13280B; color: #A9BC9C; font-size: 13px; padding: 56px max(5vw, 16px) 32px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #2C4A1D">
+<div>
+<div style="font-weight: 800; font-size: 15px; color: #ffffff; margin-bottom: 8px">Smart Relay d.o.o.</div>
+<div>Luka 3, 21230 Sinj, Hrvatska</div>
+<div>office@smart-relay.hr</div>
+<div>pon. – pet. 8.00 – 16.00</div>
+<div>državnim praznicima ne radimo</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Podaci o tvrtki</div>
+<div>OIB: 97018954107</div>
+<div>PDV ID: HR97018954107</div>
+<div>MBS: 060473353, Trgovački sud u Splitu</div>
+<div>MB: 05866944</div>
+<div>Djelatnost: 41.00 Građenje stambenih i nestambenih zgrada</div>
+<div>Temeljni kapital: 2.500,00 € – uplaćen u cijelosti</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Banka</div>
+<div>OTP banka d.d.</div>
+<div>IBAN: HR9124070001100772651</div>
+<div>SWIFT: OTPVHR2X</div>
+</div>
+<div>
+<div style="font-weight: 700; color: #ffffff; margin-bottom: 8px">Uprava</div>
+<div>Stipe Labrović</div>
+<div>Ante Šušnjara</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 24px">
+<span>© {% now "Y" %} Smart Relay d.o.o. Sva prava pridržana.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 24px">{% if not sr_pocetna %}<a href="/" style="color: #DCE6D4; text-decoration: underline">Početna stranica</a>{% endif %}{% if sr.hr.oglasi %}<a href="/#karijera" style="color: #DCE6D4; text-decoration: underline">Karijera</a>{% endif %}<a href="/politika-privatnosti/" style="color: #DCE6D4; text-decoration: underline">Politika privatnosti</a>{% if not sr_portal %}<button type="button" class="sr-kol-postavke" data-kol-open style="background: none; border: 0; padding: 0; font: inherit; color: #DCE6D4; text-decoration: underline; cursor: pointer">Postavke kolačića</button>{% endif %}</span>
+</div>
+</div>
+</footer>

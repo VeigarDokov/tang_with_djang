@@ -4,6 +4,48 @@
 <h1>Upravljanje sadržajem</h1>
 <p class="pod">Sve promjene odmah se vide na početnoj stranici, na pokretnoj traci i u engleskoj verziji.{% if not p.admin %} Vidite samo dijelove za koje imate ovlasti.{% endif %}</p>
 
+{% if posjeti %}{% with s=posjeti %}<section class="karta ps" id="posjeti" aria-labelledby="h-posjeti">
+<div class="karta-glava">
+<h2 id="h-posjeti">Posjeti stranice {% if p.admin %}<span class="oznaka" style="margin-left:6px">admin i korisnici s ovlašću</span>{% elif p.posjeti == 1 %}<span class="oznaka" style="margin-left:6px">samo pregled</span>{% endif %}</h2>
+<div class="ps-razdoblje" role="group" aria-label="Razdoblje">{% for r in s.razdoblja %}<a href="?posjeti={{ r.kljuc }}#posjeti" aria-pressed="{% if r.aktivno %}true{% else %}false{% endif %}"{% if r.aktivno %} aria-current="true"{% endif %}>{{ r.naziv }}</a>{% endfor %}</div>
+</div>
+<div class="kpi">
+<div><b>{{ s.posjetitelji }}</b><span>posjetitelja</span></div>
+<div><b>{{ s.pregledi }}</b><span>pregleda stranica</span></div>
+<div><b>{{ s.dnevno }}</b><span>prosječno dnevno</span></div>
+<div><b>{{ s.trazilice }}</b><span>došlo s tražilica</span></div>
+</div>
+<h3 class="ps-h3">{{ s.graf }}</h3>
+<div class="ps-graf">{% for c in s.stupci %}<div class="ps-stup" style="height:{{ c.visina }}%" data-opis="{{ c.opis }}"{% if c.rub %} data-rub="{{ c.rub }}"{% endif %}{% if c.nova %} data-nova{% endif %} tabindex="0" aria-label="{{ c.opis }}"></div>{% endfor %}</div>
+{% if s.oznake %}<div class="ps-oznake">{% for c in s.stupci %}<span{% if c.nova %} data-nova{% endif %}>{{ c.oznaka }}</span>{% endfor %}</div>{% endif %}
+<div class="ps-osi"><span>{{ s.od }}</span><span>{{ s.do }}</span></div>
+{% if not s.posjetitelji %}<p class="pomoc" style="margin:0 0 14px">Za ovo razdoblje još nema posjeta.</p>{% endif %}
+<div class="ps-mreza">
+<div><h3 class="ps-h3">Najposjećenije stranice</h3>
+<table><thead><tr><th>Stranica</th><th class="br">Pregledi</th></tr></thead><tbody>{% for x in s.stranice %}<tr><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table></div>
+<div><h3 class="ps-h3">Odakle su došli</h3>
+<p class="pomoc" style="margin:-4px 0 6px">Tražilice, društvene mreže i stranice s poveznicom na vas – popis se puni sam.</p>
+<table><thead><tr><th>Izvor</th><th class="br">Posjetitelji</th></tr></thead><tbody>{% for x in s.izvori %}<tr><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table></div>
+<div><h3 class="ps-h3">Uređaj i preglednik</h3>
+<table><thead><tr><th>Uređaj</th><th class="br">Posjetitelji</th></tr></thead><tbody>{% for x in s.uredaji %}<tr><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table>
+<table style="margin-top:12px"><thead><tr><th>Preglednik</th><th class="br">Posjetitelji</th></tr></thead><tbody>{% for x in s.preglednici %}<tr><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table></div>
+<div data-ps-geo>
+<div class="ps-geo-glava"><h3 class="ps-h3" style="margin:0" data-ps-naslov>Mjesta</h3>
+<div class="ps-razdoblje ps-mali" role="group" aria-label="Mjesta ili države"><button type="button" aria-pressed="true" data-ps-prikaz="mjesta">Mjesta</button><button type="button" aria-pressed="false" data-ps-prikaz="drzave">Države</button></div></div>
+<table data-ps-lista="mjesta"><thead><tr><th>Mjesto</th><th class="br">Posjetitelji</th></tr></thead><tbody>{% for x in s.mjesta %}<tr{% if forloop.counter > 5 %} class="ps-visak"{% endif %}><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table>
+<table data-ps-lista="drzave" hidden><thead><tr><th>Država</th><th class="br">Posjetitelji</th></tr></thead><tbody>{% for x in s.drzave %}<tr{% if forloop.counter > 5 %} class="ps-visak"{% endif %}><td>{{ x.naziv }}<div class="ps-traka"><i style="width:{{ x.posto }}%"></i></div></td><td class="br">{{ x.broj }}</td></tr>{% empty %}<tr><td colspan="2">–</td></tr>{% endfor %}</tbody></table>
+<button type="button" class="btn sek mali" style="margin-top:10px" data-ps-sve hidden>Prikaži sva mjesta</button>
+</div>
+</div>
+<p class="pomoc" style="margin:16px 0 0">Brojanje počinje {{ s.pocetak }}. Ne broje se: admin i prijavljeni korisnici portala (i nakon odjave na istom pregledniku), uređaji označeni tajnom poveznicom, roboti i podatkovni centri. IP adrese se ne spremaju, čuvaju se samo zbirni podaci po danu (stranica, mjesto, izvor, uređaj i preglednik).</p>
+{% if p.posjeti == 2 %}<div class="ps-interno">
+<div><b>✓ Ovaj preglednik je označen kao interni – vaši posjeti se ne broje.</b>
+<span class="pomoc">Za uređaje bez računa u portalu (npr. mobitel kolege) otvorite ovu poveznicu jednom na tom uređaju:</span>
+<code data-ps-poveznica>{{ s.poveznica }}</code></div>
+<button type="button" class="btn sek mali" data-ps-kopiraj>Kopiraj poveznicu</button>
+</div>{% endif %}
+</section>{% endwith %}{% endif %}
+
 {% if p.upiti %}<section class="karta" aria-labelledby="h-upiti">
 <div class="karta-glava"><h2 id="h-upiti">Upiti s web stranice</h2>{% if upiti %}<span class="pomoc">{{ upiti|length }} upit{{ upiti|length|pluralize:"a,a" }}</span>{% endif %}</div>
 {% if obrazac %}<div class="obrazac-stanje{% if not obrazac.ukljucen %} iskljucen{% endif %}">
@@ -165,4 +207,11 @@ osvjezi();
 {% if struja %}<tr><td>Električna energija (HEP, poduzetništvo)</td><td class="br">{{ struja.jedinstvena_tarifa|floatformat:4 }} €/kWh</td><td class="br">VT {{ struja.visa_tarifa|floatformat:4 }} · NT {{ struja.niza_tarifa|floatformat:4 }}</td><td class="br">vrijedi {{ struja.vrijedi_od|date:"j. n. Y." }} – {{ struja.vrijedi_do|date:"j. n. Y." }}</td></tr>{% endif %}
 </tbody></table></div>
 </section>{% endif %}
+<script>
+(function(){var g=document.querySelector("[data-ps-geo]");if(!g)return;var sve=g.querySelector("[data-ps-sve]"),nasl=g.querySelector("[data-ps-naslov]"),prikaz="mjesta",otvoreno=false;
+function osvjezi(){g.querySelectorAll("[data-ps-lista]").forEach(function(t){var moj=t.getAttribute("data-ps-lista")===prikaz;t.hidden=!moj;t.classList.toggle("ps-skraceno",!otvoreno);if(moj){var n=t.querySelectorAll(".ps-visak").length;sve.hidden=!n;sve.textContent=otvoreno?"Prikaži manje":(prikaz==="mjesta"?"Prikaži sva mjesta":"Prikaži sve države")}});
+g.querySelectorAll("[data-ps-prikaz]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ps-prikaz")===prikaz?"true":"false")});nasl.textContent=prikaz==="mjesta"?"Mjesta":"Države"}
+g.addEventListener("click",function(e){var b=e.target.closest("[data-ps-prikaz]");if(b){prikaz=b.getAttribute("data-ps-prikaz");otvoreno=false;osvjezi()}if(e.target.closest("[data-ps-sve]")){otvoreno=!otvoreno;osvjezi()}});osvjezi();
+var k=document.querySelector("[data-ps-kopiraj]");if(k)k.addEventListener("click",function(){var t=document.querySelector("[data-ps-poveznica]").textContent;function ok(){k.textContent="Kopirano ✓"}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}else{var r=document.createRange();r.selectNodeContents(document.querySelector("[data-ps-poveznica]"));getSelection().removeAllRanges();getSelection().addRange(r);ok()}});})();
+</script>
 {% endblock %}

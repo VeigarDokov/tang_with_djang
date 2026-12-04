@@ -91,6 +91,8 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    # brojanje posjeta javnih stranica (sadrzaj/posjeti.py)
+    'sadrzaj.posjeti.BrojacPosjeta',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -112,6 +114,8 @@ TEMPLATES = [
                 'django.template.context_processors.media',
                 # podaci za trazilice (canonical, Search Console)
                 'rango.kontekst.seo',
+                'sadrzaj.kontekst.alatna_traka',
+                'sadrzaj.kontekst.prijavljeni',
             ],
         },
     },
@@ -243,3 +247,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "test":
 # Trazilice (SEO): glavna adresa stranice i kod za Google Search Console (iz .env, nije obavezan)
 SR_SITE_URL = os.environ.get("SR_SITE_URL", "https://www.smart-relay.hr").rstrip("/")
 GOOGLE_VERIFIKACIJA = os.environ.get("SR_GOOGLE_VERIFIKACIJA", "")
+
+# Brojac posjeta: lokalna baza lokacija DB-IP Lite (osvjezava je naredba osvjezi_geo)
+SR_GEO_DIR = os.environ.get("SR_GEO_DIR", os.path.expanduser("~/geo"))
+# Samo za lokalno testiranje (uz SR_DEBUG=1): prikaz statistike posjeta kao da je danas zadani dan
+SR_POSJETI_DANAS = os.environ.get("SR_POSJETI_DANAS", "")

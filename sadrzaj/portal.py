@@ -20,6 +20,8 @@ from .forms import (DatotekaForm, FinancijskaGodinaForm, NovaLozinkaForm, NoviKo
 from django.utils import timezone
 
 from rango import zastita
+
+from . import posjeti
 from rango.models import ContactMessage, PostavkeObrasca
 
 from .models import (CijenaGoriva, CijenaStruje, Datoteka, FinancijskaGodina, Novost, OglasPosao, Ovlasti, PrijavaPosao,
@@ -166,6 +168,7 @@ def nadzorna(request):
         "prijave": PrijavaPosao.objects.select_related("oglas")[:200] if p["karijera"] else [],
         "zaposleni": _zaposleni_pregled() if p["zaposleni"] else None,
         "korisnici": korisnici,
+        "posjeti": posjeti.statistika(request.GET.get("posjeti")) if p["posjeti"] else None,
     })
 
 

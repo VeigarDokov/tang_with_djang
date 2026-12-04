@@ -227,22 +227,81 @@ html.sr-tamno body{background:#10150E}
 .sr-tamno .razvrstaj{color:inherit}
 .sr-tamno [style*="background:#fff" i],.sr-tamno [style*="background: #fff" i],.sr-tamno [style*="background:#ffffff" i],.sr-tamno [style*="background: #ffffff" i]{background:#161C14 !important}
 .sr-tamno [style*="background:#F4F7F1" i],.sr-tamno [style*="background: #F4F7F1" i],.sr-tamno [style*="background:#EEF4E8" i],.sr-tamno [style*="background: #EEF4E8" i]{background:#1F2B1B !important}
+/* Posjeti stranice (samo admin) */
+.ps-razdoblje{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid #B9C6AF;border-radius:8px}
+.ps-razdoblje a,.ps-razdoblje button{border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:var(--g8);text-decoration:none}
+.ps-razdoblje [aria-pressed="true"]{background:var(--g6);color:#fff}
+.ps-mali button{padding:3px 9px;font-size:12px}
+.ps-h3{font-size:14px;margin:4px 0 8px;color:var(--g8)}
+.ps .kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ps-graf{display:flex;align-items:flex-end;gap:3px;height:170px;padding:36px 4px 0;border-bottom:1px solid var(--line)}
+.ps-stup{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0}
+.ps-stup:hover,.ps-stup:focus-visible{background:var(--g6);outline:none}
+.ps-stup{position:relative;cursor:default}
+.ps-stup::after{content:attr(data-opis);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--g9);color:#fff;font-size:12.5px;font-weight:600;line-height:1.3;padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5}
+.ps-stup[data-rub="l"]::after{left:0;transform:none}
+.ps-stup[data-rub="d"]::after{left:auto;right:0;transform:none}
+.ps-stup:hover::after,.ps-stup:focus-visible::after{opacity:1}
+.sr-tamno .ps-stup:hover,.sr-tamno .ps-stup:focus-visible{background:#D8EBC6}
+.sr-tamno .ps-stup::after{background:#F4F7F1;color:#13280B;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.ps-oznake span{white-space:nowrap}
+.ps-oznake span[data-nova]{text-align:left;border-left:1px solid var(--line);padding-left:4px}
+.ps-oznake{display:flex;gap:3px;padding:4px 4px 0}.ps-oznake span{flex:1;min-width:3px;text-align:center;font-size:11.5px;color:var(--mut)}
+.ps-osi{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:4px 2px 18px}
+.ps-mreza{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px 20px}
+.ps-mreza table td,.ps-mreza table th{padding:6px 8px}
+.ps-mreza .br{text-align:right;font-variant-numeric:tabular-nums}
+.ps-traka{height:6px;border-radius:3px;background:var(--g1);overflow:hidden;margin-top:3px}.ps-traka i{display:block;height:100%;background:var(--g6)}
+.ps-geo-glava{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ps-skraceno .ps-visak{display:none}
+.ps-interno{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:18px;padding:14px 16px;border-radius:10px;background:#EEF4E8;border-left:4px solid var(--g6)}
+.ps-interno b{display:block;color:var(--g8)}.ps-interno .pomoc{display:block;margin:2px 0 6px}
+.ps-interno code{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 8px;word-break:break-all}
+.sr-tamno .ps-interno{background:#1F2B1B}.sr-tamno .ps-interno code{background:#0F130E}
+.sr-tamno .ps-razdoblje{border-color:#33412F}
+
+/* alatna traka: zaglavlje s odjeljcima ostaje na vrhu pri skrolanju */
+.top-fiksno{position:sticky;top:0;z-index:50;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(19,40,11,.06)}
+.alatna{border-top:1px solid var(--line)}
+.alatna-in{max-width:1440px;margin:0 auto;padding:6px 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.alatna-in::-webkit-scrollbar{display:none}
+.alatna a{flex:none;font-size:13px;font-weight:600;color:var(--g8);text-decoration:none;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.alatna a:hover{background:var(--g1)}
+.alatna a[aria-current="true"]{background:var(--g8);color:#fff}
+.karta[aria-labelledby]{scroll-margin-top:var(--traka-visina,118px)}
+h2[id^="h-"]{scroll-margin-top:calc(var(--traka-visina,118px) + 26px)}
+@media (max-width:640px){.alatna-in{padding:6px 10px}.top-fiksno .akcije>span{display:none}}
+.sr-tamno .alatna a{color:#DDE8D3}.sr-tamno .alatna a:hover{background:#22301D}.sr-tamno .alatna a[aria-current="true"]{background:#B5D69B;color:#13280B}
+
+/* logo s animacijom zarulje, kao na pocetnoj stranici */
+.brand .sr-logo-wrap{position:relative;display:block;flex:none}
+.brand .sr-logo-wrap img{display:block}
+.brand .sr-glow{position:absolute;left:0;top:0}
+@keyframes sr-glow{0%,15%,100%{opacity:0;filter:none}45%,70%{opacity:1;filter:drop-shadow(0 0 5px #FFD640)}}
+.sr-glow{opacity:0;animation:sr-glow 4.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.sr-glow{animation:none}}
+
+/* podnozje uvijek na dnu ekrana, i kad je stranica kratka (npr. prijava) */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%;box-sizing:border-box}
+body>footer{flex-shrink:0}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-<a class="brand" href="{% if user.is_staff %}{% url 'sadrzaj:nadzorna' %}{% elif user.is_authenticated %}{% url 'sadrzaj:moje_datoteke' %}{% else %}/{% endif %}"><img src="{% static 'smart_relay/logo.png' %}" alt="Smart Relay logo"><span><b>Smart Relay d.o.o.</b><span>{% if user.is_staff %}Upravljanje sadržajem stranice{% elif user.is_authenticated %}Korisnički pretinac{% else %}Prijava korisnika{% endif %}</span></span></a>
+<header class="top{% if sr_traka %} top-fiksno{% endif %}"><div class="top-in">
+<a class="brand" href="{% if user.is_staff %}{% url 'sadrzaj:nadzorna' %}{% elif user.is_authenticated %}{% url 'sadrzaj:moje_datoteke' %}{% else %}/{% endif %}"><span class="sr-logo-wrap"><img src="{% static 'smart_relay/logo.png' %}" alt="Smart Relay logo"><img src="{% static 'smart_relay/bulb_yellow.png' %}" alt="" aria-hidden="true" class="sr-glow"></span><span><b>Smart Relay d.o.o.</b><span>{% if user.is_staff %}Upravljanje sadržajem stranice{% elif user.is_authenticated %}Korisnički pretinac{% else %}Prijava korisnika{% endif %}</span></span></a>
 <div class="akcije">
 <a href="/" class="btn sek mali">← Na stranicu</a>
 <button type="button" class="btn sek mali tema-gumb" data-tema-gumb aria-pressed="false" aria-label="Noćni način" title="Noćni način"><svg class="ik-mjesec" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="ik-sunce" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-{% if user.is_authenticated %}<span>Prijavljeni ste kao <b>{{ user.get_username }}</b></span>
+{% if user.is_authenticated %}<span>Prijavljeni ste kao <b>{{ sr_ime }}</b></span>
 <form method="post" action="{% url 'sadrzaj:odjava' %}" style="margin:0">{% csrf_token %}<button class="btn sek mali" type="submit">Odjava</button></form>{% endif %}
 </div>
-</div></header>
+</div>{% if sr_traka %}<nav class="alatna" aria-label="Odjeljci upravljanja"><div class="alatna-in">{% for o in sr_traka %}<a href="{{ o.href }}" data-sidro="{{ o.sidro }}">{{ o.naziv }}</a>{% endfor %}</div></nav>{% endif %}</header>
 <main>
 {% for m in messages %}<div class="poruka {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
 {% block sadrzaj %}{% endblock %}
 </main>
+{% include "rango/partials/sr_podnozje.html" with sr_portal=True %}
 <script>
 /* Kalendar za polja s datumom: prikaz uvijek kao dan. mjesec. godina. */
 (function () {
@@ -353,5 +412,22 @@ html.sr-tamno body{background:#10150E}
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-tema-gumb]");if(!g)return;var d=!kor.classList.contains("sr-tamno");kor.classList.toggle("sr-tamno",d);try{localStorage.setItem("sr-tema",d?"tamna":"svijetla")}catch(x){}u()});
 window.addEventListener("storage",function(e){if(e.key==="sr-tema"){kor.classList.toggle("sr-tamno",e.newValue==="tamna");u()}});u()})();
 </script>
+{% if sr_traka %}<script>
+/* alatna traka: oznacava odjeljak u kojem se korisnik nalazi i pazi da naslov ne zavrsi ispod trake */
+(function(){var z=document.querySelector('.top-fiksno');if(!z){return;}
+function visina(){document.documentElement.style.setProperty('--traka-visina',(z.offsetHeight+12)+'px');}
+visina();window.addEventListener('resize',visina);
+var veze=[].slice.call(document.querySelectorAll('.alatna a[data-sidro]'));
+var odjeljci=veze.map(function(a){var h=document.getElementById(a.dataset.sidro);return h?h.closest('section'):null;});
+if(!odjeljci.some(Boolean)){return;}
+function oznaci(){var g=z.offsetHeight+40,ak=-1;odjeljci.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=g){ak=i;}});
+if(ak<0){ak=odjeljci.findIndex(Boolean);}
+veze.forEach(function(a,i){if(i===ak){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}});
+var a=veze[ak];if(a&&a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2;}}
+veze.forEach(function(a,i){a.addEventListener('click',function(e){var s=odjeljci[i];if(!s){return;}e.preventDefault();
+window.scrollTo({top:s.getBoundingClientRect().top+window.pageYOffset-z.offsetHeight-12,behavior:'smooth'});
+if(history.replaceState){history.replaceState(null,'','#'+a.dataset.sidro);}});});
+var cekaj=false;window.addEventListener('scroll',function(){if(!cekaj){cekaj=true;requestAnimationFrame(function(){cekaj=false;oznaci();});}},{passive:true});oznaci();})();
+</script>{% endif %}
 </body>
 </html>

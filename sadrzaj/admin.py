@@ -84,3 +84,18 @@ class PrijavaPosaoAdmin(admin.ModelAdmin):
     list_display = ("ime", "telefon", "mjesto", "zaprimljeno")
     search_fields = ("ime", "telefon", "email", "mjesto", "poruka")
     readonly_fields = ("zaprimljeno",)
+
+
+from .models import Posjetitelj, PregledStranice  # noqa: E402
+
+
+@admin.register(Posjetitelj)
+class PosjetiteljAdmin(admin.ModelAdmin):
+    list_display = ("datum", "sat", "grad", "drzava", "izvor", "uredaj", "preglednik")
+    list_filter = ("datum", "uredaj", "preglednik")
+    exclude = ("otisak",)
+
+
+@admin.register(PregledStranice)
+class PregledStraniceAdmin(admin.ModelAdmin):
+    list_display = ("datum", "stranica", "broj")

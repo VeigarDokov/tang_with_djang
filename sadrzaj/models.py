@@ -368,6 +368,7 @@ class Ovlasti(models.Model):
     RAZINE = [(NEMA, "Nema pristupa"), (PREGLED, "Samo pregled"), (UREDIVANJE, "Pregled i uređivanje")]
     # (polje, naziv, opis) – redoslijed kao u upravljanju
     DIJELOVI = [
+        ("posjeti", "Posjeti stranice", "statistika posjeta; uređivanje = i tajna poveznica za označavanje uređaja koji se ne broje"),
         ("upiti", "Upiti s web stranice", "čitanje upita; uređivanje = brisanje upita"),
         ("korisnici", "Korisnici i datoteke", "uređivanje = dodavanje korisnika i datoteka (bez dodjele ovlasti)"),
         ("zaposleni", "Zaposleni", "ime, funkcija, datum prijave, radno vrijeme, datoteke"),
@@ -381,6 +382,7 @@ class Ovlasti(models.Model):
     korisnik = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ovlasti",
                                     verbose_name="korisnik")
     uloga = models.CharField("uloga", max_length=15, choices=ULOGE, default=KORISNIK)
+    posjeti = models.PositiveSmallIntegerField("posjeti stranice", choices=RAZINE, default=NEMA)
     upiti = models.PositiveSmallIntegerField("upiti s web stranice", choices=RAZINE, default=NEMA)
     korisnici = models.PositiveSmallIntegerField("korisnici i datoteke", choices=RAZINE, default=NEMA)
     zaposleni = models.PositiveSmallIntegerField("zaposleni", choices=RAZINE, default=NEMA)
@@ -525,3 +527,40 @@ class PrijavaPosao(models.Model):
     def obrisi_stare(cls, dana=None):
         granica = timezone.now() - datetime.timedelta(days=dana or cls.CUVANJE_DANA)
         return cls.objects.filter(zaprimljeno__lt=granica).delete()[0]
+
+
+class Posjetitelj(models.Model):
+    """Jedan posjetitelj javne stranice u jednom danu (zbirni podaci, bez IP adrese)."""
+    datum = models.DateField("dan", db_index=True)
+    sat = models.PositiveSmallIntegerField("sat prvog posjeta", default=0)
+    # jednosmjerni otisak za brojanje razlicitih posjetitelja u danu; brise se nakon dva dana
+    otisak = models.CharField(max_length=24, blank=True, db_index=True)
+    grad = models.CharField("mjesto", max_length=100, blank=True)
+    drzava = models.CharField("država", max_length=100, blank=True)
+    izvor = models.CharField("izvor", max_length=120, blank=True)
+    uredaj = models.CharField("uređaj", max_length=20, blank=True)
+    preglednik = models.CharField("preglednik", max_length=30, blank=True)
+
+    class Meta:
+        verbose_name = "posjetitelj (dan)"
+        verbose_name_plural = "posjetitelji (po danu)"
+        ordering = ["-datum", "-sat"]
+
+    def __str__(self):
+        return f"{self.datum} {self.grad or self.drzava}"
+
+
+class PregledStranice(models.Model):
+    """Broj pregleda jedne javne stranice u jednom danu."""
+    datum = models.DateField("dan", db_index=True)
+    stranica = models.CharField(max_length=60)
+    broj = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = "pregled stranice (dan)"
+        verbose_name_plural = "pregledi stranica (po danu)"
+        ordering = ["-datum", "stranica"]
+        constraints = [models.UniqueConstraint(fields=["datum", "stranica"], name="pregled_dan_stranica")]
+
+    def __str__(self):
+        return f"{self.datum} {self.stranica}: {self.broj}"
